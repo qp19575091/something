@@ -12,7 +12,7 @@
 :root{
   --ink:#1a1a2e;--sub:#4a4a6a;--mute:#8888a0;--border:#d4d4e0;
   --bg:#f7f6f3;--card:#fff;--accent:#2d5a7b;--accent-light:#e8f0f6;
-  --warm:#c45d3e;--warm-light:#fdf0ec;--tag-kyoto:#5b7e5f;--tag-tango:#2d5a7b;--tag-osaka:#9b5c2e;
+  --warm:#c45d3e;--tier-low:#3e8e5e;--tier-mid:#c98a14;--tier-high:#b03a2e;--stay-food:#2e86c1;--warm-light:#fdf0ec;--tag-kyoto:#5b7e5f;--tag-tango:#2d5a7b;--tag-osaka:#9b5c2e;
   --font-serif:'Noto Serif TC',serif;--font-sans:'Noto Sans TC',sans-serif;
   --max-w:780px;
 }
@@ -109,9 +109,40 @@ tbody tr:hover{background:var(--accent-light)}
 .info-tip .tip{display:none;position:fixed;z-index:1000;width:300px;max-width:80vw;padding:12px 14px;background:var(--card);color:var(--sub);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);font-size:.8rem;line-height:1.6;text-align:left;font-weight:400;white-space:normal}
 .info-tip:hover .tip,.info-tip.open .tip{display:block}
 .stay-marker{background:var(--card);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--warm);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.map-label{font-size:11px;font-weight:600;padding:1px 5px;color:var(--ink);white-space:nowrap}
 .numbered-marker{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .leaflet-popup-content{font-family:var(--font-sans);font-size:13px;line-height:1.5}
 .leaflet-popup-content strong{font-family:var(--font-serif)}
+/* FOOD */
+.tier{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;border-radius:4px;padding:0 6px;margin-right:5px;line-height:1.6;vertical-align:1px}
+.tier.t0{background:var(--tier-low)}.tier.t1{background:var(--tier-mid)}.tier.t2{background:var(--tier-high)}
+.food-city{font-family:var(--font-serif);font-size:1.2rem;margin:36px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border);scroll-margin-top:56px}
+.food-city small{font-family:var(--font-sans);font-size:.75rem;color:var(--mute);font-weight:400;margin-left:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex-shrink:0;font-size:.8rem;color:var(--accent);background:var(--accent-light);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.chips-city a{font-size:.9rem;font-weight:600;padding:8px 18px}
+.food-cat{scroll-margin-top:56px}
+.food-cat h4{font-family:var(--font-serif);font-size:1rem;margin:26px 0 4px}
+.food-cat h4 .cnt{font-family:var(--font-sans);font-size:.72rem;color:var(--mute);font-weight:400}
+.tier-legend{font-size:.76rem;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 14px}
+.tier-legend em{font-style:normal;color:var(--mute)}
+.row-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:.68rem;font-weight:700;margin-right:6px;flex-shrink:0;vertical-align:1px}
+td.ct a{color:var(--accent);font-weight:700}
+.map-locked::after{content:'點一下地圖即可拖曳';position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(26,26,46,.72);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;z-index:1000;pointer-events:none;white-space:nowrap}
+@media(max-width:600px){
+  table.cards,table.cards tbody{display:block;width:100%;min-width:0}
+  table.cards thead{display:none}
+  table.cards tr{display:block;padding:10px 12px;border-top:1px solid var(--border)}
+  table.cards tbody tr:first-child{border-top:0}
+  table.cards td{display:flex;gap:10px;padding:2px 0;border:0;min-width:0;overflow-wrap:anywhere}
+  table.cards td::before{content:attr(data-label);flex:0 0 5.6em;color:var(--mute);font-size:.75rem;padding-top:1px}
+  table.cards td.ct{font-size:.95rem;padding-bottom:4px;align-items:center}
+  table.cards td.ct::before,table.cards td.dash{display:none}
+  .appendix,.content,.overview{padding-left:14px;padding-right:14px}
+  .day-map{height:240px!important}
+  .info-block{padding:14px 16px}
+}
 @media(max-width:600px){
   html{font-size:14px}
   .hero h1{font-size:1.5rem}
@@ -419,132 +450,14 @@ tbody tr:hover{background:var(--accent-light)}
 
 <div class="appendix">
 <section class="appendix-section" id="food">
-  <h2>附錄｜Tabelog 高分餐廳地圖</h2>
-  <p style="font-size:.85rem;color:var(--sub);margin-bottom:24px">分數、價位、定休日取自 Tabelog（2026/12/16 查詢）。價位為晚餐預算，標「午」者為僅午餐。點擊地圖標記看詳情。🏠 為住宿地點：京都餐廳以「文 Aya inn 烏丸五条」、大阪餐廳以「八万の宿」為起點估算大眾運輸時間（含步行、不含等車），出發前以 Google Maps 確認。⚠️ 年末營業與定休日需個別確認。</p>
-  <h4 style="font-family:var(--font-serif);margin:20px 0 8px">🟠 大阪燒（お好み焼き）</h4>
-  <div id="map-okonomiyaki" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270202/27002665/" target="_blank" style="color:var(--accent)">福太郎 本店</a></strong></td><td>3.70</td><td>近鐵日本橋</td><td>地鐵 ~20 分</td><td>¥2,000–3,000</td><td>百名店；難波散策順路</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270101/27000322/" target="_blank" style="color:var(--accent)">お好み焼 きじ 梅田スカイビル店</a></strong></td><td>3.69</td><td>梅田スカイビル B1</td><td>JR＋步行 ~35 分</td><td>¥2,000–3,000</td><td>百名店；名物モダン焼き；木定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270205/27000560/" target="_blank" style="color:var(--accent)">お好み焼 オモニ 本店</a></strong></td><td>3.66</td><td>鶴橋</td><td>JR ~25 分</td><td>¥1,000–2,000</td><td>百名店；鶴橋韓國城旁；月火定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270103/27002204/" target="_blank" style="color:var(--accent)">お好み焼 千草</a></strong></td><td>3.65</td><td>天滿</td><td>JR ~30 分</td><td>¥1,000–2,000</td><td>百名店；天神橋筋商店街；火定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270201/27069514/" target="_blank" style="color:var(--accent)">お好み たまちゃん viva</a></strong></td><td>3.65</td><td>四ツ橋</td><td>地鐵 ~20 分</td><td>¥4,000–5,000</td><td>百名店；蒸し豚必點；僅晚餐</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270205/27103780/" target="_blank" style="color:var(--accent)">お好み焼き あじくらや</a></strong></td><td>3.60</td><td>上本町</td><td>地鐵 ~30 分</td><td>¥3,000–4,000</td><td>百名店；自訂組合；觀光客少</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270202/27001278/" target="_blank" style="color:var(--accent)">美津の</a></strong></td><td>3.55</td><td>道頓堀</td><td>地鐵 ~20 分</td><td>¥2,000–3,000</td><td>百名店；山芋焼名物；不接受預約、常排隊</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270103/27006484/" target="_blank" style="color:var(--accent)">ひろかずや 東通り店</a></strong></td><td>3.49</td><td>梅田東通り</td><td>地鐵 ~30 分</td><td>¥1,000–2,000</td><td>百名店；營業到深夜；僅晚餐</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270202/27139866/" target="_blank" style="color:var(--accent)">粉もん處 光圀 裏なんば店</a></strong></td><td>3.48</td><td>裏なんば</td><td>地鐵 ~20 分</td><td>¥5,000–6,000</td><td>百名店；鐵板燒＋お好み焼き</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🔴 燒肉（焼肉）</h4>
-  <div id="map-yakiniku" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270107/27090232/" target="_blank" style="color:var(--accent)">京松蘭 本店</a></strong></td><td>3.91</td><td>大阪京橋</td><td>JR ~30 分</td><td>¥8,000–10,000</td><td>百名店；僅晚餐；月定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270406/27023255/" target="_blank" style="color:var(--accent)">焼肉政ちゃん</a></strong></td><td>3.82</td><td>大阪津守（西成）</td><td>步行 ~12 分</td><td>¥6,000–8,000</td><td>百名店；離大阪住宿最近；僅晚餐</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260201/26006491/" target="_blank" style="color:var(--accent)">肉料理 荒川</a></strong></td><td>3.76</td><td>京都河原町</td><td>地鐵＋阪急 ~20 分</td><td>¥15,000–20,000</td><td>百名店；家族經營老店；水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260201/26028368/" target="_blank" style="color:var(--accent)">焼肉矢澤 京都</a></strong></td><td>3.75</td><td>京都四條烏丸</td><td>地鐵 1 站＋步行 ~10 分</td><td>¥10,000–15,000</td><td>百名店；午餐 ¥3,000–4,000 CP 值高</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260301/26036373/" target="_blank" style="color:var(--accent)">りきちゃん 祇園店</a></strong></td><td>3.69</td><td>京都祇園</td><td>公車 ~20 分／計程車 ~10 分</td><td>¥20,000–30,000</td><td>百名店；高單價；要預約</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270203/27009790/" target="_blank" style="color:var(--accent)">黒毛和牛焼肉善 天王寺店</a></strong></td><td>3.41</td><td>大阪阿倍野</td><td>JR ~15 分</td><td>¥4,000–5,000</td><td>黒毛和牛吃到飽 ¥3,500 起；全年無休，營業到 01:00；Day 7 逛完通天閣順路；難波另有<a href="https://tabelog.com/osaka/A2701/A270202/27096564/" target="_blank" style="color:var(--accent)">千日前店</a>（3.17）</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270202/27146135/" target="_blank" style="color:var(--accent)">黒毛和牛食べ放題 焼肉左近 道頓堀店</a></strong></td><td>3.06</td><td>大阪道頓堀</td><td>地鐵 ~20 分</td><td>¥5,720 起</td><td>黒毛和牛吃到飽 2 小時；Day 7 道頓堀順路；營業 11:00–24:00；附近另有<a href="https://tabelog.com/osaka/A2701/A270202/27156067/" target="_blank" style="color:var(--accent)">千日前店</a></td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🟤 鰻魚飯（うなぎ）</h4>
-  <div id="map-unagi" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270104/27081196/" target="_blank" style="color:var(--accent)">鰻 にしはら</a></strong></td><td>3.74</td><td>大阪谷町四丁目</td><td>地鐵 ~30 分</td><td>¥3,000–4,000</td><td>百名店；座位少要預約；月定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270103/27040987/" target="_blank" style="color:var(--accent)">うな次郎</a></strong></td><td>3.72</td><td>大阪天滿宮</td><td>地鐵 ~30 分</td><td>¥5,000–6,000</td><td>百名店；午餐 ¥3,000–4,000；月定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260403/26000921/" target="_blank" style="color:var(--accent)">うなぎ屋 廣川</a></strong></td><td>3.71</td><td>京都嵐山</td><td>地鐵＋JR ~40 分</td><td>¥6,000–8,000</td><td>百名店；Day 3 嵐山午餐順路；要預約；月定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260201/26030320/" target="_blank" style="color:var(--accent)">大國屋鰻兵衞</a></strong></td><td>3.68</td><td>京都烏丸</td><td>地鐵 1 站＋步行 ~15 分</td><td>午 ¥6,000–8,000</td><td>百名店；僅午餐；水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260301/26001387/" target="_blank" style="color:var(--accent)">祇をん う桶や う</a></strong></td><td>3.62</td><td>京都祇園</td><td>公車 ~20 分／計程車 ~10 分</td><td>¥4,000–5,000</td><td>百名店；桶裝鰻魚飯；月定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270102/27000005/" target="_blank" style="color:var(--accent)">本家柴藤</a></strong></td><td>3.58</td><td>大阪北浜</td><td>地鐵 ~25 分</td><td>¥6,000–8,000</td><td>創業 300 年；関西風地焼き；月日定休</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🔵 壽司（寿司）</h4>
-  <div id="map-sushi" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260304/26004618/" target="_blank" style="color:var(--accent)">東寿し</a></strong></td><td>3.72</td><td>京都七條</td><td>步行 ~15 分</td><td>¥15,000–20,000</td><td>午餐 ¥10,000–15,000；水木定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260202/26034813/" target="_blank" style="color:var(--accent)">鮨 おび乃</a></strong></td><td>3.70</td><td>京都河原町</td><td>步行 ~18 分</td><td>¥15,000–20,000</td><td>午餐 ¥5,000–6,000 最划算</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27133734/" target="_blank" style="color:var(--accent)">浪速 鮨波留加</a></strong></td><td>3.64</td><td>大阪大國町</td><td>步行 ~13 分</td><td>¥15,000–20,000</td><td>離大阪住宿近；僅晚餐；月定休</td></tr>
-  </tbody></table></div>
-
-  <div class="info-block" style="margin-top:20px">
+  <h2>附錄｜Tabelog 餐廳地圖</h2>
+  <p style="font-size:.85rem;color:var(--sub);margin-bottom:12px">分數、價位、定休日取自 Tabelog（2026/12/16–17 查詢）。價位為晚餐預算（一人），標「午」者為僅午餐。每類料理依自己的價格帶分<span class="tier t0">低</span><span class="tier t1">中</span><span class="tier t2">高</span>，地圖標記顏色同價位帶，編號對應表格。🏠 為住宿地點：京都以「文 Aya inn 烏丸五条」、大阪以「八万の宿」為起點估算大眾運輸時間（含步行、不含等車），出發前以 Google Maps 確認。⚠️ 年末營業與定休日需個別確認。</p>
+  <nav class="chips chips-city"><a href="#food-kyoto">🏯 京都</a><a href="#food-osaka">🏮 大阪</a></nav>
+  <div class="info-block">
     <h4>動線對照建議</h4>
-    <p>京都期間（Day 1–4）：住宿步行圈有今西軒、吟醸らーめん 久保田、一凛（見下方「京都住宿周邊」）；Day 3 嵐山午餐可排廣川（要預約）；Day 4 東山可吃山元麺蔵或隔壁岡北，祇園晚餐可選天ぷら 京星、う桶や う、りきちゃん。大阪期間（Day 6–8）：住宿旁有釜揚うどん一紀、焼肉政ちゃん、鮨波留加；Day 7 道頓堀・難波順路吃福太郎或光圀，逛完通天閣就近吃「大阪住宿周邊」的串カツ或グリル梵。</p>
+    <p>京都期間（Day 1–4）：住宿步行圈有今西軒、吟醸らーめん 久保田、一凛（見京都「住宿周邊」）；Day 3 嵐山午餐可排廣川（要預約）；Day 4 東山可吃山元麺蔵或隔壁岡北，祇園晚餐可選天ぷら 京星、う桶や う、りきちゃん。大阪期間（Day 6–8）：住宿旁有釜揚うどん一紀、焼肉政ちゃん、鮨波留加；Day 7 道頓堀・難波順路吃福太郎或光圀，逛完通天閣就近吃大阪「住宿周邊」的串カツ或グリル梵。</p>
   </div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🟡 烏龍麵（うどん）</h4>
-  <div id="map-udon" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260301/26002504/" target="_blank" style="color:var(--accent)">山元麺蔵</a></strong></td><td>3.95</td><td>京都岡崎</td><td>地鐵＋步行 ~30 分</td><td>午 ¥1,000–2,000</td><td>百名店；排隊名店；Day 4 東山順路</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270101/27003766/" target="_blank" style="color:var(--accent)">うどん棒 大阪本店</a></strong></td><td>3.77</td><td>大阪梅田</td><td>地鐵 ~25 分</td><td>¥1,000–2,000</td><td>百名店；月定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270101/27015312/" target="_blank" style="color:var(--accent)">踊るうどん 梅田店</a></strong></td><td>3.76</td><td>大阪北新地</td><td>地鐵 ~25 分</td><td>~¥999</td><td>百名店；水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270406/27059480/" target="_blank" style="color:var(--accent)">釜揚うどん一紀</a></strong></td><td>3.75</td><td>大阪今宮</td><td>步行 ~5 分</td><td>午 ~¥999</td><td>百名店；離大阪住宿最近；僅午餐；日定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260302/26000919/" target="_blank" style="color:var(--accent)">京うどん 生蕎麦 岡北</a></strong></td><td>3.69</td><td>京都岡崎</td><td>地鐵＋步行 ~30 分</td><td>¥1,000–2,000</td><td>百名店；山元麺蔵隔壁；火水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260301/26000254/" target="_blank" style="color:var(--accent)">祇をん 萬屋</a></strong></td><td>3.56</td><td>京都祇園</td><td>公車 ~20 分／計程車 ~10 分</td><td>¥1,000–2,000</td><td>ねぎうどん名物；Day 4 祇園順路</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260501/26002560/" target="_blank" style="color:var(--accent)">たわらや</a></strong></td><td>3.47</td><td>京都北野</td><td>公車 ~35 分</td><td>¥1,000–2,000</td><td>北野天満宮門前；一本うどん名物，常在午後就賣完；不定休；不收信用卡</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🟣 拉麵（ラーメン）</h4>
-  <div id="map-ramen" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270101/27104891/" target="_blank" style="color:var(--accent)">麦と麺助</a></strong></td><td>3.92</td><td>大阪中津</td><td>地鐵 ~25 分</td><td>¥3,000–4,000</td><td>百名店；火定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270105/27001084/" target="_blank" style="color:var(--accent)">カドヤ食堂 総本店</a></strong></td><td>3.84</td><td>大阪西長堀</td><td>地鐵＋步行 ~25 分</td><td>¥1,000–2,000</td><td>百名店；つけそば必點；火水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270301/27064584/" target="_blank" style="color:var(--accent)">人類みな麺類</a></strong></td><td>3.75</td><td>大阪南方</td><td>地鐵 ~30 分</td><td>~¥999</td><td>百名店；本店；排隊</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260101/26000873/" target="_blank" style="color:var(--accent)">本家 第一旭 本店</a></strong></td><td>3.73</td><td>京都車站</td><td>地鐵 1 站＋步行 ~10 分</td><td>~¥999</td><td>百名店；京都醬油拉麵老店；木定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260101/26036754/" target="_blank" style="color:var(--accent)">貝だし麺 きた田</a></strong></td><td>3.70</td><td>京都車站</td><td>地鐵 1 站＋步行 ~10 分</td><td>¥1,000–2,000</td><td>百名店；蛤蜊清湯系</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🐷 豬排（とんかつ）</h4>
-  <div id="map-tonkatsu" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270304/27131908/" target="_blank" style="color:var(--accent)">とんかつ ふじ井</a></strong></td><td>4.15</td><td>大阪千林</td><td>地鐵＋京阪 ~45 分</td><td>¥4,000–5,000</td><td>百名店；大阪豬排第一；火金定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270101/27072441/" target="_blank" style="color:var(--accent)">epais</a></strong></td><td>3.73</td><td>大阪北新地</td><td>地鐵 ~25 分</td><td>¥5,000–6,000</td><td>百名店；午餐 ¥2,000–3,000；日定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270104/27121557/" target="_blank" style="color:var(--accent)">ニューベイブ</a></strong></td><td>3.70</td><td>大阪谷町四丁目</td><td>地鐵 ~30 分</td><td>¥3,000–4,000</td><td>百名店；午餐 ¥1,000–2,000</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260202/26006075/" target="_blank" style="color:var(--accent)">とんかつ山本</a></strong></td><td>3.65</td><td>京都市役所前</td><td>地鐵＋步行 ~20 分</td><td>¥3,000–4,000</td><td>百名店；日定休</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🍤 天婦羅（天ぷら）</h4>
-  <div id="map-tempura" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260301/26006057/" target="_blank" style="color:var(--accent)">天ぷら 京星</a></strong></td><td>3.84</td><td>京都祇園</td><td>公車 ~20 分／計程車 ~10 分</td><td>¥15,000–20,000</td><td>百名店；僅晚餐；日定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260101/26000484/" target="_blank" style="color:var(--accent)">天婦羅処 京林泉</a></strong></td><td>3.65</td><td>京都車站</td><td>地鐵 1 站＋步行 ~10 分</td><td>¥8,000–10,000</td><td>百名店；午餐 ¥4,000–5,000；月定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260202/26001150/" target="_blank" style="color:var(--accent)">京・富小路 天ぷら吉川</a></strong></td><td>3.62</td><td>京都御池</td><td>地鐵 2 站＋步行 ~15 分</td><td>¥20,000–30,000</td><td>百名店；午餐 ¥6,000–8,000；火水定休</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🏯 京料理</h4>
-  <div id="map-kyoryori" class="day-map" style="height:240px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260301/26013373/" target="_blank" style="color:var(--accent)">啐啄 つか本</a></strong></td><td>4.49</td><td>京都祇園</td><td>公車 ~20 分／計程車 ~10 分</td><td>¥30,000–40,000</td><td>百名店；很難訂，要提早預約；水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260101/26000863/" target="_blank" style="color:var(--accent)">京都和久傳</a></strong></td><td>3.76</td><td>京都車站</td><td>地鐵 1 站＋步行 ~10 分</td><td>¥10,000–15,000</td><td>名料亭和久傳的車站店；午餐 ¥4,000–5,000</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🟢 京都住宿周邊（烏丸五条）</h4>
-  <p style="font-size:.85rem;color:var(--sub);margin-bottom:8px">文 Aya inn 烏丸五条步行 15 分鐘內。Day 1–4 住京都期間早晚就近吃。⚠️ 年末營業需個別確認。</p>
-  <div id="map-kyoto-stay" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260201/26002101/" target="_blank" style="color:var(--accent)">今西軒</a></strong></td><td>3.71</td><td>烏丸五条</td><td>步行 ~3 分</td><td>~¥999</td><td>百名店；おはぎ（和菓子）老店；外帶</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260101/26004660/" target="_blank" style="color:var(--accent)">吟醸らーめん 久保田</a></strong></td><td>3.73</td><td>五条</td><td>步行 ~8 分</td><td>¥1,000–2,000</td><td>拉麵百名店；つけ麺</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260101/26043072/" target="_blank" style="color:var(--accent)">一凛</a></strong></td><td>3.51</td><td>五条</td><td>步行 ~6 分</td><td>¥5,000–6,000</td><td>日本料理；午餐 ¥2,000–3,000；水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260201/26018600/" target="_blank" style="color:var(--accent)">むろまち 加地</a></strong></td><td>3.68</td><td>四条烏丸南</td><td>步行 ~7 分</td><td>¥8,000–10,000</td><td>日本料理・居酒屋；僅晚餐；木定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260101/26040610/" target="_blank" style="color:var(--accent)">米処いなもと</a></strong></td><td>3.73</td><td>五条</td><td>步行 ~8 分</td><td>¥10,000–15,000</td><td>日本料理；僅晚餐</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260201/26000080/" target="_blank" style="color:var(--accent)">アジェ 松原本店</a></strong></td><td>3.68</td><td>松原</td><td>步行 ~12 分</td><td>¥4,000–5,000</td><td>燒肉百名店；ホルモン；水木定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/kyoto/A2601/A260201/26006086/" target="_blank" style="color:var(--accent)">櫻バー</a></strong></td><td>3.67</td><td>松原</td><td>步行 ~15 分</td><td>¥3,000–4,000</td><td>居酒屋百名店；海鮮；日定休</td></tr>
-  </tbody></table></div>
-
-  <h4 style="font-family:var(--font-serif);margin:28px 0 8px">🟢 大阪住宿周邊（新世界・今宮・大國町）</h4>
-  <p style="font-size:.85rem;color:var(--sub);margin-bottom:8px">八万の宿步行或 1–2 站可到。12/29（二）晚餐、12/30（三）Day 7 逛完通天閣可就近吃；另見上方焼肉政ちゃん、鮨波留加、釜揚うどん一紀。⚠️ 年末營業需個別確認。</p>
-  <div id="map-osaka-stay" class="day-map" style="height:320px"></div>
-  <div class="tbl-wrap"><table><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27005006/" target="_blank" style="color:var(--accent)">無鉄砲 大阪店</a></strong></td><td>3.71</td><td>今宮戎</td><td>步行 ~12 分</td><td>¥1,000–2,000</td><td>拉麵百名店；濃厚豚骨；月定休；現金</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27111140/" target="_blank" style="color:var(--accent)">手作りうどん 天粉盛</a></strong></td><td>3.69</td><td>大國町</td><td>步行 ~12 分</td><td>午 ~¥999</td><td>烏龍麵百名店；僅午餐；日定休；現金</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27001518/" target="_blank" style="color:var(--accent)">カレーや マドラス</a></strong></td><td>3.65</td><td>恵美須町</td><td>地鐵＋步行 ~15 分</td><td>~¥999</td><td>咖哩百名店</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27017860/" target="_blank" style="color:var(--accent)">千成屋珈琲</a></strong></td><td>3.63</td><td>新世界</td><td>步行 ~20 分</td><td>~¥999</td><td>百名店；ミックスジュース發祥</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27019100/" target="_blank" style="color:var(--accent)">お好み焼き ちとせ</a></strong></td><td>3.59</td><td>新世界・太子</td><td>步行 ~22 分</td><td>¥1,000–2,000</td><td>大阪燒百名店；火水定休</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27001105/" target="_blank" style="color:var(--accent)">グリル梵</a></strong></td><td>3.58</td><td>恵美須町</td><td>步行 ~20 分</td><td>¥2,000–3,000</td><td>洋食百名店；ヘレカツサンド名物；售完即止</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27060843/" target="_blank" style="color:var(--accent)">焼肉 一正</a></strong></td><td>3.57</td><td>大國町</td><td>步行 ~9 分</td><td>¥6,000–8,000</td><td>燒肉；僅晚餐</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27003532/" target="_blank" style="color:var(--accent)">やっこ</a></strong></td><td>3.53</td><td>新世界</td><td>步行 ~20 分</td><td>¥2,000–3,000</td><td>串揚げ；月火金定休 → 只有 12/30（三）能去；現金</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27000443/" target="_blank" style="color:var(--accent)">八重勝</a></strong></td><td>3.49</td><td>新世界 ジャンジャン横丁</td><td>JR 1 站＋步行 ~15 分</td><td>午 ¥1,000–2,000</td><td>串カツ・どて焼；木定休；現金；常排隊</td></tr>
-    <tr><td><strong><a href="https://tabelog.com/osaka/A2701/A270206/27000442/" target="_blank" style="color:var(--accent)">てんぐ</a></strong></td><td>3.49</td><td>新世界 ジャンジャン横丁</td><td>JR 1 站＋步行 ~15 分</td><td>¥2,000–3,000</td><td>串カツ；八重勝隔壁；現金</td></tr>
-  </tbody></table></div>
+  <div id="food-root"></div>
 </section>
 </div>
 
@@ -565,16 +478,25 @@ function stayIcon(){
 const STAY_KYOTO={lat:34.9955,lng:135.7606,name:'文 Aya inn 烏丸五条',note:'住宿 12/24–12/28'};
 const STAY_OSAKA={lat:34.6538,lng:135.4889,name:'八万の宿',note:'住宿 12/29–12/31'};
 
-function makeMap(id,spots,color,zoom,stays){
-  const m=L.map(id,{scrollWheelZoom:false}).setView([spots[0].lat,spots[0].lng],zoom||10);
+function makeMap(id,spots,color,zoom,stays,noLine){
+  // On touch screens one-finger drag would trap page scrolling: unlock panning after the first tap
+  const touch=L.Browser.mobile;
+  const m=L.map(id,{scrollWheelZoom:false,dragging:!touch}).setView([spots[0].lat,spots[0].lng],zoom||10);
+  if(touch){
+    const el=m.getContainer();
+    el.classList.add('map-locked');
+    m.once('click',function(){m.dragging.enable();el.classList.remove('map-locked');});
+  }
   L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
-  const bounds=[];
+  const bounds=[],markers=[];
   spots.forEach(function(s,i){
-    const mk=L.marker([s.lat,s.lng],{icon:s.stay?stayIcon():numIcon(i+1,color)}).addTo(m);
-    mk.bindPopup('<strong>�'+String.fromCharCode(0x2776+i)+' '+s.name+'</strong><br>'+s.note);
+    const mk=L.marker([s.lat,s.lng],{icon:s.stay?stayIcon():numIcon(i+1,s.color||color)}).addTo(m);
+    mk.bindPopup('<strong>'+String.fromCharCode(0x2776+i)+' '+s.name+'</strong><br>'+s.note);
+    mk.bindTooltip(s.label||s.name,{permanent:true,direction:'right',offset:[14,0],className:'map-label'});
+    markers.push(mk);
     bounds.push([s.lat,s.lng]);
   });
-  if(spots.length>1){
+  if(spots.length>1&&!noLine){
     // draw dashed line
     L.polyline(bounds,{color:color,weight:2,opacity:.5,dashArray:'6,8'}).addTo(m);
   }
@@ -583,6 +505,27 @@ function makeMap(id,spots,color,zoom,stays){
     bounds.push([s.lat,s.lng]);
   });
   if(bounds.length>1) m.fitBounds(bounds,{padding:[32,32]});
+  placeLabels(markers);
+  m.on('zoomend',function(){placeLabels(markers);});
+}
+
+// Name labels: try right, left, top, bottom and keep the first side that overlaps no other label or marker
+const LABEL_SIDES=[['right',[14,0]],['left',[-14,0]],['top',[0,-14]],['bottom',[0,14]]];
+function placeLabels(markers){
+  function hit(a,b){return a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;}
+  const taken=markers.map(function(mk){return mk.getElement().getBoundingClientRect();});
+  markers.forEach(function(mk){
+    const text=mk.getTooltip().getContent();
+    let best=null;
+    LABEL_SIDES.some(function(side){
+      mk.unbindTooltip().bindTooltip(text,{permanent:true,direction:side[0],offset:side[1],className:'map-label'});
+      const r=mk.getTooltip().getElement().getBoundingClientRect();
+      const free=!taken.some(function(t){return hit(r,t);});
+      if(!best) best=side;
+      if(free){best=side;taken.push(r);return true;}
+      return false;
+    }) || (mk.unbindTooltip().bindTooltip(text,{permanent:true,direction:best[0],offset:best[1],className:'map-label'}),taken.push(mk.getTooltip().getElement().getBoundingClientRect()));
+  });
 }
 
 // Info tips: fixed-position so table overflow doesn't clip them
@@ -607,6 +550,20 @@ document.addEventListener('click',function(){
 window.addEventListener('scroll',function(){
   document.querySelectorAll('.info-tip.open').forEach(function(x){x.classList.remove('open')});
 },{passive:true});
+
+// Static tables become cards on phones: label each cell with its column header
+document.querySelectorAll('.tbl-wrap table').forEach(function(t){
+  if(t.closest('#expenses')||t.closest('#food')) return;
+  const heads=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent});
+  t.classList.add('cards');
+  t.querySelectorAll('tbody tr').forEach(function(tr){
+    [].forEach.call(tr.children,function(td,i){
+      if(i===0){td.classList.add('ct');return;}
+      td.setAttribute('data-label',heads[i]||'');
+      if(td.textContent.trim()==='—') td.classList.add('dash');
+    });
+  });
+});
 
 // Colors
 const CK='#5b7e5f',CT='#2d5a7b',CO='#9b5c2e',CM='#8888a0';
@@ -668,101 +625,166 @@ makeMap('map8',[
 ],CM,undefined,[STAY_OSAKA]);
 
 // RESTAURANT MAPS
-makeMap('map-okonomiyaki',[
-  {lat:34.6656,lng:135.5045,name:'福太郎 本店',note:'Tabelog 3.70｜近鐵日本橋｜¥2,000–3,000｜🏠 地鐵 ~20 分'},
-  {lat:34.7047,lng:135.4906,name:'お好み焼 きじ 梅田スカイビル店',note:'Tabelog 3.69｜梅田スカイビル B1｜¥2,000–3,000｜🏠 JR＋步行 ~35 分'},
-  {lat:34.662,lng:135.536,name:'お好み焼 オモニ 本店',note:'Tabelog 3.66｜鶴橋｜¥1,000–2,000｜🏠 JR ~25 分'},
-  {lat:34.7063,lng:135.5116,name:'お好み焼 千草',note:'Tabelog 3.65｜天滿｜¥1,000–2,000｜🏠 JR ~30 分'},
-  {lat:34.6736,lng:135.4927,name:'お好み たまちゃん viva',note:'Tabelog 3.65｜四ツ橋｜¥4,000–5,000｜🏠 地鐵 ~20 分'},
-  {lat:34.6663,lng:135.5241,name:'お好み焼き あじくらや',note:'Tabelog 3.60｜上本町｜¥3,000–4,000｜🏠 地鐵 ~30 分'},
-  {lat:34.6684,lng:135.5032,name:'美津の',note:'Tabelog 3.55｜道頓堀｜¥2,000–3,000｜🏠 地鐵 ~20 分'},
-  {lat:34.7032,lng:135.5051,name:'ひろかずや 東通り店',note:'Tabelog 3.49｜梅田東通り｜¥1,000–2,000｜🏠 地鐵 ~30 分'},
-  {lat:34.6653,lng:135.5042,name:'粉もん處 光圀 裏なんば店',note:'Tabelog 3.48｜裏なんば｜¥5,000–6,000｜🏠 地鐵 ~20 分'}
-],'#d35400',12,[STAY_OSAKA]);
+// FOOD: restaurants by city × category; tiers come from each category's own price thresholds
+const FOOD=[
+  {"c":"osaka","k":"okonomiyaki","n":"福太郎 本店","u":"https://tabelog.com/osaka/A2701/A270202/27002665/","r":"3.70","a":"近鐵日本橋","t":"地鐵 ~20 分","p":"¥2,000–3,000","m":"百名店；難波散策順路","lat":34.6656,"lng":135.5045},
+  {"c":"osaka","k":"okonomiyaki","n":"お好み焼 きじ 梅田スカイビル店","u":"https://tabelog.com/osaka/A2701/A270101/27000322/","r":"3.69","a":"梅田スカイビル B1","t":"JR＋步行 ~35 分","p":"¥2,000–3,000","m":"百名店；名物モダン焼き；木定休","lat":34.7047,"lng":135.4906,"s":"きじ 梅田"},
+  {"c":"osaka","k":"okonomiyaki","n":"お好み焼 オモニ 本店","u":"https://tabelog.com/osaka/A2701/A270205/27000560/","r":"3.66","a":"鶴橋","t":"JR ~25 分","p":"¥1,000–2,000","m":"百名店；鶴橋韓國城旁；月火定休","lat":34.662,"lng":135.536,"s":"オモニ"},
+  {"c":"osaka","k":"okonomiyaki","n":"お好み焼 千草","u":"https://tabelog.com/osaka/A2701/A270103/27002204/","r":"3.65","a":"天滿","t":"JR ~30 分","p":"¥1,000–2,000","m":"百名店；天神橋筋商店街；火定休","lat":34.7063,"lng":135.5116},
+  {"c":"osaka","k":"okonomiyaki","n":"お好み たまちゃん viva","u":"https://tabelog.com/osaka/A2701/A270201/27069514/","r":"3.65","a":"四ツ橋","t":"地鐵 ~20 分","p":"¥4,000–5,000","m":"百名店；蒸し豚必點；僅晚餐","lat":34.6736,"lng":135.4927},
+  {"c":"osaka","k":"okonomiyaki","n":"お好み焼き あじくらや","u":"https://tabelog.com/osaka/A2701/A270205/27103780/","r":"3.60","a":"上本町","t":"地鐵 ~30 分","p":"¥3,000–4,000","m":"百名店；自訂組合；觀光客少","lat":34.6663,"lng":135.5241},
+  {"c":"osaka","k":"okonomiyaki","n":"美津の","u":"https://tabelog.com/osaka/A2701/A270202/27001278/","r":"3.55","a":"道頓堀","t":"地鐵 ~20 分","p":"¥2,000–3,000","m":"百名店；山芋焼名物；不接受預約、常排隊","lat":34.6684,"lng":135.5032},
+  {"c":"osaka","k":"okonomiyaki","n":"ひろかずや 東通り店","u":"https://tabelog.com/osaka/A2701/A270103/27006484/","r":"3.49","a":"梅田東通り","t":"地鐵 ~30 分","p":"¥1,000–2,000","m":"百名店；營業到深夜；僅晚餐","lat":34.7032,"lng":135.5051},
+  {"c":"osaka","k":"okonomiyaki","n":"粉もん處 光圀 裏なんば店","u":"https://tabelog.com/osaka/A2701/A270202/27139866/","r":"3.48","a":"裏なんば","t":"地鐵 ~20 分","p":"¥5,000–6,000","m":"百名店；鐵板燒＋お好み焼き","lat":34.6653,"lng":135.5042,"s":"光圀 裏なんば"},
+  {"c":"osaka","k":"yakiniku","n":"京松蘭 本店","u":"https://tabelog.com/osaka/A2701/A270107/27090232/","r":"3.91","a":"大阪京橋","t":"JR ~30 分","p":"¥8,000–10,000","m":"百名店；僅晚餐；月定休","lat":34.696,"lng":135.5308},
+  {"c":"osaka","k":"yakiniku","n":"焼肉政ちゃん","u":"https://tabelog.com/osaka/A2701/A270406/27023255/","r":"3.82","a":"大阪津守（西成）","t":"步行 ~12 分","p":"¥6,000–8,000","m":"百名店；離大阪住宿最近；僅晚餐","lat":34.6464,"lng":135.4867},
+  {"c":"kyoto","k":"yakiniku","n":"肉料理 荒川","u":"https://tabelog.com/kyoto/A2601/A260201/26006491/","r":"3.76","a":"京都河原町","t":"地鐵＋阪急 ~20 分","p":"¥15,000–20,000","m":"百名店；家族經營老店；水定休","lat":35.0046,"lng":135.7702},
+  {"c":"kyoto","k":"yakiniku","n":"焼肉矢澤 京都","u":"https://tabelog.com/kyoto/A2601/A260201/26028368/","r":"3.75","a":"京都四條烏丸","t":"地鐵 1 站＋步行 ~10 分","p":"¥10,000–15,000","m":"百名店；午餐 ¥3,000–4,000 CP 值高","lat":35.0023,"lng":135.7616},
+  {"c":"kyoto","k":"yakiniku","n":"りきちゃん 祇園店","u":"https://tabelog.com/kyoto/A2601/A260301/26036373/","r":"3.69","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥20,000–30,000","m":"百名店；高單價；要預約","lat":35.0035,"lng":135.7745},
+  {"c":"osaka","k":"yakiniku","n":"黒毛和牛焼肉善 天王寺店","u":"https://tabelog.com/osaka/A2701/A270203/27009790/","r":"3.41","a":"大阪阿倍野","t":"JR ~15 分","p":"¥4,000–5,000","m":"黒毛和牛吃到飽 ¥3,500 起；全年無休，營業到 01:00；Day 7 逛完通天閣順路；難波另有<a href=\"https://tabelog.com/osaka/A2701/A270202/27096564/\" target=\"_blank\" style=\"color:var(--accent)\">千日前店</a>（3.17）","lat":34.642,"lng":135.5135,"s":"焼肉善 天王寺"},
+  {"c":"osaka","k":"yakiniku","n":"黒毛和牛食べ放題 焼肉左近 道頓堀店","u":"https://tabelog.com/osaka/A2701/A270202/27146135/","r":"3.06","a":"大阪道頓堀","t":"地鐵 ~20 分","p":"¥5,720 起","m":"黒毛和牛吃到飽 2 小時；Day 7 道頓堀順路；營業 11:00–24:00；附近另有<a href=\"https://tabelog.com/osaka/A2701/A270202/27156067/\" target=\"_blank\" style=\"color:var(--accent)\">千日前店</a>","lat":34.6688,"lng":135.504,"s":"焼肉左近 道頓堀"},
+  {"c":"osaka","k":"unagi","n":"鰻 にしはら","u":"https://tabelog.com/osaka/A2701/A270104/27081196/","r":"3.74","a":"大阪谷町四丁目","t":"地鐵 ~30 分","p":"¥3,000–4,000","m":"百名店；座位少要預約；月定休","lat":34.6853,"lng":135.5147},
+  {"c":"osaka","k":"unagi","n":"うな次郎","u":"https://tabelog.com/osaka/A2701/A270103/27040987/","r":"3.72","a":"大阪天滿宮","t":"地鐵 ~30 分","p":"¥5,000–6,000","m":"百名店；午餐 ¥3,000–4,000；月定休","lat":34.6994,"lng":135.5127},
+  {"c":"kyoto","k":"unagi","n":"うなぎ屋 廣川","u":"https://tabelog.com/kyoto/A2601/A260403/26000921/","r":"3.71","a":"京都嵐山","t":"地鐵＋JR ~40 分","p":"¥6,000–8,000","m":"百名店；Day 3 嵐山午餐順路；要預約；月定休","lat":35.017,"lng":135.6773},
+  {"c":"kyoto","k":"unagi","n":"大國屋鰻兵衞","u":"https://tabelog.com/kyoto/A2601/A260201/26030320/","r":"3.68","a":"京都烏丸","t":"地鐵 1 站＋步行 ~15 分","p":"午 ¥6,000–8,000","m":"百名店；僅午餐；水定休","lat":35.0052,"lng":135.7633},
+  {"c":"kyoto","k":"unagi","n":"祇をん う桶や う","u":"https://tabelog.com/kyoto/A2601/A260301/26001387/","r":"3.62","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥4,000–5,000","m":"百名店；桶裝鰻魚飯；月定休","lat":35.0021,"lng":135.7744},
+  {"c":"osaka","k":"unagi","n":"本家柴藤","u":"https://tabelog.com/osaka/A2701/A270102/27000005/","r":"3.58","a":"大阪北浜","t":"地鐵 ~25 分","p":"¥6,000–8,000","m":"創業 300 年；関西風地焼き；月日定休","lat":34.69,"lng":135.5038},
+  {"c":"kyoto","k":"sushi","n":"東寿し","u":"https://tabelog.com/kyoto/A2601/A260304/26004618/","r":"3.72","a":"京都七條","t":"步行 ~15 分","p":"¥15,000–20,000","m":"午餐 ¥10,000–15,000；水木定休","lat":34.9919,"lng":135.7693},
+  {"c":"kyoto","k":"sushi","n":"鮨 おび乃","u":"https://tabelog.com/kyoto/A2601/A260202/26034813/","r":"3.70","a":"京都河原町","t":"步行 ~18 分","p":"¥15,000–20,000","m":"午餐 ¥5,000–6,000 最划算","lat":35.0055,"lng":135.7651},
+  {"c":"osaka","k":"sushi","n":"浪速 鮨波留加","u":"https://tabelog.com/osaka/A2701/A270206/27133734/","r":"3.64","a":"大阪大國町","t":"步行 ~13 分","p":"¥15,000–20,000","m":"離大阪住宿近；僅晚餐；月定休","lat":34.6546,"lng":135.4993},
+  {"c":"kyoto","k":"udon","n":"山元麺蔵","u":"https://tabelog.com/kyoto/A2601/A260301/26002504/","r":"3.95","a":"京都岡崎","t":"地鐵＋步行 ~30 分","p":"午 ¥1,000–2,000","m":"百名店；排隊名店；Day 4 東山順路","lat":35.0143,"lng":135.7848},
+  {"c":"osaka","k":"udon","n":"うどん棒 大阪本店","u":"https://tabelog.com/osaka/A2701/A270101/27003766/","r":"3.77","a":"大阪梅田","t":"地鐵 ~25 分","p":"¥1,000–2,000","m":"百名店；月定休","lat":34.699,"lng":135.4995},
+  {"c":"osaka","k":"udon","n":"踊るうどん 梅田店","u":"https://tabelog.com/osaka/A2701/A270101/27015312/","r":"3.76","a":"大阪北新地","t":"地鐵 ~25 分","p":"~¥999","m":"百名店；水定休","lat":34.6985,"lng":135.4993},
+  {"c":"osaka","k":"udon","n":"釜揚うどん一紀","u":"https://tabelog.com/osaka/A2701/A270406/27059480/","r":"3.75","a":"大阪今宮","t":"步行 ~5 分","p":"午 ~¥999","m":"百名店；離大阪住宿最近；僅午餐；日定休","lat":34.6514,"lng":135.4909},
+  {"c":"kyoto","k":"udon","n":"京うどん 生蕎麦 岡北","u":"https://tabelog.com/kyoto/A2601/A260302/26000919/","r":"3.69","a":"京都岡崎","t":"地鐵＋步行 ~30 分","p":"¥1,000–2,000","m":"百名店；山元麺蔵隔壁；火水定休","lat":35.0143,"lng":135.7848},
+  {"c":"kyoto","k":"udon","n":"祇をん 萬屋","u":"https://tabelog.com/kyoto/A2601/A260301/26000254/","r":"3.56","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥1,000–2,000","m":"ねぎうどん名物；Day 4 祇園順路","lat":35.0028,"lng":135.774},
+  {"c":"kyoto","k":"udon","n":"たわらや","u":"https://tabelog.com/kyoto/A2601/A260501/26002560/","r":"3.47","a":"京都北野","t":"公車 ~35 分","p":"¥1,000–2,000","m":"北野天満宮門前；一本うどん名物，常在午後就賣完；不定休；不收信用卡","lat":35.0276,"lng":135.7358},
+  {"c":"osaka","k":"ramen","n":"麦と麺助","u":"https://tabelog.com/osaka/A2701/A270101/27104891/","r":"3.92","a":"大阪中津","t":"地鐵 ~25 分","p":"¥3,000–4,000","m":"百名店；火定休","lat":34.7113,"lng":135.5},
+  {"c":"osaka","k":"ramen","n":"カドヤ食堂 総本店","u":"https://tabelog.com/osaka/A2701/A270105/27001084/","r":"3.84","a":"大阪西長堀","t":"地鐵＋步行 ~25 分","p":"¥1,000–2,000","m":"百名店；つけそば必點；火水定休","lat":34.6761,"lng":135.4838},
+  {"c":"osaka","k":"ramen","n":"人類みな麺類","u":"https://tabelog.com/osaka/A2701/A270301/27064584/","r":"3.75","a":"大阪南方","t":"地鐵 ~30 分","p":"~¥999","m":"百名店；本店；排隊","lat":34.7255,"lng":135.4992},
+  {"c":"kyoto","k":"ramen","n":"本家 第一旭 本店","u":"https://tabelog.com/kyoto/A2601/A260101/26000873/","r":"3.73","a":"京都車站","t":"地鐵 1 站＋步行 ~10 分","p":"~¥999","m":"百名店；京都醬油拉麵老店；木定休","lat":34.9867,"lng":135.7625},
+  {"c":"kyoto","k":"ramen","n":"貝だし麺 きた田","u":"https://tabelog.com/kyoto/A2601/A260101/26036754/","r":"3.70","a":"京都車站","t":"地鐵 1 站＋步行 ~10 分","p":"¥1,000–2,000","m":"百名店；蛤蜊清湯系","lat":34.9873,"lng":135.7548},
+  {"c":"osaka","k":"tonkatsu","n":"とんかつ ふじ井","u":"https://tabelog.com/osaka/A2701/A270304/27131908/","r":"4.15","a":"大阪千林","t":"地鐵＋京阪 ~45 分","p":"¥4,000–5,000","m":"百名店；大阪豬排第一；火金定休","lat":34.7238,"lng":135.5543},
+  {"c":"osaka","k":"tonkatsu","n":"epais","u":"https://tabelog.com/osaka/A2701/A270101/27072441/","r":"3.73","a":"大阪北新地","t":"地鐵 ~25 分","p":"¥5,000–6,000","m":"百名店；午餐 ¥2,000–3,000；日定休","lat":34.6976,"lng":135.4996},
+  {"c":"osaka","k":"tonkatsu","n":"ニューベイブ","u":"https://tabelog.com/osaka/A2701/A270104/27121557/","r":"3.70","a":"大阪谷町四丁目","t":"地鐵 ~30 分","p":"¥3,000–4,000","m":"百名店；午餐 ¥1,000–2,000","lat":34.6831,"lng":135.5122},
+  {"c":"kyoto","k":"tonkatsu","n":"とんかつ山本","u":"https://tabelog.com/kyoto/A2601/A260202/26006075/","r":"3.65","a":"京都市役所前","t":"地鐵＋步行 ~20 分","p":"¥3,000–4,000","m":"百名店；日定休","lat":35.0143,"lng":135.7682},
+  {"c":"kyoto","k":"tempura","n":"天ぷら 京星","u":"https://tabelog.com/kyoto/A2601/A260301/26006057/","r":"3.84","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥15,000–20,000","m":"百名店；僅晚餐；日定休","lat":35.0051,"lng":135.7757},
+  {"c":"kyoto","k":"tempura","n":"天婦羅処 京林泉","u":"https://tabelog.com/kyoto/A2601/A260101/26000484/","r":"3.65","a":"京都車站","t":"地鐵 1 站＋步行 ~10 分","p":"¥8,000–10,000","m":"百名店；午餐 ¥4,000–5,000；月定休","lat":34.9858,"lng":135.7594},
+  {"c":"kyoto","k":"tempura","n":"京・富小路 天ぷら吉川","u":"https://tabelog.com/kyoto/A2601/A260202/26001150/","r":"3.62","a":"京都御池","t":"地鐵 2 站＋步行 ~15 分","p":"¥20,000–30,000","m":"百名店；午餐 ¥6,000–8,000；火水定休","lat":35.0103,"lng":135.7648},
+  {"c":"kyoto","k":"kyoryori","n":"啐啄 つか本","u":"https://tabelog.com/kyoto/A2601/A260301/26013373/","r":"4.49","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥30,000–40,000","m":"百名店；很難訂，要提早預約；水定休","lat":35.0019,"lng":135.7743},
+  {"c":"kyoto","k":"kyoryori","n":"京都和久傳","u":"https://tabelog.com/kyoto/A2601/A260101/26000863/","r":"3.76","a":"京都車站","t":"地鐵 1 站＋步行 ~10 分","p":"¥10,000–15,000","m":"名料亭和久傳的車站店；午餐 ¥4,000–5,000","lat":34.9857,"lng":135.757},
+  {"c":"kyoto","k":"stay","n":"今西軒","u":"https://tabelog.com/kyoto/A2601/A260201/26002101/","r":"3.71","a":"烏丸五条","t":"步行 ~3 分","p":"~¥999","m":"百名店；おはぎ（和菓子）老店；外帶","lat":34.9954,"lng":135.7589},
+  {"c":"kyoto","k":"stay","n":"吟醸らーめん 久保田","u":"https://tabelog.com/kyoto/A2601/A260101/26004660/","r":"3.73","a":"五条","t":"步行 ~8 分","p":"¥1,000–2,000","m":"拉麵百名店；つけ麺","lat":34.9929,"lng":135.7552},
+  {"c":"kyoto","k":"stay","n":"一凛","u":"https://tabelog.com/kyoto/A2601/A260101/26043072/","r":"3.51","a":"五条","t":"步行 ~6 分","p":"¥5,000–6,000","m":"日本料理；午餐 ¥2,000–3,000；水定休","lat":34.9977,"lng":135.7576},
+  {"c":"kyoto","k":"stay","n":"むろまち 加地","u":"https://tabelog.com/kyoto/A2601/A260201/26018600/","r":"3.68","a":"四条烏丸南","t":"步行 ~7 分","p":"¥8,000–10,000","m":"日本料理・居酒屋；僅晚餐；木定休","lat":34.9988,"lng":135.7578},
+  {"c":"kyoto","k":"stay","n":"米処いなもと","u":"https://tabelog.com/kyoto/A2601/A260101/26040610/","r":"3.73","a":"五条","t":"步行 ~8 分","p":"¥10,000–15,000","m":"日本料理；僅晚餐","lat":34.9973,"lng":135.7549},
+  {"c":"kyoto","k":"stay","n":"アジェ 松原本店","u":"https://tabelog.com/kyoto/A2601/A260201/26000080/","r":"3.68","a":"松原","t":"步行 ~12 分","p":"¥4,000–5,000","m":"燒肉百名店；ホルモン；水木定休","lat":34.9992,"lng":135.7683},
+  {"c":"kyoto","k":"stay","n":"櫻バー","u":"https://tabelog.com/kyoto/A2601/A260201/26006086/","r":"3.67","a":"松原","t":"步行 ~15 分","p":"¥3,000–4,000","m":"居酒屋百名店；海鮮；日定休","lat":34.996,"lng":135.7718},
+  {"c":"osaka","k":"stay","n":"無鉄砲 大阪店","u":"https://tabelog.com/osaka/A2701/A270206/27005006/","r":"3.71","a":"今宮戎","t":"步行 ~12 分","p":"¥1,000–2,000","m":"拉麵百名店；濃厚豚骨；月定休；現金","lat":34.6546,"lng":135.5002},
+  {"c":"osaka","k":"stay","n":"手作りうどん 天粉盛","u":"https://tabelog.com/osaka/A2701/A270206/27111140/","r":"3.69","a":"大國町","t":"步行 ~12 分","p":"午 ~¥999","m":"烏龍麵百名店；僅午餐；日定休；現金","lat":34.6548,"lng":135.499},
+  {"c":"osaka","k":"stay","n":"カレーや マドラス","u":"https://tabelog.com/osaka/A2701/A270206/27001518/","r":"3.65","a":"恵美須町","t":"地鐵＋步行 ~15 分","p":"~¥999","m":"咖哩百名店","lat":34.6599,"lng":135.5067},
+  {"c":"osaka","k":"stay","n":"千成屋珈琲","u":"https://tabelog.com/osaka/A2701/A270206/27017860/","r":"3.63","a":"新世界","t":"步行 ~20 分","p":"~¥999","m":"百名店；ミックスジュース發祥","lat":34.6495,"lng":135.506},
+  {"c":"osaka","k":"stay","n":"お好み焼き ちとせ","u":"https://tabelog.com/osaka/A2701/A270206/27019100/","r":"3.59","a":"新世界・太子","t":"步行 ~22 分","p":"¥1,000–2,000","m":"大阪燒百名店；火水定休","lat":34.6475,"lng":135.5047},
+  {"c":"osaka","k":"stay","n":"グリル梵","u":"https://tabelog.com/osaka/A2701/A270206/27001105/","r":"3.58","a":"恵美須町","t":"步行 ~20 分","p":"¥2,000–3,000","m":"洋食百名店；ヘレカツサンド名物；售完即止","lat":34.6533,"lng":135.5063},
+  {"c":"osaka","k":"stay","n":"焼肉 一正","u":"https://tabelog.com/osaka/A2701/A270206/27060843/","r":"3.57","a":"大國町","t":"步行 ~9 分","p":"¥6,000–8,000","m":"燒肉；僅晚餐","lat":34.6557,"lng":135.4953},
+  {"c":"osaka","k":"stay","n":"やっこ","u":"https://tabelog.com/osaka/A2701/A270206/27003532/","r":"3.53","a":"新世界","t":"步行 ~20 分","p":"¥2,000–3,000","m":"串揚げ；月火金定休 → 只有 12/30（三）能去；現金","lat":34.6516,"lng":135.5061},
+  {"c":"osaka","k":"stay","n":"八重勝","u":"https://tabelog.com/osaka/A2701/A270206/27000443/","r":"3.49","a":"新世界 ジャンジャン横丁","t":"JR 1 站＋步行 ~15 分","p":"午 ¥1,000–2,000","m":"串カツ・どて焼；木定休；現金；常排隊","lat":34.6497,"lng":135.506},
+  {"c":"osaka","k":"stay","n":"てんぐ","u":"https://tabelog.com/osaka/A2701/A270206/27000442/","r":"3.49","a":"新世界 ジャンジャン横丁","t":"JR 1 站＋步行 ~15 分","p":"¥2,000–3,000","m":"串カツ；八重勝隔壁；現金","lat":34.6498,"lng":135.5061},
+  {"c":"kyoto","k":"okonomiyaki","n":"山本まんぼ","u":"https://tabelog.com/kyoto/A2601/A260101/26034294/","r":"3.68","a":"京都車站東","t":"地鐵 1 站＋步行 ~10 分","p":"¥1,000–2,000","m":"百名店；1948 年創業，京都名物まんぼ焼き；土日祝不可預約","lat":34.988,"lng":135.764},
+  {"c":"kyoto","k":"okonomiyaki","n":"広島鉄板 叶夢","u":"https://tabelog.com/kyoto/A2601/A260201/26020523/","r":"3.41","a":"松原通（五条）","t":"步行 ~6 分","p":"¥3,000–4,000","m":"廣島燒；座位多可預約；日定休","lat":34.9975,"lng":135.757},
+  {"c":"kyoto","k":"okonomiyaki","n":"あらた","u":"https://tabelog.com/kyoto/A2601/A260101/26001641/","r":"3.58","a":"東寺・京都車站八条口","t":"地鐵 1 站＋步行 ~12 分","p":"¥5,000–6,000","m":"百名店；あぎ（牛下巴肉）鐵板燒名物；僅晚餐；日定休","lat":34.981,"lng":135.756},
+  {"c":"kyoto","k":"yakiniku","n":"京の焼肉処 弘 京都駅前店","u":"https://tabelog.com/kyoto/A2601/A260101/26022699/","r":"3.44","a":"京都車站","t":"地鐵 1 站＋步行 ~5 分","p":"¥4,000–5,000","m":"京都在地燒肉連鎖；全年無休；可預約","lat":34.987,"lng":135.7605,"s":"弘 京都駅前"},
+  {"c":"kyoto","k":"yakiniku","n":"ヤキニク甲","u":"https://tabelog.com/kyoto/A2601/A260202/26030731/","r":"3.46","a":"烏丸・蛸薬師","t":"地鐵 1 站＋步行 ~8 分","p":"¥5,000–6,000","m":"ホットレストラン 2025–2026；ユッケ名物；可預約","lat":35.006,"lng":135.761},
+  {"c":"kyoto","k":"yakiniku","n":"天壇 祇園本店","u":"https://tabelog.com/kyoto/A2601/A260301/26001422/","r":"3.36","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥6,000–8,000","m":"老字號；黃金色牛骨高湯沾醬；有包廂；可網路預約","lat":35.0035,"lng":135.772},
+  {"c":"kyoto","k":"unagi","n":"味彩 のと与","u":"https://tabelog.com/kyoto/A2601/A260201/26003761/","r":"3.48","a":"錦市場","t":"地鐵 1 站＋步行 ~10 分","p":"午 ¥3,000–4,000","m":"百名店 2024；川魚店 2 樓；僅午餐 11:00–15:00；不定休（多為水）","lat":35.005,"lng":135.764},
+  {"c":"kyoto","k":"sushi","n":"寿しのむさし 京都駅八条口店","u":"https://tabelog.com/kyoto/A2601/A260101/26003088/","r":"3.40","a":"京都車站（アスティ）","t":"地鐵 1 站＋步行 ~5 分","p":"1 皿 ¥146 起","m":"迴轉壽司；無休；不可預約，常排隊","lat":34.9855,"lng":135.759,"s":"むさし 八条口"},
+  {"c":"kyoto","k":"sushi","n":"いづう","u":"https://tabelog.com/kyoto/A2601/A260301/26000585/","r":"3.69","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥2,000–3,000","m":"鯖姿寿司老舖，1 人份約 ¥2,400；可外帶","lat":35.0045,"lng":135.7735},
+  {"c":"kyoto","k":"udon","n":"権太呂 四条本店","u":"https://tabelog.com/kyoto/A2601/A260202/26001546/","r":"—","a":"京都河原町","t":"地鐵＋步行 ~15 分","p":"¥2,000–3,000","m":"明治 43 年創業；名物權太呂鍋（うどんすき）¥5,000，網路只能訂鍋","lat":35.0045,"lng":135.7655},
+  {"c":"kyoto","k":"ramen","n":"Gion Duck Noodles","u":"https://tabelog.com/kyoto/A2601/A260301/26031755/","r":"3.67","a":"京都祇園","t":"公車 ~20 分／計程車 ~10 分","p":"¥2,000–3,000","m":"拉麵百名店；鴨拉麵；約 8 席，不可預約","lat":35.005,"lng":135.7725},
+  {"c":"kyoto","k":"tonkatsu","n":"京都 かつ田 かつざんまい","u":"https://tabelog.com/kyoto/A2601/A260201/26037748/","r":"3.44","a":"四条烏丸","t":"步行 ~10 分","p":"¥1,000–2,000","m":"定食附咖哩、白飯續碗；17 席不可預約","lat":35.002,"lng":135.7595,"s":"かつ田 かつざんまい"},
+  {"c":"kyoto","k":"tonkatsu","n":"名代とんかつ かつくら 四条寺町店","u":"https://tabelog.com/kyoto/A2601/A260201/26001920/","r":"3.14","a":"京都河原町","t":"地鐵＋步行 ~15 分","p":"¥2,000–3,000","m":"麥飯、高麗菜、味噌湯續碗；不可預約","lat":35.0035,"lng":135.767,"s":"かつくら 四条寺町"},
+  {"c":"kyoto","k":"tempura","n":"天丼まきの 京都寺町店","u":"https://tabelog.com/kyoto/A2601/A260202/26028159/","r":"3.42","a":"京都河原町（寺町）","t":"地鐵＋步行 ~20 分","p":"¥1,000–2,000","m":"現炸天丼；常排隊；不可預約","lat":35.008,"lng":135.7672},
+  {"c":"kyoto","k":"kyoryori","n":"京菜味のむら 烏丸本店","u":"https://tabelog.com/kyoto/A2601/A260201/26025764/","r":"3.49","a":"烏丸・蛸薬師","t":"地鐵 1 站＋步行 ~5 分","p":"¥1,000–2,000","m":"おばんざい定食，早餐限 100 人；食券制不可預約","lat":35.0055,"lng":135.7585,"s":"京菜味のむら"},
+  {"c":"kyoto","k":"kyoryori","n":"まるたけえびす豆八 先斗町","u":"https://tabelog.com/kyoto/A2601/A260201/26021180/","r":"3.45","a":"先斗町","t":"地鐵＋步行 ~20 分","p":"¥4,000–5,000","m":"豆腐料理＋おばんざい套餐；可預約","lat":35.005,"lng":135.771},
+  {"c":"kyoto","k":"kyoryori","n":"先斗町 ますだ","u":"https://tabelog.com/kyoto/A2601/A260201/26000698/","r":"3.51","a":"先斗町","t":"地鐵＋步行 ~20 分","p":"¥8,000–10,000","m":"司馬遼太郎常去的おばんざい割烹；僅晚餐；日定休","lat":35.0045,"lng":135.7712},
+  {"c":"osaka","k":"yakiniku","n":"肉匠なか田 本店","u":"https://tabelog.com/osaka/A2701/A270202/27001305/","r":"3.68","a":"難波","t":"地鐵 ~15 分","p":"¥15,000–20,000","m":"燒肉百名店；月定休；可網路預約","lat":34.667,"lng":135.502},
+  {"c":"osaka","k":"sushi","n":"回転すし さかえ 阪急東通り店","u":"https://tabelog.com/osaka/A2701/A270101/27002305/","r":"3.47","a":"梅田東通り","t":"地鐵 ~25 分","p":"¥1,000–2,000","m":"一皿均一價；營業到深夜；不可預約；水定休","lat":34.7045,"lng":135.502,"s":"さかえ 東通り"},
+  {"c":"osaka","k":"sushi","n":"寿司常","u":"https://tabelog.com/osaka/A2701/A270103/27094765/","r":"3.66","a":"大阪天満宮","t":"地鐵 ~30 分","p":"¥8,000–10,000","m":"1891 年創業，バッテラ發祥；午餐 ¥2,000–3,000；月火水定休","lat":34.696,"lng":135.513},
+  {"c":"osaka","k":"tonkatsu","n":"仙豆","u":"https://tabelog.com/osaka/A2701/A270202/27111114/","r":"3.35","a":"千日前・日本橋","t":"地鐵 ~15 分","p":"¥1,000–2,000","m":"厚切豬排定食 ¥1,280 起","lat":34.667,"lng":135.505},
+  {"c":"osaka","k":"tempura","n":"日本橋 一味禅","u":"https://tabelog.com/osaka/A2701/A270202/27065843/","r":"3.35","a":"日本橋","t":"地鐵 1 站＋步行 ~10 分","p":"¥1,000–2,000","m":"天丼；吧台小店；只收現金","lat":34.66,"lng":135.505},
+  {"c":"osaka","k":"tempura","n":"天ぷら nuu nuu（舊店名 天星）","u":"https://tabelog.com/osaka/A2701/A270103/27080127/","r":"3.69","a":"天神橋筋六丁目","t":"地鐵 ~30 分","p":"¥5,000–6,000","m":"天ぷら百名店 2025；午間定食約 ¥2,000","lat":34.709,"lng":135.511,"s":"nuu nuu（天星）"},
+  {"c":"osaka","k":"tempura","n":"北新地 天富","u":"https://tabelog.com/osaka/A2701/A270101/27002018/","r":"3.60","a":"北新地","t":"地鐵 ~25 分","p":"¥15,000–20,000","m":"天ぷら百名店 2025；午餐 ¥2,000–3,000；日祝定休","lat":34.6965,"lng":135.4975},
+  {"c":"osaka","k":"udon","n":"美々卯 本町店","u":"https://tabelog.com/osaka/A2701/A270106/27000098/","r":"3.31","a":"本町","t":"地鐵 ~20 分","p":"¥5,000–6,000","m":"うどんすき元祖，1 人份 ¥4,800；可網路預約","lat":34.6845,"lng":135.501}
+];
+const FOOD_CATS=[
+  ['okonomiyaki','🟠','大阪燒（お好み焼き）',[2000,4000]],
+  ['yakiniku','🔴','燒肉（焼肉）',[6000,10000]],
+  ['unagi','🟤','鰻魚飯（うなぎ）',[4000,6000]],
+  ['sushi','🔵','壽司（寿司）',[5000,15000]],
+  ['udon','🟡','烏龍麵（うどん）',[2000,4000]],
+  ['ramen','🟣','拉麵（ラーメン）',[1000,2000]],
+  ['tonkatsu','🐷','豬排（とんかつ）',[2000,4000]],
+  ['tempura','🍤','天婦羅（天ぷら）',[3000,10000]],
+  ['kyoryori','🏯','京料理・おばんざい',[5000,15000]],
+  ['stay','🟢','住宿周邊',null]
+];
+const FOOD_CITIES=[
+  ['kyoto','🏯 京都','12/24–12/28 住文 Aya inn 烏丸五条',STAY_KYOTO,'文 Aya inn 烏丸五条步行 15 分鐘內，Day 1–4 早晚就近吃。'],
+  ['osaka','🏮 大阪','12/29–12/31 住八万の宿',STAY_OSAKA,'八万の宿步行或 1–2 站可到。12/29（二）晚餐、12/30（三）Day 7 逛完通天閣可就近吃。']
+];
+const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
+(function(){
+  function yen(n){return '¥'+n.toLocaleString()}
+  function tierOf(r,lim){
+    if(!lim) return -1;
+    const v=+r.p.replace(/,/g,'').match(/¥(\d+)/)[1];
+    return v<lim[0]?0:v<lim[1]?1:2;
+  }
+  function score(r){return parseFloat(r.r)||0}
+  const root=document.getElementById('food-root');
+  const maps=[];
+  FOOD_CITIES.forEach(function(city){
+    const [cid,cname,csub,stay,stayDesc]=city;
+    const cats=FOOD_CATS.filter(function(c){return FOOD.some(function(r){return r.c===cid&&r.k===c[0]})});
+    let html='<h3 class="food-city" id="food-'+cid+'">'+cname+'<small>'+csub+'</small></h3><nav class="chips">'
+      +cats.map(function(c){return '<a href="#food-'+cid+'-'+c[0]+'">'+c[1]+' '+c[2].replace(/（.*/,'')+'</a>'}).join('')+'</nav>';
+    cats.forEach(function(c){
+      const [key,icon,label,lim]=c;
+      const list=FOOD.filter(function(r){return r.c===cid&&r.k===key}).map(function(r){return Object.assign({tier:tierOf(r,lim)},r)});
+      if(lim) list.sort(function(x,y){return x.tier-y.tier||score(y)-score(x)});
+      const id='food-'+cid+'-'+key;
+      html+='<div class="food-cat" id="'+id+'"><h4>'+icon+' '+label+' <span class="cnt">'+list.length+' 間</span></h4>';
+      if(lim){
+        const ranges=['&lt; '+yen(lim[0]),yen(lim[0])+'–'+yen(lim[1]-1),'≥ '+yen(lim[1])];
+        html+='<p class="tier-legend">'+ranges.map(function(t,i){
+          const n=list.filter(function(r){return r.tier===i}).length;
+          return '<span><span class="tier t'+i+'">'+['低','中','高'][i]+'</span>'+t+(n?'':'<em>（無合適店家）</em>')+'</span>';
+        }).join('')+'</p>';
+      } else {
+        html+='<p class="tier-legend">'+stayDesc+'</p>';
+      }
+      html+='<div id="map-'+id+'" class="day-map" style="height:320px"></div>';
+      html+='<div class="tbl-wrap"><table class="cards"><thead><tr><th>店名</th><th>Tabelog</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>'
+        +list.map(function(r,i){
+          const col=r.tier<0?'var(--stay-food)':TIER_COLORS[r.tier];
+          const badge=r.tier<0?'':'<span class="tier t'+r.tier+'">'+['低','中','高'][r.tier]+'</span>';
+          return '<tr><td class="ct"><span class="row-num" style="background:'+col+'">'+(i+1)+'</span><a href="'+r.u+'" target="_blank">'+r.n+'</a></td>'
+            +'<td data-label="Tabelog">'+r.r+'</td><td data-label="區域">'+r.a+'</td><td data-label="從住宿">'+r.t+'</td>'
+            +'<td data-label="價位">'+badge+r.p+'</td><td data-label="備註">'+r.m+'</td></tr>';
+        }).join('')+'</tbody></table></div></div>';
+      maps.push([id,list,stay,lim]);
+    });
+    root.insertAdjacentHTML('beforeend',html);
+  });
+  maps.forEach(function(x){
+    const [id,list,stay,lim]=x;
+    makeMap('map-'+id,list.map(function(r){
+      return {lat:r.lat,lng:r.lng,name:r.n,label:r.s||r.n,color:r.tier<0?'var(--stay-food)':TIER_COLORS[r.tier],
+        note:'Tabelog '+r.r+'｜'+r.a+'｜'+r.p+'｜🏠 '+r.t};
+    }),'',13,[stay],true);
+  });
+})();
 
-makeMap('map-yakiniku',[
-  {lat:34.696,lng:135.5308,name:'京松蘭 本店',note:'Tabelog 3.91｜大阪京橋｜¥8,000–10,000｜🏠 JR ~30 分'},
-  {lat:34.6464,lng:135.4867,name:'焼肉政ちゃん',note:'Tabelog 3.82｜大阪津守（西成）｜¥6,000–8,000｜🏠 步行 ~12 分'},
-  {lat:35.0046,lng:135.7702,name:'肉料理 荒川',note:'Tabelog 3.76｜京都河原町｜¥15,000–20,000｜🏠 地鐵＋阪急 ~20 分'},
-  {lat:35.0023,lng:135.7616,name:'焼肉矢澤 京都',note:'Tabelog 3.75｜京都四條烏丸｜¥10,000–15,000｜🏠 地鐵 1 站＋步行 ~10 分'},
-  {lat:35.0035,lng:135.7745,name:'りきちゃん 祇園店',note:'Tabelog 3.69｜京都祇園｜¥20,000–30,000｜🏠 公車 ~20 分／計程車 ~10 分'},
-  {lat:34.6420,lng:135.5135,name:'黒毛和牛焼肉善 天王寺店',note:'Tabelog 3.41｜大阪阿倍野｜¥3,500 起（吃到飽）｜🏠 JR ~15 分'},
-  {lat:34.6688,lng:135.5040,name:'黒毛和牛食べ放題 焼肉左近 道頓堀店',note:'Tabelog 3.06｜大阪道頓堀｜¥5,720 起（吃到飽）｜🏠 地鐵 ~20 分'}
-],'#c0392b',9,[STAY_KYOTO,STAY_OSAKA]);
-
-makeMap('map-unagi',[
-  {lat:34.6853,lng:135.5147,name:'鰻 にしはら',note:'Tabelog 3.74｜大阪谷町四丁目｜¥3,000–4,000｜🏠 地鐵 ~30 分'},
-  {lat:34.6994,lng:135.5127,name:'うな次郎',note:'Tabelog 3.72｜大阪天滿宮｜¥5,000–6,000｜🏠 地鐵 ~30 分'},
-  {lat:35.017,lng:135.6773,name:'うなぎ屋 廣川',note:'Tabelog 3.71｜京都嵐山｜¥6,000–8,000｜🏠 地鐵＋JR ~40 分'},
-  {lat:35.0052,lng:135.7633,name:'大國屋鰻兵衞',note:'Tabelog 3.68｜京都烏丸｜午 ¥6,000–8,000｜🏠 地鐵 1 站＋步行 ~15 分'},
-  {lat:35.0021,lng:135.7744,name:'祇をん う桶や う',note:'Tabelog 3.62｜京都祇園｜¥4,000–5,000｜🏠 公車 ~20 分／計程車 ~10 分'},
-  {lat:34.69,lng:135.5038,name:'本家柴藤',note:'Tabelog 3.58｜大阪北浜｜¥6,000–8,000｜🏠 地鐵 ~25 分'}
-],'#7d5a3c',10,[STAY_KYOTO,STAY_OSAKA]);
-
-makeMap('map-sushi',[
-  {lat:34.9919,lng:135.7693,name:'東寿し',note:'Tabelog 3.72｜京都七條｜¥15,000–20,000｜🏠 步行 ~15 分'},
-  {lat:35.0055,lng:135.7651,name:'鮨 おび乃',note:'Tabelog 3.70｜京都河原町｜¥15,000–20,000｜🏠 步行 ~18 分'},
-  {lat:34.6546,lng:135.4993,name:'浪速 鮨波留加',note:'Tabelog 3.64｜大阪大國町｜¥15,000–20,000｜🏠 步行 ~13 分'}
-],'#2980b9',10,[STAY_KYOTO,STAY_OSAKA]);
-
-makeMap('map-udon',[
-  {lat:35.0143,lng:135.7848,name:'山元麺蔵',note:'Tabelog 3.95｜京都岡崎｜午 ¥1,000–2,000｜🏠 地鐵＋步行 ~30 分'},
-  {lat:34.699,lng:135.4995,name:'うどん棒 大阪本店',note:'Tabelog 3.77｜大阪梅田｜¥1,000–2,000｜🏠 地鐵 ~25 分'},
-  {lat:34.6985,lng:135.4993,name:'踊るうどん 梅田店',note:'Tabelog 3.76｜大阪北新地｜~¥999｜🏠 地鐵 ~25 分'},
-  {lat:34.6514,lng:135.4909,name:'釜揚うどん一紀',note:'Tabelog 3.75｜大阪今宮｜午 ~¥999｜🏠 步行 ~5 分'},
-  {lat:35.0143,lng:135.7848,name:'京うどん 生蕎麦 岡北',note:'Tabelog 3.69｜京都岡崎｜¥1,000–2,000｜🏠 地鐵＋步行 ~30 分'},
-  {lat:35.0028,lng:135.774,name:'祇をん 萬屋',note:'Tabelog 3.56｜京都祇園｜¥1,000–2,000｜🏠 公車 ~20 分／計程車 ~10 分'},
-  {lat:35.0276,lng:135.7358,name:'たわらや',note:'Tabelog 3.47｜京都北野｜¥1,000–2,000｜🏠 公車 ~35 分'}
-],'#f1c40f',10,[STAY_KYOTO,STAY_OSAKA]);
-
-makeMap('map-ramen',[
-  {lat:34.7113,lng:135.5,name:'麦と麺助',note:'Tabelog 3.92｜大阪中津｜¥3,000–4,000｜🏠 地鐵 ~25 分'},
-  {lat:34.6761,lng:135.4838,name:'カドヤ食堂 総本店',note:'Tabelog 3.84｜大阪西長堀｜¥1,000–2,000｜🏠 地鐵＋步行 ~25 分'},
-  {lat:34.7255,lng:135.4992,name:'人類みな麺類',note:'Tabelog 3.75｜大阪南方｜~¥999｜🏠 地鐵 ~30 分'},
-  {lat:34.9867,lng:135.7625,name:'本家 第一旭 本店',note:'Tabelog 3.73｜京都車站｜~¥999｜🏠 地鐵 1 站＋步行 ~10 分'},
-  {lat:34.9873,lng:135.7548,name:'貝だし麺 きた田',note:'Tabelog 3.70｜京都車站｜¥1,000–2,000｜🏠 地鐵 1 站＋步行 ~10 分'}
-],'#8e44ad',10,[STAY_KYOTO,STAY_OSAKA]);
-
-makeMap('map-tonkatsu',[
-  {lat:34.7238,lng:135.5543,name:'とんかつ ふじ井',note:'Tabelog 4.15｜大阪千林｜¥4,000–5,000｜🏠 地鐵＋京阪 ~45 分'},
-  {lat:34.6976,lng:135.4996,name:'epais',note:'Tabelog 3.73｜大阪北新地｜¥5,000–6,000｜🏠 地鐵 ~25 分'},
-  {lat:34.6831,lng:135.5122,name:'ニューベイブ',note:'Tabelog 3.70｜大阪谷町四丁目｜¥3,000–4,000｜🏠 地鐵 ~30 分'},
-  {lat:35.0143,lng:135.7682,name:'とんかつ山本',note:'Tabelog 3.65｜京都市役所前｜¥3,000–4,000｜🏠 地鐵＋步行 ~20 分'}
-],'#6d4c41',10,[STAY_KYOTO,STAY_OSAKA]);
-
-makeMap('map-tempura',[
-  {lat:35.0051,lng:135.7757,name:'天ぷら 京星',note:'Tabelog 3.84｜京都祇園｜¥15,000–20,000｜🏠 公車 ~20 分／計程車 ~10 分'},
-  {lat:34.9858,lng:135.7594,name:'天婦羅処 京林泉',note:'Tabelog 3.65｜京都車站｜¥8,000–10,000｜🏠 地鐵 1 站＋步行 ~10 分'},
-  {lat:35.0103,lng:135.7648,name:'京・富小路 天ぷら吉川',note:'Tabelog 3.62｜京都御池｜¥20,000–30,000｜🏠 地鐵 2 站＋步行 ~15 分'}
-],'#b7950b',13,[STAY_KYOTO]);
-
-makeMap('map-kyoryori',[
-  {lat:35.0019,lng:135.7743,name:'啐啄 つか本',note:'Tabelog 4.49｜京都祇園｜¥30,000–40,000｜🏠 公車 ~20 分／計程車 ~10 分'},
-  {lat:34.9857,lng:135.757,name:'京都和久傳',note:'Tabelog 3.76｜京都車站｜¥10,000–15,000｜🏠 地鐵 1 站＋步行 ~10 分'}
-],'#7b241c',13,[STAY_KYOTO]);
-
-makeMap('map-kyoto-stay',[
-  {lat:34.9954,lng:135.7589,name:'今西軒',note:'Tabelog 3.71｜烏丸五条｜~¥999｜🏠 步行 ~3 分'},
-  {lat:34.9929,lng:135.7552,name:'吟醸らーめん 久保田',note:'Tabelog 3.73｜五条｜¥1,000–2,000｜🏠 步行 ~8 分'},
-  {lat:34.9977,lng:135.7576,name:'一凛',note:'Tabelog 3.51｜五条｜¥5,000–6,000｜🏠 步行 ~6 分'},
-  {lat:34.9988,lng:135.7578,name:'むろまち 加地',note:'Tabelog 3.68｜四条烏丸南｜¥8,000–10,000｜🏠 步行 ~7 分'},
-  {lat:34.9973,lng:135.7549,name:'米処いなもと',note:'Tabelog 3.73｜五条｜¥10,000–15,000｜🏠 步行 ~8 分'},
-  {lat:34.9992,lng:135.7683,name:'アジェ 松原本店',note:'Tabelog 3.68｜松原｜¥4,000–5,000｜🏠 步行 ~12 分'},
-  {lat:34.996,lng:135.7718,name:'櫻バー',note:'Tabelog 3.67｜松原｜¥3,000–4,000｜🏠 步行 ~15 分'}
-],'#2e86c1',15,[STAY_KYOTO]);
-
-makeMap('map-osaka-stay',[
-  {lat:34.6546,lng:135.5002,name:'無鉄砲 大阪店',note:'Tabelog 3.71｜今宮戎｜¥1,000–2,000｜🏠 步行 ~12 分'},
-  {lat:34.6548,lng:135.499,name:'手作りうどん 天粉盛',note:'Tabelog 3.69｜大國町｜午 ~¥999｜🏠 步行 ~12 分'},
-  {lat:34.6599,lng:135.5067,name:'カレーや マドラス',note:'Tabelog 3.65｜恵美須町｜~¥999｜🏠 地鐵＋步行 ~15 分'},
-  {lat:34.6495,lng:135.506,name:'千成屋珈琲',note:'Tabelog 3.63｜新世界｜~¥999｜🏠 步行 ~20 分'},
-  {lat:34.6475,lng:135.5047,name:'お好み焼き ちとせ',note:'Tabelog 3.59｜新世界・太子｜¥1,000–2,000｜🏠 步行 ~22 分'},
-  {lat:34.6533,lng:135.5063,name:'グリル梵',note:'Tabelog 3.58｜恵美須町｜¥2,000–3,000｜🏠 步行 ~20 分'},
-  {lat:34.6557,lng:135.4953,name:'焼肉 一正',note:'Tabelog 3.57｜大國町｜¥6,000–8,000｜🏠 步行 ~9 分'},
-  {lat:34.6516,lng:135.5061,name:'やっこ',note:'Tabelog 3.53｜新世界｜¥2,000–3,000｜🏠 步行 ~20 分'},
-  {lat:34.6497,lng:135.506,name:'八重勝',note:'Tabelog 3.49｜新世界 ジャンジャン横丁｜午 ¥1,000–2,000｜🏠 JR 1 站＋步行 ~15 分'},
-  {lat:34.6498,lng:135.5061,name:'てんぐ',note:'Tabelog 3.49｜新世界 ジャンジャン横丁｜¥2,000–3,000｜🏠 JR 1 站＋步行 ~15 分'}
-],'#16a085',15,[STAY_OSAKA]);
 
 // EXPENSES: repo data (expenses.json) + unsynced entries in this browser's localStorage
 (function(){
