@@ -12,7 +12,7 @@
 :root{
   --ink:#1a1a2e;--sub:#4a4a6a;--mute:#8888a0;--border:#d4d4e0;
   --bg:#f7f6f3;--card:#fff;--accent:#2d5a7b;--accent-light:#e8f0f6;
-  --warm:#c45d3e;--tier-low:#3e8e5e;--tier-mid:#c98a14;--tier-high:#b03a2e;--stay-food:#2e86c1;
+  --warm:#c45d3e;--tier-low:#3e8e5e;--tier-mid:#c98a14;--tier-high:#b03a2e;--stay-food:#2e86c1;--loc:#1a73e8;
   --cat-okonomiyaki:#e67e22;--cat-yakiniku:#c0392b;--cat-unagi:#7b4a2a;--cat-sushi:#2e6fb7;--cat-udon:#c9a20a;--cat-ramen:#8e44ad;--cat-tonkatsu:#d46a8c;--cat-tempura:#e0a030;--cat-kyoryori:#5b7e5f;--warm-light:#fdf0ec;--tag-kyoto:#5b7e5f;--tag-tango:#2d5a7b;--tag-osaka:#9b5c2e;
   --font-serif:'Noto Serif TC',serif;--font-sans:'Noto Sans TC',sans-serif;
   --max-w:780px;
@@ -140,6 +140,10 @@ td.ct a{color:var(--accent);font-weight:700}
 .food-legend button[aria-pressed="false"]{opacity:.4;border-style:dashed}
 .map-hint{font-size:.74rem;color:var(--mute);margin:6px 0 4px}
 .gmap-btn{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:6px;background:var(--accent);color:#fff!important;font-size:12px;font-weight:600;text-decoration:none}
+.loc-btn a{display:block;width:30px;height:30px;line-height:30px;text-align:center;font-size:18px;color:var(--ink);background:var(--card);text-decoration:none;cursor:pointer}
+.loc-btn a.on{color:var(--loc)}
+.loc-dot{width:18px;height:18px;border-radius:50%;background:var(--loc);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.loc-acc{fill:var(--loc);fill-opacity:.12;stroke:var(--loc);stroke-opacity:.4;stroke-width:1}
 .map-locked::after{content:'點一下地圖即可拖曳';position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(26,26,46,.72);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;z-index:1000;pointer-events:none;white-space:nowrap}
 @media(max-width:600px){
   table.cards,table.cards tbody{display:block;width:100%;min-width:0}
@@ -508,10 +512,52 @@ function lockOnTouch(m){
   m.once('click',function(){m.dragging.enable();el.classList.remove('map-locked');});
 }
 
+// "My location": one shared watchPosition for every map, started only when a locate button is tapped
+const LOC={pos:null,acc:0,watching:false,pending:null,maps:[]};
+function showLoc(){
+  LOC.maps.forEach(function(x){
+    x.dot.setLatLng(LOC.pos).addTo(x.m);
+    x.acc.setLatLng(LOC.pos).setRadius(LOC.acc).addTo(x.m);
+    x.btn.classList.add('on');
+  });
+}
+function addLocate(m){
+  const x={m:m,
+    dot:L.marker([0,0],{icon:L.divIcon({className:'',html:'<div class="loc-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false,zIndexOffset:1000}),
+    acc:L.circle([0,0],{radius:1,className:'loc-acc',interactive:false})};
+  const ctl=L.control({position:'topleft'});
+  ctl.onAdd=function(){
+    const box=L.DomUtil.create('div','leaflet-bar loc-btn');
+    x.btn=L.DomUtil.create('a','',box);
+    x.btn.textContent='◎';x.btn.title='顯示我的位置';x.btn.setAttribute('role','button');
+    L.DomEvent.on(x.btn,'click',function(e){
+      L.DomEvent.stop(e);
+      if(LOC.pos){m.setView(LOC.pos,Math.max(m.getZoom(),15));return;}
+      if(!navigator.geolocation){alert('這個瀏覽器不支援定位');return;}
+      LOC.pending=m;
+      if(LOC.watching) return;
+      LOC.watching=true;
+      navigator.geolocation.watchPosition(function(p){
+        LOC.pos=[p.coords.latitude,p.coords.longitude];LOC.acc=p.coords.accuracy;
+        showLoc();
+        if(LOC.pending){LOC.pending.setView(LOC.pos,Math.max(LOC.pending.getZoom(),15));LOC.pending=null;}
+      },function(err){
+        LOC.watching=false;LOC.pending=null;
+        alert(err.code===1?'沒有定位權限：請在瀏覽器或手機設定允許這個網站使用位置':'暫時抓不到位置，請稍後再試');
+      },{enableHighAccuracy:true,maximumAge:10000});
+    });
+    return box;
+  };
+  ctl.addTo(m);
+  LOC.maps.push(x);
+  if(LOC.pos) showLoc();
+}
+
 function makeMap(id,spots,color,zoom,stays,noLine){
   const touch=L.Browser.mobile;
   const m=L.map(id,{scrollWheelZoom:false,dragging:!touch}).setView([spots[0].lat,spots[0].lng],zoom||10);
   lockOnTouch(m);
+  addLocate(m);
   L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
   const bounds=[],markers=[];
   spots.forEach(function(s,i){
@@ -851,6 +897,7 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
     const cid=city[0],stay=city[3];
     const m=L.map('map-food-'+cid+'-all',{scrollWheelZoom:false,dragging:!L.Browser.mobile});
     lockOnTouch(m);
+    addLocate(m);
     L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
     const groups={},bounds=[[stay.lat,stay.lng]];
     FOOD_CATS.forEach(function(c){
