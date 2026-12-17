@@ -159,6 +159,7 @@ td.ct a{color:var(--accent);font-weight:700}
 .near-list .nm{font-weight:600}
 .near-list .nm a{color:var(--ink)}
 .near-list .meta{font-size:.76rem;color:var(--sub)}
+.near-search{display:block;text-align:center}
 .near-list br{display:none}
 .near-list .gmap-btn{margin-top:6px;padding:4px 10px}
 .map-locked::after{content:'點一下地圖即可拖曳';position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(26,26,46,.72);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;z-index:1000;pointer-events:none;white-space:nowrap}
@@ -1180,6 +1181,7 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
   <div class="near-head"><h3>🍴 附近的口袋名單</h3><button type="button" id="near-close" aria-label="關閉">✕</button></div>
   <p class="near-status" id="near-status">定位中…</p>
   <div id="near-map"></div>
+  <a class="gmap-btn near-search" id="near-search" target="_blank" rel="noopener">🔍 在這一帶用 Google Maps 搜尋餐廳</a>
   <ul class="near-list" id="near-list"></ul>
 </div>
 <script>
@@ -1201,6 +1203,7 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
   }
   function query(){
     const here=m.getCenter(),view=m.getBounds();
+    document.getElementById('near-search').href='https://www.google.com/maps/search/restaurants/@'+here.lat.toFixed(5)+','+here.lng.toFixed(5)+','+Math.min(m.getZoom(),17)+'z';
     const all=FOOD.map(function(r){return {r:r,d:here.distanceTo([r.lat,r.lng])};}).sort(function(a,b){return a.d-b.d;});
     const inView=all.filter(function(x){return view.contains([x.r.lat,x.r.lng]);});
     const pick=(inView.length?inView:all.slice(0,MIN)).slice(0,MAX);
