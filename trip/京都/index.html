@@ -12,7 +12,8 @@
 :root{
   --ink:#1a1a2e;--sub:#4a4a6a;--mute:#8888a0;--border:#d4d4e0;
   --bg:#f7f6f3;--card:#fff;--accent:#2d5a7b;--accent-light:#e8f0f6;
-  --warm:#c45d3e;--tier-low:#3e8e5e;--tier-mid:#c98a14;--tier-high:#b03a2e;--stay-food:#2e86c1;--warm-light:#fdf0ec;--tag-kyoto:#5b7e5f;--tag-tango:#2d5a7b;--tag-osaka:#9b5c2e;
+  --warm:#c45d3e;--tier-low:#3e8e5e;--tier-mid:#c98a14;--tier-high:#b03a2e;--stay-food:#2e86c1;
+  --cat-okonomiyaki:#e67e22;--cat-yakiniku:#c0392b;--cat-unagi:#7b4a2a;--cat-sushi:#2e6fb7;--cat-udon:#c9a20a;--cat-ramen:#8e44ad;--cat-tonkatsu:#d46a8c;--cat-tempura:#e0a030;--cat-kyoryori:#5b7e5f;--warm-light:#fdf0ec;--tag-kyoto:#5b7e5f;--tag-tango:#2d5a7b;--tag-osaka:#9b5c2e;
   --font-serif:'Noto Serif TC',serif;--font-sans:'Noto Sans TC',sans-serif;
   --max-w:780px;
 }
@@ -129,6 +130,14 @@ tbody tr:hover{background:var(--accent-light)}
 .tier-legend em{font-style:normal;color:var(--mute)}
 .row-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:.68rem;font-weight:700;margin-right:6px;flex-shrink:0;vertical-align:1px}
 td.ct a{color:var(--accent);font-weight:700}
+.food-all{height:440px}
+.cat-marker{width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.labels-off .map-label{display:none}
+.food-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px}
+.food-legend button{font:inherit;font-size:.78rem;color:var(--ink);background:var(--card);border:2px solid var(--c);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:34px}
+.food-legend button small{color:var(--mute);font-size:.7rem}
+.food-legend button[aria-pressed="false"]{opacity:.4;border-style:dashed}
+.map-hint{font-size:.74rem;color:var(--mute);margin:6px 0 4px}
 .map-locked::after{content:'點一下地圖即可拖曳';position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(26,26,46,.72);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;z-index:1000;pointer-events:none;white-space:nowrap}
 @media(max-width:600px){
   table.cards,table.cards tbody{display:block;width:100%;min-width:0}
@@ -141,6 +150,7 @@ td.ct a{color:var(--accent);font-weight:700}
   table.cards td.ct::before,table.cards td.dash{display:none}
   .appendix,.content,.overview{padding-left:14px;padding-right:14px}
   .day-map{height:240px!important}
+  .day-map.food-all{height:380px!important}
   .info-block{padding:14px 16px}
 }
 @media(max-width:600px){
@@ -478,15 +488,18 @@ function stayIcon(){
 const STAY_KYOTO={lat:34.9955,lng:135.7606,name:'文 Aya inn 烏丸五条',note:'住宿 12/24–12/28'};
 const STAY_OSAKA={lat:34.6538,lng:135.4889,name:'八万の宿',note:'住宿 12/29–12/31'};
 
+// On touch screens one-finger drag would trap page scrolling: unlock panning after the first tap
+function lockOnTouch(m){
+  if(!L.Browser.mobile) return;
+  const el=m.getContainer();
+  el.classList.add('map-locked');
+  m.once('click',function(){m.dragging.enable();el.classList.remove('map-locked');});
+}
+
 function makeMap(id,spots,color,zoom,stays,noLine){
-  // On touch screens one-finger drag would trap page scrolling: unlock panning after the first tap
   const touch=L.Browser.mobile;
   const m=L.map(id,{scrollWheelZoom:false,dragging:!touch}).setView([spots[0].lat,spots[0].lng],zoom||10);
-  if(touch){
-    const el=m.getContainer();
-    el.classList.add('map-locked');
-    m.once('click',function(){m.dragging.enable();el.classList.remove('map-locked');});
-  }
+  lockOnTouch(m);
   L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
   const bounds=[],markers=[];
   spots.forEach(function(s,i){
@@ -722,17 +735,18 @@ const FOOD=[
   {"c":"kyoto","k":"udon","n":"冨美家 錦店","u":"https://tabelog.com/kyoto/A2601/A260201/26032351/","r":"3.37","a":"錦市場","t":"地鐵 1 站＋步行 ~8 分","p":"~¥999","m":"名物鍋燒烏龍麵「冨美家鍋」；營業 11:00–17:30；⚠️ 年末年始休，出發前確認","lat":35.005,"lng":135.762},
   {"c":"osaka","k":"udon","n":"道頓堀 今井 本店","u":"https://tabelog.com/osaka/A2701/A270202/27001289/","r":"3.58","a":"道頓堀","t":"地鐵 ~20 分","p":"¥1,000–2,000","m":"きつねうどん老舖；Day 7 道頓堀順路；水定休","lat":34.6687,"lng":135.503}
 ];
+// [key, heading dot, label, tier thresholds (dinner / person), overview-map symbol, overview-map color]
 const FOOD_CATS=[
-  ['okonomiyaki','🟠','大阪燒（お好み焼き）',[2000,4000]],
-  ['yakiniku','🔴','燒肉（焼肉）',[6000,10000]],
-  ['unagi','🟤','鰻魚飯（うなぎ）',[4000,6000]],
-  ['sushi','🔵','壽司（寿司）',[5000,15000]],
-  ['udon','🟡','烏龍麵（うどん）',[1000,2000]],
-  ['ramen','🟣','拉麵（ラーメン）',[1000,2000]],
-  ['tonkatsu','🐷','豬排（とんかつ）',[2000,4000]],
-  ['tempura','🍤','天婦羅（天ぷら）',[3000,10000]],
-  ['kyoryori','🏯','京料理・おばんざい',[5000,15000]],
-  ['stay','🟢','住宿周邊',null]
+  ['okonomiyaki','🟠','大阪燒（お好み焼き）',[2000,4000],'🥞','var(--cat-okonomiyaki)'],
+  ['yakiniku','🔴','燒肉（焼肉）',[6000,10000],'🥩','var(--cat-yakiniku)'],
+  ['unagi','🟤','鰻魚飯（うなぎ）',[4000,6000],'🐟','var(--cat-unagi)'],
+  ['sushi','🔵','壽司（寿司）',[5000,15000],'🍣','var(--cat-sushi)'],
+  ['udon','🟡','烏龍麵（うどん）',[1000,2000],'🥢','var(--cat-udon)'],
+  ['ramen','🟣','拉麵（ラーメン）',[1000,2000],'🍜','var(--cat-ramen)'],
+  ['tonkatsu','🐷','豬排（とんかつ）',[2000,4000],'🐷','var(--cat-tonkatsu)'],
+  ['tempura','🍤','天婦羅（天ぷら）',[3000,10000],'🍤','var(--cat-tempura)'],
+  ['kyoryori','🏯','京料理・おばんざい',[5000,15000],'🍱','var(--cat-kyoryori)'],
+  ['stay','🟢','住宿周邊',null,'🍴','var(--stay-food)']
 ];
 const FOOD_CITIES=[
   ['kyoto','🏯 京都','12/24–12/28 住文 Aya inn 烏丸五条',STAY_KYOTO,'文 Aya inn 烏丸五条步行 15 分鐘內，Day 1–4 早晚就近吃。'],
@@ -752,7 +766,14 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
   FOOD_CITIES.forEach(function(city){
     const [cid,cname,csub,stay,stayDesc]=city;
     const cats=FOOD_CATS.filter(function(c){return FOOD.some(function(r){return r.c===cid&&r.k===c[0]})});
-    let html='<h3 class="food-city" id="food-'+cid+'">'+cname+'<small>'+csub+'</small></h3><nav class="chips">'
+    let html='<h3 class="food-city" id="food-'+cid+'">'+cname+'<small>'+csub+'</small></h3>'
+      +'<div id="map-food-'+cid+'-all" class="day-map food-all"></div>'
+      +'<div class="food-legend" id="legend-'+cid+'">'+cats.map(function(c){
+        const n=FOOD.filter(function(r){return r.c===cid&&r.k===c[0]}).length;
+        return '<button type="button" aria-pressed="true" data-cat="'+c[0]+'" style="--c:'+c[5]+'">'+c[4]+' '+c[2].replace(/（.*/,'')+' <small>'+n+'</small></button>';
+      }).join('')+'</div>'
+      +'<p class="map-hint">點標記看店名與價位，放大地圖會顯示店名，點下方按鈕可隱藏或顯示該類料理。較遠的店（如嵐山、山科）縮小地圖就看得到。</p>'
+      +'<nav class="chips">'
       +cats.map(function(c){return '<a href="#food-'+cid+'-'+c[0]+'">'+c[1]+' '+c[2].replace(/（.*/,'')+'</a>'}).join('')+'</nav>';
     cats.forEach(function(c){
       const [key,icon,label,lim]=c;
@@ -788,6 +809,45 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
       return {lat:r.lat,lng:r.lng,name:r.n,label:r.s||r.n,color:r.tier<0?'var(--stay-food)':TIER_COLORS[r.tier],
         note:'Tabelog '+r.r+'｜'+r.a+'｜'+r.p+'｜🏠 '+r.t};
     }),'',13,[stay],true);
+  });
+  // Overview map per city: every restaurant, symbol + colour by category, toggled from the legend
+  FOOD_CITIES.forEach(function(city){
+    const cid=city[0],stay=city[3];
+    const m=L.map('map-food-'+cid+'-all',{scrollWheelZoom:false,dragging:!L.Browser.mobile});
+    lockOnTouch(m);
+    L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
+    const groups={},bounds=[[stay.lat,stay.lng]];
+    FOOD_CATS.forEach(function(c){
+      const [key,,label,lim,sym,col]=c;
+      groups[key]=L.layerGroup().addTo(m);
+      FOOD.filter(function(r){return r.c===cid&&r.k===key}).forEach(function(r){
+        const tier=tierOf(r,lim);
+        const icon=L.divIcon({className:'',html:'<div class="cat-marker" style="border-color:'+col+'">'+sym+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
+        L.marker([r.lat,r.lng],{icon:icon}).addTo(groups[key])
+          .bindTooltip(r.s||r.n,{permanent:true,direction:'right',offset:[15,0],className:'map-label'})
+          .bindPopup('<strong>'+sym+' <a href="'+r.u+'" target="_blank">'+r.n+'</a></strong><br>'
+            +label+(tier<0?'':'｜<span class="tier t'+tier+'">'+['低','中','高'][tier]+'</span>')+r.p
+            +'<br>Tabelog '+r.r+'｜'+r.a+'｜🏠 '+r.t);
+        bounds.push([r.lat,r.lng]);
+      });
+    });
+    L.marker([stay.lat,stay.lng],{icon:stayIcon()}).addTo(m).bindPopup('<strong>🏠 '+stay.name+'</strong><br>'+stay.note);
+    // Frame the dense core (closest 85% to the median point); far-off spots stay reachable by zooming out
+    const mid=[bounds.map(function(b){return b[0]}).sort()[bounds.length>>1],bounds.map(function(b){return b[1]}).sort()[bounds.length>>1]];
+    const near=bounds.slice().sort(function(x,y){
+      return Math.hypot(x[0]-mid[0],x[1]-mid[1])-Math.hypot(y[0]-mid[0],y[1]-mid[1]);
+    }).slice(0,Math.ceil(bounds.length*.85));
+    m.fitBounds(near,{padding:[24,24]});
+    function toggleLabels(){m.getContainer().classList.toggle('labels-off',m.getZoom()<15);}
+    toggleLabels();
+    m.on('zoomend',toggleLabels);
+    document.querySelectorAll('#legend-'+cid+' button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        const on=btn.getAttribute('aria-pressed')!=='true';
+        btn.setAttribute('aria-pressed',on);
+        if(on) groups[btn.dataset.cat].addTo(m); else m.removeLayer(groups[btn.dataset.cat]);
+      });
+    });
   });
 })();
 
