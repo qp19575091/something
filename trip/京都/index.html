@@ -138,6 +138,7 @@ td.ct a{color:var(--accent);font-weight:700}
 .food-legend button small{color:var(--mute);font-size:.7rem}
 .food-legend button[aria-pressed="false"]{opacity:.4;border-style:dashed}
 .map-hint{font-size:.74rem;color:var(--mute);margin:6px 0 4px}
+.gmap-btn{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:6px;background:var(--accent);color:#fff!important;font-size:12px;font-weight:600;text-decoration:none}
 .map-locked::after{content:'點一下地圖即可拖曳';position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(26,26,46,.72);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;z-index:1000;pointer-events:none;white-space:nowrap}
 @media(max-width:600px){
   table.cards,table.cards tbody{display:block;width:100%;min-width:0}
@@ -488,6 +489,11 @@ function stayIcon(){
 const STAY_KYOTO={lat:34.9955,lng:135.7606,name:'文 Aya inn 烏丸五条',note:'住宿 12/24–12/28'};
 const STAY_OSAKA={lat:34.6538,lng:135.4889,name:'八万の宿',note:'住宿 12/29–12/31'};
 
+// Popup button: search the place on Google Maps (opens the app on phones)
+function gmapBtn(q){
+  return '<br><a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a>';
+}
+
 // On touch screens one-finger drag would trap page scrolling: unlock panning after the first tap
 function lockOnTouch(m){
   if(!L.Browser.mobile) return;
@@ -504,7 +510,7 @@ function makeMap(id,spots,color,zoom,stays,noLine){
   const bounds=[],markers=[];
   spots.forEach(function(s,i){
     const mk=L.marker([s.lat,s.lng],{icon:s.stay?stayIcon():numIcon(i+1,s.color||color)}).addTo(m);
-    mk.bindPopup('<strong>'+String.fromCharCode(0x2776+i)+' '+s.name+'</strong><br>'+s.note);
+    mk.bindPopup('<strong>'+String.fromCharCode(0x2776+i)+' '+s.name+'</strong><br>'+s.note+gmapBtn(s.gq||s.name));
     mk.bindTooltip(s.label||s.name,{permanent:true,direction:'right',offset:[14,0],className:'map-label'});
     markers.push(mk);
     bounds.push([s.lat,s.lng]);
@@ -514,7 +520,7 @@ function makeMap(id,spots,color,zoom,stays,noLine){
     L.polyline(bounds,{color:color,weight:2,opacity:.5,dashArray:'6,8'}).addTo(m);
   }
   (stays||[]).forEach(function(s){
-    L.marker([s.lat,s.lng],{icon:stayIcon()}).addTo(m).bindPopup('<strong>🏠 '+s.name+'</strong><br>'+s.note);
+    L.marker([s.lat,s.lng],{icon:stayIcon()}).addTo(m).bindPopup('<strong>🏠 '+s.name+'</strong><br>'+s.note+gmapBtn(s.name));
     bounds.push([s.lat,s.lng]);
   });
   if(bounds.length>1) m.fitBounds(bounds,{padding:[32,32]});
@@ -761,6 +767,7 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
     return v<lim[0]?0:v<lim[1]?1:2;
   }
   function score(r){return parseFloat(r.r)||0}
+  function cityName(c){return FOOD_CITIES.find(function(x){return x[0]===c})[1].split(' ')[1]}
   const root=document.getElementById('food-root');
   const maps=[];
   FOOD_CITIES.forEach(function(city){
@@ -807,7 +814,7 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
     const [id,list,stay,lim]=x;
     makeMap('map-'+id,list.map(function(r){
       return {lat:r.lat,lng:r.lng,name:r.n,label:r.s||r.n,color:r.tier<0?'var(--stay-food)':TIER_COLORS[r.tier],
-        note:'Tabelog '+r.r+'｜'+r.a+'｜'+r.p+'｜🏠 '+r.t};
+        gq:r.n+' '+cityName(r.c),note:'Tabelog '+r.r+'｜'+r.a+'｜'+r.p+'｜🏠 '+r.t};
     }),'',13,[stay],true);
   });
   // Overview map per city: every restaurant, symbol + colour by category, toggled from the legend
@@ -827,11 +834,11 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
           .bindTooltip(r.s||r.n,{permanent:true,direction:'right',offset:[15,0],className:'map-label'})
           .bindPopup('<strong>'+sym+' <a href="'+r.u+'" target="_blank">'+r.n+'</a></strong><br>'
             +label+(tier<0?'':'｜<span class="tier t'+tier+'">'+['低','中','高'][tier]+'</span>')+r.p
-            +'<br>Tabelog '+r.r+'｜'+r.a+'｜🏠 '+r.t);
+            +'<br>Tabelog '+r.r+'｜'+r.a+'｜🏠 '+r.t+gmapBtn(r.n+' '+cityName(r.c)));
         bounds.push([r.lat,r.lng]);
       });
     });
-    L.marker([stay.lat,stay.lng],{icon:stayIcon()}).addTo(m).bindPopup('<strong>🏠 '+stay.name+'</strong><br>'+stay.note);
+    L.marker([stay.lat,stay.lng],{icon:stayIcon()}).addTo(m).bindPopup('<strong>🏠 '+stay.name+'</strong><br>'+stay.note+gmapBtn(stay.name));
     // Frame the dense core (closest 85% to the median point); far-off spots stay reachable by zooming out
     const mid=[bounds.map(function(b){return b[0]}).sort()[bounds.length>>1],bounds.map(function(b){return b[1]}).sort()[bounds.length>>1]];
     const near=bounds.slice().sort(function(x,y){
