@@ -24,6 +24,7 @@ body{font-family:var(--font-sans);color:var(--ink);background:var(--bg);line-hei
 .topbar-inner::-webkit-scrollbar{display:none}
 .topbar-inner a{white-space:nowrap;font-size:.8rem;font-weight:500;color:var(--sub);text-decoration:none;padding:5px 10px;border-radius:6px;transition:background .15s,color .15s;flex-shrink:0}
 .topbar-inner a:hover,.topbar-inner a:focus{background:var(--accent-light);color:var(--accent)}
+.topbar-inner a.active{background:var(--accent);color:#fff}
 .topbar-inner .brand{font-family:var(--font-serif);font-weight:700;font-size:.95rem;color:var(--ink);padding-left:0;white-space:nowrap;flex-shrink:0}
 .hero{max-width:var(--max-w);margin:0 auto;padding:56px 20px 40px;text-align:center}
 .hero h1{font-family:var(--font-serif);font-size:2rem;font-weight:700;letter-spacing:.02em;line-height:1.35;margin-bottom:12px}
@@ -178,9 +179,10 @@ td.ct a{color:var(--accent);font-weight:700}
   <a onclick="document.getElementById('lodging').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">住宿</a>
   <a onclick="document.getElementById('tickets').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">票券</a>
   <a onclick="document.getElementById('risks').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">風險</a>
+  <a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">預約</a>
   <a onclick="document.getElementById('todo').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">確認清單</a>
   <a onclick="document.getElementById('expenses').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">花費</a>
-  <a onclick="document.getElementById('food').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">美食</a>
+  <a onclick="document.getElementById('food').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">餐廳地圖</a>
 </div></nav>
 
 <header class="hero">
@@ -1070,6 +1072,31 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
     }else{$('exp-rate-src').textContent=(rateNote||'無匯率')+'（線上匯率抓不到）';}
     fx();render();
   });
+})();
+</script>
+<script>
+// Scroll spy: highlight the topbar link of the section currently in view
+(function(){
+  const links=[].slice.call(document.querySelectorAll('.topbar-inner a')).map(function(a){
+    return [a,document.getElementById(a.getAttribute('onclick').match(/'([^']+)'/)[1])];
+  });
+  let cur=null;
+  function update(){
+    const y=document.querySelector('.topbar').offsetHeight+20;
+    let hit=null;
+    links.forEach(function(x){if(x[1].getBoundingClientRect().top<=y) hit=x[0];});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) hit=links[links.length-1][0];
+    if(hit===cur) return;
+    if(cur) cur.classList.remove('active');
+    cur=hit;
+    if(cur){
+      cur.classList.add('active');
+      const bar=cur.parentNode;
+      bar.scrollTo({left:cur.offsetLeft-bar.offsetLeft-(bar.clientWidth-cur.offsetWidth)/2,behavior:'smooth'});
+    }
+  }
+  addEventListener('scroll',update,{passive:true});
+  update();
 })();
 </script>
 </body>
