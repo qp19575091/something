@@ -144,6 +144,22 @@ td.ct a{color:var(--accent);font-weight:700}
 .loc-btn a.on{color:var(--loc)}
 .loc-dot{width:18px;height:18px;border-radius:50%;background:var(--loc);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
 .loc-acc{fill:var(--loc);fill-opacity:.12;stroke:var(--loc);stroke-opacity:.4;stroke-width:1}
+.near-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1100;font:inherit;font-size:.9rem;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+.near-panel{position:fixed;left:0;right:0;bottom:0;z-index:1200;max-height:78vh;overflow-y:auto;background:var(--bg);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-width:var(--max-w);margin:0 auto}
+.near-panel[hidden]{display:none}
+.near-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.near-head h3{font-family:var(--font-serif);font-size:1.05rem;margin:0}
+.near-head button{font:inherit;font-size:1.1rem;background:none;border:0;color:var(--sub);cursor:pointer;padding:4px 8px}
+.near-status{font-size:.78rem;color:var(--mute);margin:4px 0 8px}
+#near-map{height:240px;border-radius:10px}
+.near-list{list-style:none;margin:10px 0 0;padding:0}
+.near-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border)}
+.near-list .cat-marker{flex-shrink:0;width:30px;height:30px}
+.near-list .nm{font-weight:600}
+.near-list .nm a{color:var(--ink)}
+.near-list .meta{font-size:.76rem;color:var(--sub)}
+.near-list br{display:none}
+.near-list .gmap-btn{margin-top:6px;padding:4px 10px}
 .map-locked::after{content:'點一下地圖即可拖曳';position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(26,26,46,.72);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;z-index:1000;pointer-events:none;white-space:nowrap}
 @media(max-width:600px){
   table.cards,table.cards tbody{display:block;width:100%;min-width:0}
@@ -513,7 +529,21 @@ function lockOnTouch(m){
 }
 
 // "My location": one shared watchPosition for every map, started only when a locate button is tapped
-const LOC={pos:null,acc:0,watching:false,pending:null,maps:[]};
+const LOC={pos:null,acc:0,watching:false,pending:null,maps:[],subs:[]};
+function startLoc(){
+  if(LOC.watching) return;
+  if(!navigator.geolocation){alert('這個瀏覽器不支援定位');return;}
+  LOC.watching=true;
+  navigator.geolocation.watchPosition(function(p){
+    LOC.pos=[p.coords.latitude,p.coords.longitude];LOC.acc=p.coords.accuracy;
+    showLoc();
+    if(LOC.pending){LOC.pending.setView(LOC.pos,Math.max(LOC.pending.getZoom(),15));LOC.pending=null;}
+    LOC.subs.forEach(function(f){f();});
+  },function(err){
+    LOC.watching=false;LOC.pending=null;
+    alert(err.code===1?'沒有定位權限：請在瀏覽器或手機設定允許這個網站使用位置':'暫時抓不到位置，請稍後再試');
+  },{enableHighAccuracy:true,maximumAge:10000});
+}
 function showLoc(){
   LOC.maps.forEach(function(x){
     x.dot.setLatLng(LOC.pos).addTo(x.m);
@@ -533,18 +563,8 @@ function addLocate(m){
     L.DomEvent.on(x.btn,'click',function(e){
       L.DomEvent.stop(e);
       if(LOC.pos){m.setView(LOC.pos,Math.max(m.getZoom(),15));return;}
-      if(!navigator.geolocation){alert('這個瀏覽器不支援定位');return;}
       LOC.pending=m;
-      if(LOC.watching) return;
-      LOC.watching=true;
-      navigator.geolocation.watchPosition(function(p){
-        LOC.pos=[p.coords.latitude,p.coords.longitude];LOC.acc=p.coords.accuracy;
-        showLoc();
-        if(LOC.pending){LOC.pending.setView(LOC.pos,Math.max(LOC.pending.getZoom(),15));LOC.pending=null;}
-      },function(err){
-        LOC.watching=false;LOC.pending=null;
-        alert(err.code===1?'沒有定位權限：請在瀏覽器或手機設定允許這個網站使用位置':'暫時抓不到位置，請稍後再試');
-      },{enableHighAccuracy:true,maximumAge:10000});
+      startLoc();
     });
     return box;
   };
@@ -1151,6 +1171,67 @@ const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
   }
   addEventListener('scroll',update,{passive:true});
   update();
+})();
+</script>
+<button type="button" class="near-fab" id="near-fab">🍴 附近餐廳</button>
+<div class="near-panel" id="near-panel" hidden>
+  <div class="near-head"><h3>🍴 附近的口袋名單</h3><button type="button" id="near-close" aria-label="關閉">✕</button></div>
+  <p class="near-status" id="near-status">定位中…</p>
+  <div id="near-map"></div>
+  <ul class="near-list" id="near-list"></ul>
+</div>
+<script>
+// Nearby: rank every FOOD restaurant by distance from the current position
+(function(){
+  const RADIUS=1500,MAX=15,MIN=5;
+  const panel=document.getElementById('near-panel'),list=document.getElementById('near-list'),status=document.getElementById('near-status');
+  const cat={};FOOD_CATS.forEach(function(c){cat[c[0]]=c;});
+  let m=null,layer=null,last=null;
+  function tier(r){
+    const lim=cat[r.k][3]; if(!lim) return -1;
+    const v=+r.p.replace(/,/g,'').match(/¥(\d+)/)[1];
+    return v<lim[0]?0:v<lim[1]?1:2;
+  }
+  function dist(d){return d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'}
+  function render(){
+    if(panel.hidden||!LOC.pos) return;
+    const here=L.latLng(LOC.pos);
+    if(last&&here.distanceTo(last)<30) return;
+    last=here;
+    const all=FOOD.map(function(r){return {r:r,d:here.distanceTo([r.lat,r.lng])};}).sort(function(a,b){return a.d-b.d;});
+    const within=all.filter(function(x){return x.d<=RADIUS;});
+    const pick=(within.length>=MIN?within:all.slice(0,MIN)).slice(0,MAX);
+    status.textContent=within.length
+      ?'方圓 '+RADIUS/1000+' 公里內有 '+within.length+' 間'+(within.length>MAX?'，列最近 '+MAX+' 間':'')+(within.length<MIN?'，再補上最近的幾間':'')
+      :'方圓 '+RADIUS/1000+' 公里內沒有清單裡的店，以下是最近的 '+MIN+' 間';
+    list.innerHTML=pick.map(function(x){
+      const r=x.r,c=cat[r.k],t=tier(r),g=r.g?cat[r.g]:null;
+      return '<li><div class="cat-marker" style="border-color:'+c[5]+'">'+(g||c)[4]+'</div><div>'
+        +'<div class="nm"><a href="'+r.u+'" target="_blank">'+r.n+'</a></div>'
+        +'<div class="meta">'+(g||c)[2].replace(/（.*/,'')+(t<0?'':'｜<span class="tier t'+t+'">'+['低','中','高'][t]+'</span>')+r.p+'｜Tabelog '+r.r+'</div>'
+        +'<div class="meta">📍 '+dist(x.d)+'・步行約 '+Math.max(1,Math.round(x.d/80))+' 分｜'+r.m+'</div>'
+        +gmapBtn(r.n+' '+r.a)+'</div></li>';
+    }).join('');
+    if(!m){
+      m=L.map('near-map',{scrollWheelZoom:false});
+      L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
+      addLocate(m);
+    }
+    m.invalidateSize();
+    if(layer) m.removeLayer(layer);
+    layer=L.layerGroup(pick.map(function(x){
+      const r=x.r,c=cat[r.k],g=r.g?cat[r.g]:null;
+      return L.marker([r.lat,r.lng],{icon:L.divIcon({className:'',html:'<div class="cat-marker" style="border-color:'+c[5]+'">'+(g||c)[4]+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]})})
+        .bindPopup('<strong><a href="'+r.u+'" target="_blank">'+r.n+'</a></strong><br>'+r.p+'｜'+dist(x.d)+gmapBtn(r.n+' '+r.a));
+    })).addTo(m);
+    m.fitBounds(pick.map(function(x){return [x.r.lat,x.r.lng];}).concat([LOC.pos]),{padding:[24,24],maxZoom:16});
+  }
+  LOC.subs.push(render);
+  document.getElementById('near-fab').addEventListener('click',function(){
+    panel.hidden=false;last=null;
+    if(LOC.pos) render(); else {status.textContent='定位中…（第一次會詢問位置權限）';startLoc();}
+  });
+  document.getElementById('near-close').addEventListener('click',function(){panel.hidden=true;});
 })();
 </script>
 </body>
