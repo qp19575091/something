@@ -10,7 +10,7 @@
 :root{
   --ink:#1a1a2e;--sub:#4a4a6a;--mute:#8888a0;--border:#d4d4e0;
   --bg:#f7f6f3;--bg-dot:#e6e3dc;--card:#fff;--accent:#2d5a7b;--accent-light:#e8f0f6;--accent-deep:#1d3f58;
-  --warm:#c45d3e;--warm-light:#fdf0ec;--tag-kyoto:#5b7e5f;--tag-tango:#2d5a7b;--tag-osaka:#9b5c2e;
+  --warm:#c45d3e;--warm-light:#fdf0ec;--tag-kyoto:#5b7e5f;--tag-tango:#2d5a7b;--tag-osaka:#9b5c2e;--tag-penang:#2d5a7b;--tag-ipoh:#5b7e5f;--tag-kl:#9b5c2e;
   --on-dark:#fff;--on-dark-sub:rgba(255,255,255,.78);
   --shadow:0 1px 2px rgba(26,26,46,.04),0 8px 24px rgba(26,26,46,.06);
   --shadow-hover:0 2px 4px rgba(26,26,46,.06),0 16px 40px rgba(26,26,46,.10);
@@ -48,6 +48,7 @@ body{font-family:var(--font-sans);color:var(--ink);background:var(--bg);backgrou
 .trip .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
 .tag{font-size:.68rem;font-weight:600;padding:2px 9px;border-radius:4px;color:var(--on-dark)}
 .tag-kyoto{background:var(--tag-kyoto)}.tag-tango{background:var(--tag-tango)}.tag-osaka{background:var(--tag-osaka)}
+.tag-penang{background:var(--tag-penang)}.tag-ipoh{background:var(--tag-ipoh)}.tag-kl{background:var(--tag-kl)}
 .trip .go{font-size:.8rem;font-weight:600;color:var(--accent);margin-top:12px}
 .trip:hover .go{text-decoration:underline}
 
@@ -72,6 +73,22 @@ body{font-family:var(--font-sans);color:var(--ink);background:var(--bg);backgrou
 
   <h2 class="section-title">行程</h2>
   <div class="trips">
+    <a class="trip" href="馬來西亞/" data-start="2027-06-03" data-end="2027-06-09">
+      <div class="cover">
+        <span class="status"></span>
+        <div>
+          <div class="place">馬來西亞</div>
+          <div class="when">2027 · 夏</div>
+        </div>
+      </div>
+      <div class="body">
+        <h2>馬來西亞 7 天 6 夜</h2>
+        <div class="desc">檳城・怡保・吉隆坡</div>
+        <div class="facts"><span>📅 6/3（四）– 6/9（三）</span><span>👥 2 位成人</span><span>🛫 KUL 進出</span></div>
+        <div class="tags"><span class="tag tag-penang">檳城</span><span class="tag tag-ipoh">怡保</span><span class="tag tag-kl">吉隆坡</span></div>
+        <div class="go">查看行程 →</div>
+      </div>
+    </a>
     <a class="trip" href="京都/" data-start="2026-12-24" data-end="2026-12-31">
       <div class="cover">
         <span class="status"></span>

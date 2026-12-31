@@ -8,6 +8,7 @@
 
 | 資料夾 | 行程 | 日期 |
 | --- | --- | --- |
+| `馬來西亞/` | 馬來西亞 7 天 6 夜（檳城・怡保・吉隆坡） | 2027/6/3–6/9 |
 | `京都/` | 關西 8 天 7 夜（京都・丹後・大阪） | 2026/12/24–12/31 |
 
 ## 頁面慣例（以 `京都/index.html` 為準）
@@ -29,7 +30,7 @@
   1. 讀 `~/Downloads/expenses-<地點>-*.json`（可能有多個），依 `id` 合併進 `trip/<地點>/expenses.json`，已存在的 id 不重複加入；匯出檔的 `members` 不是 null 就更新成員名單
   2. 依日期排序、檢查金額與付款人合理，有疑問先問
   3. commit + push，並提醒使用者在頁面按「清除已同步的本機紀錄」
-- 單筆格式：`{id, date(YYYY-MM-DD 或 pre), item, category(交通/住宿/餐飲/門票/購物/其他), amount, currency(JPY/TWD/USD/EUR/KRW/HKD/CNY), rate(記帳當下 1 單位 = 多少台幣), payer, split([] = 全員), note}`；沒有 currency 的舊資料視為 `expenses.json` 的 `currency`
+- 單筆格式：`{id, date(YYYY-MM-DD 或 pre), item, category(交通/住宿/餐飲/門票/購物/其他), amount, currency(JPY/TWD/USD/EUR/KRW/HKD/CNY/MYR), rate(記帳當下 1 單位 = 多少台幣), payer, split([] = 全員), note}`；沒有 currency 的舊資料視為 `expenses.json` 的 `currency`
 - 匯率：頁面從 open.er-api.com 抓即時匯率（以台幣為基準），抓不到時用 `expenses.json` 的 `fallbackRates`；總覽、分帳、個人花費都同時顯示行程幣別與台幣
 
 ## 新增行程

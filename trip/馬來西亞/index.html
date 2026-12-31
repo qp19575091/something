@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>馬來西亞 7天6夜行程｜2027/6/3–6/9</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a2e;--sub:#4a4a6a;--mute:#8888a0;--border:#d4d4e0;
+  --bg:#f7f6f3;--card:#fff;--accent:#2d5a7b;--accent-light:#e8f0f6;
+  --warm:#c45d3e;--tier-low:#3e8e5e;--tier-mid:#c98a14;--tier-high:#b03a2e;--stay-food:#2e86c1;--loc:#1a73e8;
+  --cat-hawker:#e67e22;--cat-nyonya:#8e44ad;--cat-indian:#7b4a2a;--cat-chicken:#c9a20a;--cat-kopitiam:#2e6fb7;--cat-malay:#5b7e5f;--warm-light:#fdf0ec;--tag-penang:#2d5a7b;--tag-ipoh:#5b7e5f;--tag-kl:#9b5c2e;
+  --font-serif:'Noto Serif TC',serif;--font-sans:'Noto Sans TC',sans-serif;
+  --max-w:780px;
+}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:var(--font-sans);color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(247,246,243,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.topbar-inner::-webkit-scrollbar{display:none}
+.topbar-inner a{white-space:nowrap;font-size:.8rem;font-weight:500;color:var(--sub);text-decoration:none;padding:5px 10px;border-radius:6px;transition:background .15s,color .15s;flex-shrink:0}
+.topbar-inner a:hover,.topbar-inner a:focus{background:var(--accent-light);color:var(--accent)}
+.topbar-inner a.active{background:var(--accent);color:#fff}
+.topbar-inner .brand{font-family:var(--font-serif);font-weight:700;font-size:.95rem;color:var(--ink);padding-left:0;white-space:nowrap;flex-shrink:0}
+.hero{max-width:var(--max-w);margin:0 auto;padding:56px 20px 40px;text-align:center}
+.hero h1{font-family:var(--font-serif);font-size:2rem;font-weight:700;letter-spacing:.02em;line-height:1.35;margin-bottom:12px}
+.hero .dates{font-size:1.1rem;color:var(--sub);margin-bottom:20px}
+.hero .note{display:inline-block;background:var(--warm-light);color:var(--warm);font-size:.82rem;padding:8px 16px;border-radius:8px;line-height:1.6;max-width:600px;text-align:left}
+.overview{max-width:var(--max-w);margin:0 auto 32px;padding:0 20px}
+.overview h2{font-family:var(--font-serif);font-size:1.25rem;margin-bottom:16px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ov-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;position:relative;transition:box-shadow .2s}
+.ov-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.ov-card .day-num{font-family:var(--font-serif);font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1}
+.ov-card .day-date{font-size:.75rem;color:var(--mute);margin:4px 0 8px}
+.ov-card .day-title{font-size:.85rem;font-weight:500;line-height:1.4}
+.ov-card .tag{position:absolute;top:10px;right:10px;font-size:.6rem;font-weight:600;padding:2px 7px;border-radius:4px;color:#fff}
+.tag-penang{background:var(--tag-penang)}.tag-ipoh{background:var(--tag-ipoh)}.tag-kl{background:var(--tag-kl)}.tag-move{background:var(--mute)}
+.content{max-width:var(--max-w);margin:0 auto;padding:0 20px 60px}
+.day-section{margin-bottom:48px;scroll-margin-top:56px}
+.day-header{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.day-header .label{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:var(--accent)}
+.day-header .theme{font-size:1rem;color:var(--sub)}
+.day-meta{font-size:.82rem;color:var(--mute);margin-bottom:20px}
+.tbl-wrap{overflow-x:auto;margin:16px 0;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:560px}
+thead{background:var(--accent);color:#fff}
+th{padding:10px 12px;text-align:left;font-weight:500;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--border);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(0,0,0,.015)}
+tbody tr:hover{background:var(--accent-light)}
+.info-block{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:14px 0}
+.info-block h4{font-family:var(--font-serif);font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.info-block p,.info-block li{font-size:.85rem;color:var(--sub);line-height:1.7}
+.info-block ul{padding-left:18px}
+.info-block li{margin-bottom:4px}
+.warn{border-left:3px solid var(--warm);background:var(--warm-light)}
+.warn h4{color:var(--warm)}
+.alt{border-left:3px solid var(--accent);background:var(--accent-light)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:600px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.compare-card h4{font-family:var(--font-serif);font-size:.95rem;margin-bottom:10px}
+.compare-card .row{display:flex;justify-content:space-between;font-size:.82rem;padding:5px 0;border-bottom:1px solid var(--border)}
+.compare-card .row:last-child{border-bottom:none}
+.compare-card .row .lbl{color:var(--mute);flex-shrink:0;margin-right:8px}
+.compare-card .row .val{text-align:right;color:var(--ink)}
+.appendix{max-width:var(--max-w);margin:0 auto;padding:0 20px 80px}
+.appendix-section{margin-bottom:40px;scroll-margin-top:56px}
+.appendix-section h2{font-family:var(--font-serif);font-size:1.25rem;font-weight:700;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.checklist{list-style:none;counter-reset:ck}
+.checklist li{counter-increment:ck;position:relative;padding:10px 12px 10px 40px;font-size:.85rem;color:var(--sub);border-bottom:1px solid var(--border)}
+.checklist li::before{content:counter(ck);position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;padding:24px 20px;font-size:.75rem;color:var(--mute);border-top:1px solid var(--border);max-width:var(--max-w);margin:0 auto}
+.exp-form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px}
+.exp-form label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mute)}
+.exp-form .full{grid-column:1/-1}
+.exp-form input,.exp-form select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;width:100%}
+.exp-form input:focus,.exp-form select:focus{outline:2px solid var(--accent-light);border-color:var(--accent)}
+.exp-split{display:flex;flex-wrap:wrap;gap:6px}
+.exp-split input{width:auto;padding:0;margin:0}
+.exp-split label{flex-direction:row;align-items:center;gap:4px;font-size:.82rem;color:var(--sub);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:4px 10px;cursor:pointer}
+.exp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:inherit;font-size:.82rem;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.btn.ghost{background:var(--card);color:var(--accent)}
+.btn.danger{border-color:var(--warm);background:var(--card);color:var(--warm)}
+.btn.sm{font-size:.72rem;padding:3px 8px}
+.exp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.exp-stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.exp-stat .k{font-size:.72rem;color:var(--mute)}
+.exp-stat .v small,.bar-row .amt small,.exp-tbl small,.exp-amt small{display:block;font-family:var(--font-sans);font-size:.72rem;font-weight:400;color:var(--mute)}
+.exp-fx{font-size:.8rem;color:var(--accent);min-height:1.2em;margin-top:-4px}
+.exp-stat .v{font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:var(--accent)}
+.bar-row{display:grid;grid-template-columns:72px 1fr 110px;align-items:center;gap:8px;font-size:.8rem;padding:4px 0}
+.bar-row .bar{height:10px;border-radius:5px;background:var(--accent-light);overflow:hidden}
+.bar-row .bar span{display:block;height:100%;background:var(--accent);border-radius:5px}
+.bar-row .amt{text-align:right;color:var(--sub)}
+.exp-sub{font-family:var(--font-serif);font-size:1rem;font-weight:600;margin:24px 0 8px}
+.pos{color:var(--tag-ipoh);font-weight:600}.neg{color:var(--warm);font-weight:600}
+.badge-local{font-size:.68rem;font-weight:600;color:var(--warm);background:var(--warm-light);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.exp-empty{font-size:.85rem;color:var(--mute);padding:12px 0}
+@media(max-width:600px){.exp-stat .v{font-size:1.05rem}.exp-form{grid-template-columns:1fr}}
+.exp-tbl{min-width:0}
+/* MAP */
+.day-map{width:100%;height:280px;border-radius:10px;border:1px solid var(--border);margin:16px 0;z-index:1}
+.info-tip{position:relative;display:inline-block;margin-left:4px;color:var(--accent);cursor:pointer;font-size:.95em}
+.info-tip .tip{display:none;position:fixed;z-index:1000;width:300px;max-width:80vw;padding:12px 14px;background:var(--card);color:var(--sub);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);font-size:.8rem;line-height:1.6;text-align:left;font-weight:400;white-space:normal}
+.info-tip:hover .tip,.info-tip.open .tip{display:block}
+.stay-marker{background:var(--card);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--warm);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.map-label{font-size:11px;font-weight:600;padding:1px 5px;color:var(--ink);white-space:nowrap}
+.numbered-marker{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.leaflet-popup-content{font-family:var(--font-sans);font-size:13px;line-height:1.5}
+.leaflet-popup-content strong{font-family:var(--font-serif)}
+/* FOOD */
+.tier{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;border-radius:4px;padding:0 6px;margin-right:5px;line-height:1.6;vertical-align:1px}
+.tier.t0{background:var(--tier-low)}.tier.t1{background:var(--tier-mid)}.tier.t2{background:var(--tier-high)}
+.food-city{font-family:var(--font-serif);font-size:1.2rem;margin:36px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border);scroll-margin-top:56px}
+.food-city small{font-family:var(--font-sans);font-size:.75rem;color:var(--mute);font-weight:400;margin-left:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex-shrink:0;font-size:.8rem;color:var(--accent);background:var(--accent-light);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.chips-city a{font-size:.9rem;font-weight:600;padding:8px 18px}
+.food-cat{scroll-margin-top:56px}
+.food-cat h4{font-family:var(--font-serif);font-size:1rem;margin:26px 0 4px}
+.food-cat h4 .cnt{font-family:var(--font-sans);font-size:.72rem;color:var(--mute);font-weight:400}
+.tier-legend{font-size:.76rem;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 14px}
+.tier-legend em{font-style:normal;color:var(--mute)}
+.row-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:.68rem;font-weight:700;margin-right:6px;flex-shrink:0;vertical-align:1px}
+td.ct a{color:var(--accent);font-weight:700}
+.food-all{height:440px}
+.cat-marker{width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.labels-off .map-label{display:none}
+.food-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px}
+.food-legend button{font:inherit;font-size:.78rem;color:var(--ink);background:var(--card);border:2px solid var(--c);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:34px}
+.food-legend button small{color:var(--mute);font-size:.7rem}
+.food-legend button[aria-pressed="false"]{opacity:.4;border-style:dashed}
+.map-hint{font-size:.74rem;color:var(--mute);margin:6px 0 4px}
+.gmap-btn{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:6px;background:var(--accent);color:#fff!important;font-size:12px;font-weight:600;text-decoration:none}
+.loc-btn a{display:block;width:30px;height:30px;line-height:30px;text-align:center;font-size:18px;color:var(--ink);background:var(--card);text-decoration:none;cursor:pointer}
+.loc-btn a.on{color:var(--loc)}
+.loc-dot{width:18px;height:18px;border-radius:50%;background:var(--loc);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.loc-acc{fill:var(--loc);fill-opacity:.12;stroke:var(--loc);stroke-opacity:.4;stroke-width:1}
+.near-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1100;font:inherit;font-size:.9rem;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+.near-panel{position:fixed;left:0;right:0;bottom:0;z-index:1200;max-height:78vh;overflow-y:auto;background:var(--bg);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-width:var(--max-w);margin:0 auto}
+.near-panel[hidden]{display:none}
+.near-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.near-head h3{font-family:var(--font-serif);font-size:1.05rem;margin:0}
+.near-head button{font:inherit;font-size:1.1rem;background:none;border:0;color:var(--sub);cursor:pointer;padding:4px 8px}
+.near-status{font-size:.78rem;color:var(--mute);margin:4px 0 8px}
+#near-map{height:260px;border-radius:10px;position:relative}
+#near-map::after{content:'＋';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:450;font-size:26px;font-weight:300;color:var(--warm);pointer-events:none;text-shadow:0 0 3px #fff}
+.near-list{list-style:none;margin:10px 0 0;padding:0}
+.near-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border)}
+.near-list .cat-marker{flex-shrink:0;width:30px;height:30px}
+.near-list .nm{font-weight:600}
+.near-list .nm a{color:var(--ink)}
+.near-list .meta{font-size:.76rem;color:var(--sub)}
+.near-search{display:block;text-align:center}
+.near-list br{display:none}
+.near-list .gmap-btn{margin-top:6px;padding:4px 10px}
+.map-locked::after{content:'點一下地圖即可拖曳';position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(26,26,46,.72);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;z-index:1000;pointer-events:none;white-space:nowrap}
+@media(max-width:600px){
+  table.cards,table.cards tbody{display:block;width:100%;min-width:0}
+  table.cards thead{display:none}
+  table.cards tr{display:block;padding:10px 12px;border-top:1px solid var(--border)}
+  table.cards tbody tr:first-child{border-top:0}
+  table.cards td{display:flex;gap:10px;padding:2px 0;border:0;min-width:0;overflow-wrap:anywhere}
+  table.cards td::before{content:attr(data-label);flex:0 0 5.6em;color:var(--mute);font-size:.75rem;padding-top:1px}
+  table.cards td.ct{font-size:.95rem;padding-bottom:4px;align-items:center}
+  table.cards td.ct::before,table.cards td.dash{display:none}
+  .appendix,.content,.overview{padding-left:14px;padding-right:14px}
+  .day-map{height:240px!important}
+  .day-map.food-all{height:380px!important}
+  .info-block{padding:14px 16px}
+}
+@media(max-width:600px){
+  html{font-size:14px}
+  .hero h1{font-size:1.5rem}
+  .ov-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .day-header .label{font-size:1.2rem}
+  .day-map{height:220px}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar"><div class="topbar-inner">
+  <span class="brand" style="cursor:default">馬來西亞</span>
+  <a onclick="document.getElementById('day1').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">D1</a>
+  <a onclick="document.getElementById('day2').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">D2</a>
+  <a onclick="document.getElementById('day3').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">D3</a>
+  <a onclick="document.getElementById('day4').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">D4</a>
+  <a onclick="document.getElementById('day5').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">D5</a>
+  <a onclick="document.getElementById('day6').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">D6</a>
+  <a onclick="document.getElementById('day7').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">D7</a>
+  <a onclick="document.getElementById('lodging').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">住宿</a>
+  <a onclick="document.getElementById('tickets').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">票券</a>
+  <a onclick="document.getElementById('risks').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">風險</a>
+  <a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">預約</a>
+  <a onclick="document.getElementById('todo').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">確認清單</a>
+  <a onclick="document.getElementById('expenses').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">花費</a>
+  <a onclick="document.getElementById('food').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">餐廳地圖</a>
+</div></nav>
+
+<header class="hero">
+  <h1>馬來西亞 7 天 6 夜<br>檳城・怡保・吉隆坡</h1>
+  <p class="dates">2027 / 6 / 3（四）— 6 / 9（三）　　2 位成人　　CI 721／CI 722，吉隆坡 T1 進出</p>
+  <p class="note">⚠️ 2027 年 6 月的國內線時刻、火車票價與假日營業時間多數還沒公布。以下依 2026 年底查到的資料排定，標 ⚠️ 的地方出發前要再確認。6/6（日）回曆新年、6/7（一）國家元首誕辰連兩天放假，剛好碰上怡保段，火車票和住宿要早訂。查詢基準日：2026/12/31</p>
+</header>
+
+<section class="overview">
+  <h2>行程總覽</h2>
+  <div class="ov-grid">
+    <div class="ov-card" style="cursor:pointer" onclick="document.getElementById('day1').scrollIntoView({behavior:'smooth'})"><div class="day-num">1</div><div class="day-date">6/3 四</div><div class="day-title">桃園→吉隆坡→檳城</div><span class="tag tag-move">移動</span></div>
+    <div class="ov-card" style="cursor:pointer" onclick="document.getElementById('day2').scrollIntoView({behavior:'smooth'})"><div class="day-num">2</div><div class="day-date">6/4 五</div><div class="day-title">升旗山雨林・極樂寺</div><span class="tag tag-penang">檳城</span></div>
+    <div class="ov-card" style="cursor:pointer" onclick="document.getElementById('day3').scrollIntoView({behavior:'smooth'})"><div class="day-num">3</div><div class="day-date">6/5 六</div><div class="day-title">喬治市老城</div><span class="tag tag-penang">檳城</span></div>
+    <div class="ov-card" style="cursor:pointer" onclick="document.getElementById('day4').scrollIntoView({behavior:'smooth'})"><div class="day-num">4</div><div class="day-date">6/6 日</div><div class="day-title">渡輪・火車・怡保舊街</div><span class="tag tag-ipoh">怡保</span></div>
+    <div class="ov-card" style="cursor:pointer" onclick="document.getElementById('day5').scrollIntoView({behavior:'smooth'})"><div class="day-num">5</div><div class="day-date">6/7 一</div><div class="day-title">洞廟・鐘乳石洞→吉隆坡</div><span class="tag tag-ipoh">怡保</span></div>
+    <div class="ov-card" style="cursor:pointer" onclick="document.getElementById('day6').scrollIntoView({behavior:'smooth'})"><div class="day-num">6</div><div class="day-date">6/8 二</div><div class="day-title">黑風洞・清真寺・茨廠街</div><span class="tag tag-kl">吉隆坡</span></div>
+    <div class="ov-card" style="cursor:pointer" onclick="document.getElementById('day7').scrollIntoView({behavior:'smooth'})"><div class="day-num">7</div><div class="day-date">6/9 三</div><div class="day-title">老城早餐・雨林→桃園</div><span class="tag tag-kl">回程</span></div>
+  </div>
+  <div class="info-block" style="margin-top:14px"><h4>為什麼這樣排</h4><p>由北往南走，不走回頭路：第一天直接轉機到檳城，之後火車一路南下到吉隆坡，最後一天離機場最近。檳城看華人宗祠、娘惹宅邸和不同宗教並存的老街；怡保看錫礦時代的會館和石灰岩洞廟；吉隆坡看印度教聖地、清真寺和伊斯蘭藝術。戶外安排升旗山雨林和市區雨林步道，放在早上避開午後的熱和陣雨；鐘乳石洞在洞裡，排在下午。</p></div>
+</section>
+
+<main class="content">
+
+<!-- DAY 1 -->
+<section class="day-section" id="day1">
+  <div class="day-header"><span class="label">Day 1</span><span class="theme">6/3（四）桃園 → 吉隆坡 → 檳城</span></div>
+  <p class="day-meta">住宿：檳城喬治市（未訂，見<a href="#lodging" style="color:var(--accent)">住宿建議</a>）｜移動日</p>
+  <div id="map1" class="day-map"></div>
+  <div class="tbl-wrap"><table><thead><tr><th>時間</th><th>地點／活動</th><th>停留</th><th>交通</th><th>車程</th></tr></thead><tbody>
+    <tr><td>08:45</td><td>桃園機場起飛</td><td>—</td><td>CI 721</td><td>4 h 40 min</td></tr>
+    <tr><td>13:25</td><td>❶ <a href="https://www.google.com/maps/search/?api=1&query=KLIA%20Terminal%201" target="_blank" style="color:var(--accent)">吉隆坡機場第一航廈</a>落地，入境、領行李</td><td>60–75 min</td><td>—</td><td>—</td></tr>
+    <tr><td>~14:45</td><td>❷ <a href="https://www.google.com/maps/search/?api=1&query=KLIA%20Terminal%202" target="_blank" style="color:var(--accent)">第二航廈</a>報到、託運、吃東西</td><td>2 h</td><td>機場鐵路 1 站（RM2）或免費接駁車（15 分一班）</td><td>鐵路約 3 min</td></tr>
+    <tr><td>17:15</td><td>國內線起飛（目前時刻 AirAsia AK6130）⚠️</td><td>—</td><td>飛機</td><td>約 65 min</td></tr>
+    <tr><td>~18:20</td><td>❸ <a href="https://www.google.com/maps/search/?api=1&query=Penang%20International%20Airport" target="_blank" style="color:var(--accent)">檳城國際機場</a>，領行李</td><td>30 min</td><td>—</td><td>—</td></tr>
+    <tr><td>~19:45</td><td>❹ 喬治市 Check-in</td><td>30 min</td><td>Grab（19 km）</td><td>順暢 20 min，抓 40 min</td></tr>
+    <tr><td>~20:15</td><td>❺ <a href="https://www.google.com/maps/search/?api=1&query=Chulia%20Street%20Hawker%20Food%20Penang" target="_blank" style="color:var(--accent)">Chulia Street 小販街</a> 晚餐（16:00–24:00，週一休）</td><td>75 min</td><td>徒步</td><td>約 7 min</td></tr>
+  </tbody></table></div>
+  <div class="info-block alt"><h4>國內線怎麼選</h4><p>國際線和國內線分開買票，前一段延誤時後一段不會保障，所以要留緩衝。以 13:25 準點落地計算：</p><ul><li><strong>AK6130 17:15（T2）— 建議</strong>：緩衝 3 小時 50 分，晚上還來得及吃小販。要換航廈，機場鐵路 RM2、約 3 分（<a href="https://klia.info/transports/transfer_between_klia_and_klia2_terminals.htm" target="_blank" style="color:var(--accent)">KLIA.info</a>）</li><li><strong>MH1162 18:55（T1）— 最穩</strong>：緩衝 5 小時 30 分、不必換航廈，但到檳城約 20:00，晚餐會很晚</li><li>MH1152 16:05（T1）：緩衝 2 小時 40 分，入境排隊久一點就趕不上，不建議</li></ul><p>以上是 2027 年 1 月的週四時刻，6 月班表未定案 ⚠️。來源：<a href="https://www.flightsfrom.com/KUL-PEN" target="_blank" style="color:var(--accent)">flightsfrom.com</a></p></div>
+  <div class="info-block"><h4>檳城機場到喬治市</h4><p>Grab 約 RM20–40，尖峰可能到 RM45–50。巴士 401E RM3.40，到 Komtar 約 40–90 分，帶行李又是晚上不建議。來源：<a href="https://www.visitpenang.com/guides/penang-airport-guide" target="_blank" style="color:var(--accent)">Visit Penang</a></p></div>
+  <div class="info-block warn"><h4>⚠️ 出發前就要做好</h4><p>入境前 3 天內要上網填 MDAC（馬來西亞數位入境卡），免費，只用官網 <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" style="color:var(--accent)">imigresen-online.imi.gov.my</a>，收費的都是假網站或代辦。台灣護照免簽 30 天，護照效期要 6 個月以上。</p></div>
+</section>
+
+<!-- DAY 2 -->
+<section class="day-section" id="day2">
+  <div class="day-header"><span class="label">Day 2</span><span class="theme">6/4（五）升旗山雨林・極樂寺</span></div>
+  <p class="day-meta">住宿：檳城喬治市｜自然日，排平日避開週末纜車人潮</p>
+  <div id="map2" class="day-map"></div>
+  <div class="tbl-wrap"><table><thead><tr><th>時間</th><th>地點／活動</th><th>停留</th><th>交通</th><th>車程</th></tr></thead><tbody>
+    <tr><td>07:30</td><td>從喬治市出發</td><td>—</td><td>Grab（7.6 km）或 Komtar 搭巴士 204</td><td>約 10–20 min</td></tr>
+    <tr><td>08:00</td><td>❶ <a href="https://www.google.com/maps/search/?api=1&query=Penang%20Hill%20Lower%20Station" target="_blank" style="color:var(--accent)">升旗山纜車下站</a>，搭纜車上山</td><td>30 min</td><td>纜車</td><td>—</td></tr>
+    <tr><td>08:30</td><td>❷ <a href="https://www.google.com/maps/search/?api=1&query=Penang%20Hill" target="_blank" style="color:var(--accent)">升旗山</a>山頂：看喬治市全景、英殖民時期別墅</td><td>45 min</td><td>徒步</td><td>—</td></tr>
+    <tr><td>09:15</td><td>❸ <strong><a href="https://www.google.com/maps/search/?api=1&query=The%20Habitat%20Penang%20Hill" target="_blank" style="color:var(--accent)">The Habitat</a></strong> 雨林步道、樹冠吊橋</td><td>2.5 h</td><td>徒步</td><td>約 10 min</td></tr>
+    <tr><td>12:00</td><td>山頂午餐，下山</td><td>60 min</td><td>纜車</td><td>—</td></tr>
+    <tr><td>13:30</td><td>❹ <strong><a href="https://www.google.com/maps/search/?api=1&query=Kek%20Lok%20Si%20Temple" target="_blank" style="color:var(--accent)">極樂寺</a></strong>：萬佛寶塔、觀音像</td><td>2 h</td><td>Grab（2.7 km）</td><td>約 5–10 min</td></tr>
+    <tr><td>15:45</td><td>回住宿休息、躲午後雨</td><td>2 h</td><td>Grab（8.9 km）</td><td>約 11–25 min</td></tr>
+    <tr><td>18:00</td><td>❺ <a href="https://www.google.com/maps/search/?api=1&query=Presgrave%20Street%20Hawker%20Centre" target="_blank" style="color:var(--accent)">Presgrave 街小販中心</a> 晚餐（16:00–22:00，週一休）</td><td>75 min</td><td>徒步或 Grab</td><td>徒步約 20 min</td></tr>
+  </tbody></table></div>
+  <div class="info-block"><h4>票價與時間</h4><ul><li>纜車：外國成人來回 RM40，快速通道 RM80，6:30–23:00（<a href="https://www.visitpenang.com/attractions/penang-hill-funicular" target="_blank" style="color:var(--accent)">Visit Penang</a>）。早到排隊短，到現場看人潮再決定要不要買快速通道</li><li>The Habitat：9:00 開門；票價各來源 RM54–60、最後入場 17:30 或 18:30 說法不一 ⚠️（<a href="https://www.penangbook.my/attractions/the-habitat-penang-hill" target="_blank" style="color:var(--accent)">Penang Book</a>）</li><li>極樂寺：8:30–17:30，免費；寶塔 RM2，觀音像斜坡電梯 RM2–6，收現金（<a href="https://goasia.cc/en/article/kek-lok-si-temple-penang" target="_blank" style="color:var(--accent)">GoAsia</a>）</li></ul></div>
+  <div class="info-block"><h4>極樂寺山腳吃什麼</h4><p>有名的 Air Itam Laksa 目前 Google 上只開週六、日，咖哩麵姊妹檔只賣到 11:00，週五下午都吃不到，所以午餐先在山上解決。</p></div>
+  <div class="info-block alt"><h4>雨天備案</h4><p>早上就下大雨時，和 Day 3 對調：先逛喬治市室內景點（邱公司、娘惹博物館、藍屋），隔天再上山。注意 Day 3 是週六，山上人會比較多。</p></div>
+</section>
+
+<!-- DAY 3 -->
+<section class="day-section" id="day3">
+  <div class="day-header"><span class="label">Day 3</span><span class="theme">6/5（六）喬治市老城</span></div>
+  <p class="day-meta">住宿：檳城喬治市｜全天徒步，世界遺產區</p>
+  <div id="map3" class="day-map"></div>
+  <div class="tbl-wrap"><table><thead><tr><th>時間</th><th>地點／活動</th><th>停留</th><th>交通</th><th>車程</th></tr></thead><tbody>
+    <tr><td>08:00</td><td>早餐：<a href="https://www.google.com/maps/search/?api=1&query=Ah%20Boy%20Koay%20Teow%20Th%27ng%20Penang" target="_blank" style="color:var(--accent)">Ah Boy 粿條湯</a>（7:00–14:00）</td><td>45 min</td><td>徒步</td><td>—</td></tr>
+    <tr><td>09:15</td><td>❶ <a href="https://www.google.com/maps/search/?api=1&query=Kuan%20Yin%20Teng%20Temple%20Penang" target="_blank" style="color:var(--accent)">觀音亭</a>（7:00–19:00）</td><td>25 min</td><td>徒步</td><td>約 14 min</td></tr>
+    <tr><td>09:45</td><td>❷ <a href="https://www.google.com/maps/search/?api=1&query=Sri%20Mahamariamman%20Temple%20Penang" target="_blank" style="color:var(--accent)">馬里安曼印度廟</a>（早上只到 12:00）</td><td>20 min</td><td>徒步</td><td>約 3 min</td></tr>
+    <tr><td>10:10</td><td>❸ <a href="https://www.google.com/maps/search/?api=1&query=Kapitan%20Keling%20Mosque" target="_blank" style="color:var(--accent)">甲必丹吉寧清真寺</a></td><td>25 min</td><td>徒步</td><td>約 3 min</td></tr>
+    <tr><td>10:45</td><td>❹ <strong><a href="https://www.google.com/maps/search/?api=1&query=Khoo%20Kongsi" target="_blank" style="color:var(--accent)">邱公司</a></strong>：檳城最華麗的華人宗祠</td><td>60 min</td><td>徒步</td><td>約 5 min</td></tr>
+    <tr><td>11:50</td><td>❺ <a href="https://www.google.com/maps/search/?api=1&query=Armenian%20Street%20George%20Town" target="_blank" style="color:var(--accent)">亞美尼亞街</a> 壁畫、老店</td><td>40 min</td><td>徒步</td><td>約 3 min</td></tr>
+    <tr><td>12:45</td><td>午餐：<a href="https://www.google.com/maps/search/?api=1&query=Jason%20Nyonya%20House%20Penang" target="_blank" style="color:var(--accent)">Jason Nyonya House</a> 娘惹菜（11:00–14:30）</td><td>60 min</td><td>徒步</td><td>約 10 min</td></tr>
+    <tr><td>13:50</td><td>❻ <strong><a href="https://www.google.com/maps/search/?api=1&query=Pinang%20Peranakan%20Mansion" target="_blank" style="color:var(--accent)">僑生博物館</a></strong>：娘惹宅邸</td><td>75 min</td><td>徒步</td><td>約 2 min</td></tr>
+    <tr><td>15:30</td><td>❼ <strong><a href="https://www.google.com/maps/search/?api=1&query=Cheong%20Fatt%20Tze%20The%20Blue%20Mansion" target="_blank" style="color:var(--accent)">藍屋 張弼士故居</a></strong> 導覽</td><td>45 min</td><td>徒步或 Grab</td><td>徒步約 15 min</td></tr>
+    <tr><td>16:30</td><td>點心：<a href="https://www.google.com/maps/search/?api=1&query=Penang%20Road%20Famous%20Laksa" target="_blank" style="color:var(--accent)">檳榔律叻沙</a>＋<a href="https://www.google.com/maps/search/?api=1&query=Penang%20Road%20Famous%20Teochew%20Chendul" target="_blank" style="color:var(--accent)">潮州煎蕊</a></td><td>45 min</td><td>徒步</td><td>約 10 min</td></tr>
+    <tr><td>18:30</td><td>❽ <a href="https://www.google.com/maps/search/?api=1&query=Chew%20Jetty" target="_blank" style="color:var(--accent)">姓氏橋（周姓橋）</a> 傍晚散步（9:00–21:00，日落約 19:29）</td><td>60 min</td><td>徒步或 Grab</td><td>徒步約 20 min</td></tr>
+    <tr><td>20:00</td><td>晚餐：<a href="https://www.google.com/maps/search/?api=1&query=Hameediyah%20Restaurant%20Penang" target="_blank" style="color:var(--accent)">Hameediyah</a> 扁擔飯，或 <a href="https://www.google.com/maps/search/?api=1&query=Ivy%27s%20Nyonya%20Cuisine%20Penang" target="_blank" style="color:var(--accent)">Ivy's</a> 娘惹菜</td><td>75 min</td><td>Grab</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="info-block"><h4>這天的看點</h4><p>觀音亭、印度廟、清真寺就在同一條街上，走 10 分鐘就能看到檳城的族群組成。邱公司是福建邱氏的宗祠，僑生博物館是華人與馬來文化混合的「峇峇娘惹」宅邸，藍屋是清末客家富商的大宅，三棟看的是不同的華人故事。</p></div>
+  <div class="info-block"><h4>票價與預約</h4><ul><li>邱公司：外國成人 RM17，9:00–17:00（<a href="https://discoverpenang.online/locations/khoo-kongsi" target="_blank" style="color:var(--accent)">Discover Penang</a>）</li><li>僑生博物館：9:30–17:30，票價來源不一 RM25–30 ⚠️</li><li>藍屋：真人導覽 11:00、15:30 兩場，RM25，每場上限 24 人，建議先線上預約；沒搶到就用語音導覽（11:00–18:00）（<a href="https://www.cheongfatttzemansion.com/discover/daily-tours/" target="_blank" style="color:var(--accent)">官網</a>）</li><li>清真寺、廟宇免費。進清真寺要遮住肩膀和膝蓋，女性要包頭巾；遊客可入內的時段沒查到，禮拜時間先在外面看 ⚠️</li></ul></div>
+  <div class="info-block"><h4>姓氏橋小提醒</h4><p>橋上是住家，晚上不要大聲、不要對著屋內拍。橋朝東，看的是傍晚的天色和對岸，不是海上日落。</p></div>
+</section>
+
+<!-- DAY 4 -->
+<section class="day-section" id="day4">
+  <div class="day-header"><span class="label">Day 4</span><span class="theme">6/6（日・回曆新年）渡輪・火車到怡保</span></div>
+  <p class="day-meta">住宿：怡保 1 晚（未訂，見<a href="#lodging" style="color:var(--accent)">住宿建議</a>）｜移動＋怡保舊街</p>
+  <div id="map4" class="day-map"></div>
+  <p class="map-hint">❶ 渡輪碼頭、❷ Butterworth 在檳城，不在預設畫面，縮小地圖就看得到。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>時間</th><th>地點／活動</th><th>停留</th><th>交通</th><th>車程</th></tr></thead><tbody>
+    <tr><td>08:30</td><td>早餐：<a href="https://www.google.com/maps/search/?api=1&query=Toh%20Soon%20Cafe%20Penang" target="_blank" style="color:var(--accent)">多春茶座</a>（8:00–15:00），回住宿收行李</td><td>2 h</td><td>徒步</td><td>—</td></tr>
+    <tr><td>11:15</td><td>❶ <a href="https://www.google.com/maps/search/?api=1&query=Penang%20Ferry%20Terminal%20George%20Town" target="_blank" style="color:var(--accent)">喬治市渡輪碼頭</a>（Pengkalan Raja Tun Uda）</td><td>—</td><td>Grab</td><td>約 5–10 min</td></tr>
+    <tr><td>~11:30</td><td>搭渡輪到對岸北海</td><td>—</td><td>渡輪（20–30 分一班）</td><td>含等船抓 45 min</td></tr>
+    <tr><td>~12:15</td><td>❷ <a href="https://www.google.com/maps/search/?api=1&query=Butterworth%20Railway%20Station" target="_blank" style="color:var(--accent)">Butterworth 車站</a>，簡單午餐</td><td>40 min</td><td>徒步</td><td>—</td></tr>
+    <tr><td>13:00</td><td>ETS 火車 EP9127 南下</td><td>—</td><td>ETS</td><td>1 h 41 min</td></tr>
+    <tr><td>14:41</td><td>❸ <a href="https://www.google.com/maps/search/?api=1&query=Ipoh%20Railway%20Station" target="_blank" style="color:var(--accent)">怡保火車站</a>，搭車到住宿放行李</td><td>30 min</td><td>Grab（約 2 km）</td><td>約 5–10 min</td></tr>
+    <tr><td>15:30</td><td>❹ <strong><a href="https://www.google.com/maps/search/?api=1&query=Han%20Chin%20Pet%20Soo%20Ipoh" target="_blank" style="color:var(--accent)">閒真別墅</a></strong>：客家礦工俱樂部導覽</td><td>約 1 h ⚠️</td><td>Grab</td><td>約 5 min</td></tr>
+    <tr><td>16:45</td><td>❺ <a href="https://www.google.com/maps/search/?api=1&query=Concubine%20Lane%20Ipoh" target="_blank" style="color:var(--accent)">二奶巷</a>、舊街場壁畫</td><td>75 min</td><td>徒步</td><td>約 1 min</td></tr>
+    <tr><td>18:15</td><td>晚餐：<a href="https://www.google.com/maps/search/?api=1&query=Cowan%20Street%20Chicken%20by%20Ann%20Xin%20Ipoh" target="_blank" style="color:var(--accent)">Ann Xin 芽菜雞</a>（11:30–21:00）</td><td>60 min</td><td>Grab 或徒步</td><td>徒步約 13 min</td></tr>
+  </tbody></table></div>
+  <div class="info-block warn"><h4>⚠️ 這天有三個一定要先處理的</h4><ul><li><strong>火車票</strong>：連假第一天，開賣就買。發車前 5 分鐘關閘，不能壓線到</li><li><strong>閒真別墅</strong>：只收預約，最早提前 30 天，也就是 5/7 起；週二到週日 11:00、14:00、15:30 三場，<strong>週一休</strong>，所以只能排這天。免費，自由捐獻，帶確認信（<a href="https://www.ipohworld.org/reservation/" target="_blank" style="color:var(--accent)">ipohWorld</a>）</li><li><strong>渡輪只能刷卡</strong>：RM2，不收現金（<a href="https://malaysianewproperties.com/en/articles/penang-ferry-how-to" target="_blank" style="color:var(--accent)">搭乘說明</a>）</li></ul></div>
+  <div class="info-block alt"><h4>火車晚點時</h4><p>趕不上 15:30 的導覽，就改逛隔壁的 <a href="https://www.google.com/maps/search/?api=1&query=Ho%20Yan%20Hor%20Museum%20Ipoh" target="_blank" style="color:var(--accent)">何人可博物館</a>（10:00–16:00，週一休）和舊街場。</p></div>
+  <div class="info-block alt"><h4>想多留半天在檳城</h4><p>早上去 <a href="https://www.google.com/maps/search/?api=1&query=Penang%20National%20Park" target="_blank" style="color:var(--accent)">檳城國家公園</a> 健行（離喬治市 21.9 km、車程約 24 分起），改搭 16:00 → 17:41 的火車。這樣會放棄閒真別墅，而且國家公園門票說法衝突（官方頁免費、多數來源 RM50），猴子海灘步道是否開放也沒查到 ⚠️。</p></div>
+</section>
+
+<!-- DAY 5 -->
+<section class="day-section" id="day5">
+  <div class="day-header"><span class="label">Day 5</span><span class="theme">6/7（一・國家元首誕辰）怡保洞廟・鐘乳石洞 → 吉隆坡</span></div>
+  <p class="day-meta">住宿：吉隆坡茨廠街一帶（未訂，見<a href="#lodging" style="color:var(--accent)">住宿建議</a>）｜建議包車</p>
+  <div id="map5" class="day-map"></div>
+  <p class="map-hint">❻ KL Sentral 在吉隆坡，不在預設畫面，縮小地圖就看得到。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>時間</th><th>地點／活動</th><th>停留</th><th>交通</th><th>車程</th></tr></thead><tbody>
+    <tr><td>07:00</td><td>早餐：<a href="https://www.google.com/maps/search/?api=1&query=Kedai%20Makanan%20Nam%20Heong%20Ipoh" target="_blank" style="color:var(--accent)">南香茶室</a> 白咖啡（6:30–16:30）</td><td>60 min</td><td>Grab</td><td>約 5 min</td></tr>
+    <tr><td>08:30</td><td>❶ <strong><a href="https://www.google.com/maps/search/?api=1&query=Perak%20Cave%20Temple" target="_blank" style="color:var(--accent)">霹靂洞</a></strong>：洞內壁畫，可爬到山頂（8:00–16:30）</td><td>75 min</td><td>包車（6.6 km）</td><td>約 10 min</td></tr>
+    <tr><td>10:10</td><td>❷ <strong><a href="https://www.google.com/maps/search/?api=1&query=Kek%20Look%20Tong" target="_blank" style="color:var(--accent)">極樂洞</a></strong>：穿過溶洞到後方湖景花園（8:00–16:30）</td><td>50 min</td><td>包車（13.5 km）</td><td>約 20 min</td></tr>
+    <tr><td>11:15</td><td>❸ <a href="https://www.google.com/maps/search/?api=1&query=Sam%20Poh%20Tong%20Temple" target="_blank" style="color:var(--accent)">三寶洞</a>（<strong>14:00 關</strong>）＋旁邊的南天洞</td><td>60 min</td><td>包車（3.8 km）</td><td>約 8 min</td></tr>
+    <tr><td>12:20</td><td>午餐（路上解決，請司機推薦）</td><td>50 min</td><td>—</td><td>—</td></tr>
+    <tr><td>13:40</td><td>❹ <strong><a href="https://www.google.com/maps/search/?api=1&query=Gua%20Tempurung" target="_blank" style="color:var(--accent)">Gua Tempurung</a></strong> 鐘乳石洞 Tour 1（步道行程，不下水）</td><td>90 min</td><td>包車（23.7 km）</td><td>約 30 min</td></tr>
+    <tr><td>15:15</td><td>回怡保住宿拿行李</td><td>30 min</td><td>包車（29.7 km）</td><td>約 35–45 min</td></tr>
+    <tr><td>~16:30</td><td>休息、喝咖啡，17:50 前到車站</td><td>90 min</td><td>—</td><td>—</td></tr>
+    <tr><td>18:26</td><td>❺ <a href="https://www.google.com/maps/search/?api=1&query=Ipoh%20Railway%20Station" target="_blank" style="color:var(--accent)">怡保火車站</a> ETS EP9231</td><td>—</td><td>ETS</td><td>2 h 24 min</td></tr>
+    <tr><td>20:50</td><td>❻ <a href="https://www.google.com/maps/search/?api=1&query=KL%20Sentral" target="_blank" style="color:var(--accent)">KL Sentral</a>，到住宿 Check-in</td><td>—</td><td>Grab（約 4 km）</td><td>約 6–15 min</td></tr>
+  </tbody></table></div>
+  <div class="info-block"><h4>為什麼建議包車</h4><p>洞廟分散在怡保南北兩邊，Gua Tempurung 又在 25 公里外，回程不一定叫得到 Grab。Viator 上的怡保私人 8 小時行程約 US$76–105 起，計價方式以頁面為準（<a href="https://www.viator.com/tours/Ipoh/Ipoh-Gua-Tempurung-Caves-Temples-Mirror-Lake-and-Castle-Tours/d25511-110687P20" target="_blank" style="color:var(--accent)">Viator</a>）；也可以請住宿代訂，兩邊比價。</p></div>
+  <div class="info-block"><h4>門票與時間</h4><ul><li>三個洞廟都免費、隨喜。極樂洞曾有一個來源顯示「暫時關閉」，出發前再確認 ⚠️</li><li>Gua Tempurung：外國成人 Tour 1 RM40，可線上訂（<a href="https://gua-tempurung.com/" target="_blank" style="color:var(--accent)">官網</a>）。官網寫最後入場約 16:00，Google 顯示 16:00 關門，所以 14:00 前一定要到。洞內濕滑，穿抓地力好的鞋</li></ul></div>
+  <div class="info-block alt"><h4>不想鑽山洞的替代</h4><p><a href="https://www.google.com/maps/search/?api=1&query=Kellie%27s%20Castle" target="_blank" style="color:var(--accent)">凱利古堡</a>：沒蓋完的蘇格蘭式莊園，離怡保站 22 km、約 22 分起。Google 顯示 9:30–22:00，外國成人 RM16 或 RM19 來源不一 ⚠️。</p></div>
+  <div class="info-block"><h4>其他可搭的火車</h4><p>Ipoh → KL Sentral：16:31→18:55、17:41→20:05（EP9133）、19:00→21:35（Gold）、20:11→22:45。買票前看包車行程能不能早點結束，能的話 17:41 那班比較輕鬆。時刻依 KTMB 2027/3/1 起的官方時刻表（<a href="https://www.ktmb.com.my/train-timetable/" target="_blank" style="color:var(--accent)">KTMB</a>），6 月前可能再調整 ⚠️</p></div>
+</section>
+
+<!-- DAY 6 -->
+<section class="day-section" id="day6">
+  <div class="day-header"><span class="label">Day 6</span><span class="theme">6/8（二）黑風洞・清真寺・茨廠街</span></div>
+  <p class="day-meta">住宿：吉隆坡茨廠街一帶｜穿著要能遮住肩膀和膝蓋</p>
+  <div id="map6" class="day-map"></div>
+  <p class="map-hint">❷ 黑風洞在市區北邊，不在預設畫面，縮小地圖就看得到。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>時間</th><th>地點／活動</th><th>停留</th><th>交通</th><th>車程</th></tr></thead><tbody>
+    <tr><td>07:15</td><td>早餐：<a href="https://www.google.com/maps/search/?api=1&query=Kedai%20Kopi%20Lai%20Foong%20Kuala%20Lumpur" target="_blank" style="color:var(--accent)">麗豐茶冰室</a>（6:30–19:30）</td><td>30 min</td><td>徒步</td><td>—</td></tr>
+    <tr><td>08:15</td><td>❶ <a href="https://www.google.com/maps/search/?api=1&query=KL%20Sentral" target="_blank" style="color:var(--accent)">KL Sentral</a> 搭 KTM Komuter</td><td>—</td><td>KTM Komuter</td><td>29 min</td></tr>
+    <tr><td>08:44</td><td>❷ <strong><a href="https://www.google.com/maps/search/?api=1&query=Batu%20Caves" target="_blank" style="color:var(--accent)">黑風洞</a></strong>：彩色 272 階、洞內印度廟</td><td>1 h 45 min</td><td>徒步</td><td>—</td></tr>
+    <tr><td>10:35</td><td>回市區（11:06 到 KL Sentral），轉 LRT 到 Masjid Jamek 站</td><td>—</td><td>KTM Komuter＋LRT</td><td>約 45 min</td></tr>
+    <tr><td>11:30</td><td>❸ <a href="https://www.google.com/maps/search/?api=1&query=Masjid%20Jamek%20Kuala%20Lumpur" target="_blank" style="color:var(--accent)">占美清真寺</a>（10:00–12:30、14:30–16:00）</td><td>40 min</td><td>徒步</td><td>約 3 min</td></tr>
+    <tr><td>12:15</td><td>❹ <a href="https://www.google.com/maps/search/?api=1&query=Merdeka%20Square%20Kuala%20Lumpur" target="_blank" style="color:var(--accent)">獨立廣場</a>、蘇丹阿都沙末大廈外觀</td><td>40 min</td><td>徒步</td><td>約 5 min</td></tr>
+    <tr><td>13:00</td><td>午餐：<a href="https://www.google.com/maps/search/?api=1&query=Soong%20Kee%20Beef%20Noodle%20Kuala%20Lumpur" target="_blank" style="color:var(--accent)">頌記牛肉丸粉</a>（10:00–21:30）</td><td>50 min</td><td>徒步</td><td>約 7 min</td></tr>
+    <tr><td>14:15</td><td>❺ <strong><a href="https://www.google.com/maps/search/?api=1&query=Islamic%20Arts%20Museum%20Malaysia" target="_blank" style="color:var(--accent)">伊斯蘭藝術博物館</a></strong>（9:30–18:00）</td><td>90 min</td><td>Grab 或徒步</td><td>徒步約 15 min</td></tr>
+    <tr><td>15:50</td><td>❻ <a href="https://www.google.com/maps/search/?api=1&query=Masjid%20Negara" target="_blank" style="color:var(--accent)">國家清真寺</a>（遊客時段 15:00–18:00）</td><td>40 min</td><td>徒步</td><td>約 3 min</td></tr>
+    <tr><td>16:45</td><td>回住宿休息</td><td>60 min</td><td>徒步或 Grab</td><td>—</td></tr>
+    <tr><td>18:00</td><td>❼ <a href="https://www.google.com/maps/search/?api=1&query=Thean%20Hou%20Temple" target="_blank" style="color:var(--accent)">天后宮</a>：六層紅燈籠廟宇、傍晚市景</td><td>75 min</td><td>Grab（3.1 km）</td><td>約 5–15 min</td></tr>
+    <tr><td>19:45</td><td>❽ <a href="https://www.google.com/maps/search/?api=1&query=Petaling%20Street" target="_blank" style="color:var(--accent)">茨廠街</a>、<a href="https://www.google.com/maps/search/?api=1&query=Kwai%20Chai%20Hong" target="_blank" style="color:var(--accent)">鬼仔巷</a> 晚餐與夜市</td><td>2 h</td><td>Grab</td><td>約 5–15 min</td></tr>
+  </tbody></table></div>
+  <div class="info-block"><h4>黑風洞</h4><ul><li>主洞免費，早上人少又不曬。平日班次：去程 7:55→8:24、8:15→8:44、8:25→8:54；回程 9:40→10:11、10:35→11:06、11:35→12:06。車資約 RM2–3</li><li>短褲、短裙會被要求遮膝，現場可租借或買紗籠。猴子會搶食物和塑膠袋</li><li>想多看：Ramayana Cave RM5–15、Cave Villa RM15；Dark Cave 仍關閉（<a href="https://www.timetravelturtle.com/malaysia/batu-caves/" target="_blank" style="color:var(--accent)">Time Travel Turtle</a>）</li></ul></div>
+  <div class="info-block"><h4>門票</h4><p>伊斯蘭藝術博物館 RM20，每日開放（<a href="https://iamm.org.my/visit-us" target="_blank" style="color:var(--accent)">官網</a>）。占美清真寺、國家清真寺、天后宮免費，清真寺可借罩袍。天后宮 Google 顯示 8:00–20:00，其他來源寫到 22:00，照 20:00 安排比較保險。</p></div>
+  <div class="info-block warn"><h4>⚠️ 6/8 可能是補假</h4><p>6/6 回曆新年碰上週日，6/7 又是國家元首誕辰，有的來源說會順延到 6/8 補假、有的沒有。如果補假，Komuter 改跑假日時刻表，黑風洞也會比較多人，出發前一週再確認。</p></div>
+</section>
+
+<!-- DAY 7 -->
+<section class="day-section" id="day7">
+  <div class="day-header"><span class="label">Day 7</span><span class="theme">6/9（三）老城早餐・市區雨林 → 桃園</span></div>
+  <p class="day-meta">回程日｜14:45 起飛，11:30 前到機場</p>
+  <div id="map7" class="day-map"></div>
+  <p class="map-hint">❹ 機場在市區南邊，不在預設畫面，縮小地圖就看得到。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>時間</th><th>地點／活動</th><th>停留</th><th>交通</th><th>車程</th></tr></thead><tbody>
+    <tr><td>07:30</td><td>❶ 早餐：<a href="https://www.google.com/maps/search/?api=1&query=Ho%20Kow%20Hainam%20Kopitiam" target="_blank" style="color:var(--accent)">何九海南茶店</a>（平日 7:30–14:30，週一休）</td><td>50 min</td><td>徒步</td><td>約 9 min</td></tr>
+    <tr><td>08:40</td><td>❷ <a href="https://www.google.com/maps/search/?api=1&query=KL%20Forest%20Eco%20Park" target="_blank" style="color:var(--accent)">KL Forest Eco Park</a> 市區雨林樹冠步道（8:00–16:30）</td><td>60 min</td><td>Grab</td><td>約 10 min</td></tr>
+    <tr><td>10:00</td><td>回住宿退房拿行李</td><td>30 min</td><td>Grab</td><td>約 10 min</td></tr>
+    <tr><td>11:00</td><td>❸ <a href="https://www.google.com/maps/search/?api=1&query=KL%20Sentral" target="_blank" style="color:var(--accent)">KL Sentral</a> 搭 KLIA Ekspres（20 分一班）</td><td>—</td><td>KLIA Ekspres</td><td>約 28 min</td></tr>
+    <tr><td>~11:30</td><td>❹ <a href="https://www.google.com/maps/search/?api=1&query=KLIA%20Terminal%201" target="_blank" style="color:var(--accent)">吉隆坡機場第一航廈</a>，報到、午餐</td><td>3 h</td><td>—</td><td>—</td></tr>
+    <tr><td>14:45</td><td>CI 722 起飛 → 19:35 抵達桃園</td><td>—</td><td>飛機</td><td>4 h 50 min</td></tr>
+  </tbody></table></div>
+  <div class="info-block"><h4>早上的安排可以捨棄</h4><p>Eco Park 外國成人 RM40、只收現金，下雨會關步道，週五休（<a href="https://thingstodokualalumpur.com/kl-forest-eco-park/" target="_blank" style="color:var(--accent)">Things To Do KL</a>）。下雨、行李還沒收好，或 Day 2 已經走過 The Habitat 覺得夠了，就改在茨廠街、中央市場附近慢慢逛。</p></div>
+</section>
+
+</main>
+
+<!-- APPENDICES -->
+<div class="appendix">
+<section class="appendix-section" id="lodging">
+  <h2>附錄｜住宿建議</h2>
+  <p style="font-size:.85rem;color:var(--sub)">三地都還沒訂。原則是每人每晚 NT$1,000 以內，有理由才放寬到 NT$1,500。以下是 Booking.com 在 2026/12/31 查到、你們實際日期的雙人房總價（已含 Booking 標示的稅與額外費用），以 1 RM = NT$7.94 換算，價格會變動。</p>
+  <h3 class="exp-sub">6/3–6/6 檳城喬治市（3 晚）</h3>
+  <p style="font-size:.82rem;color:var(--sub)">住老城裡，Day 3 全天可以走路逛。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>住宿</th><th>星級</th><th>評分（則數）</th><th>總價</th><th>每人每晚</th><th>說明</th></tr></thead><tbody>
+    <tr><td><a href="https://www.booking.com/hotel/my/swing-amp-pillows-grand-inn-george-town-penang.zh-tw.html" target="_blank" style="color:var(--accent)">Swing & Pillows Grand Inn</a></td><td>2★</td><td>8.2（571）</td><td>RM633</td><td>NT$838</td><td><strong>第一順位</strong>：預算內，走到 Chulia 街小販約 7 分、藍屋也近</td></tr>
+    <tr><td><a href="https://www.booking.com/hotel/my/cititel-express-penang.zh-tw.html" target="_blank" style="color:var(--accent)">Cititel Express Penang</a></td><td>3★</td><td>8.1（683）</td><td>RM648</td><td>NT$858</td><td>預算內；靠近 Komtar，搭巴士 204、401E 方便</td></tr>
+    <tr><td><a href="https://www.booking.com/hotel/my/savv.zh-tw.html" target="_blank" style="color:var(--accent)">SAVV Hotel</a></td><td>3★</td><td>9.1（1,661）</td><td>RM1,011</td><td>NT$1,337</td><td>超出原則；理由是評分 9.1，就在姓氏橋旁、離渡輪碼頭近</td></tr>
+    <tr><td><a href="https://www.booking.com/hotel/my/the-royale-bintang-penang.zh-tw.html" target="_blank" style="color:var(--accent)">Royale Chulan Penang</a></td><td>4★</td><td>8.7（3,615）</td><td>RM1,103</td><td>NT$1,460</td><td>接近上限；想住好一點時的選擇，離渡輪碼頭近</td></tr>
+  </tbody></table></div>
+  <h3 class="exp-sub">6/6–6/7 怡保（1 晚）</h3>
+  <p style="font-size:.82rem;color:var(--sub)">隔天一早包車出發、傍晚回來拿行李，住市區就好。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>住宿</th><th>星級</th><th>評分（則數）</th><th>總價</th><th>每人每晚</th><th>說明</th></tr></thead><tbody>
+    <tr><td><a href="https://www.booking.com/hotel/my/miners-house-ipoh.zh-tw.html" target="_blank" style="color:var(--accent)">Miner's House Ipoh</a></td><td>3★</td><td>9.5（515）</td><td>RM165</td><td>NT$653</td><td><strong>第一順位</strong>：評分最高又便宜，走到芽菜雞街約 6 分；查詢時可免費取消</td></tr>
+    <tr><td><a href="https://www.booking.com/hotel/my/ninety-guest-house.zh-tw.html" target="_blank" style="color:var(--accent)">Ninety Guest House</a></td><td>4★</td><td>8.7（221）</td><td>RM202</td><td>NT$800</td><td>預算內；新街場，近 Lou Wong、Yum Cha House</td></tr>
+    <tr><td><a href="https://www.booking.com/hotel/my/sarang-paloh-heritage-stay.zh-tw.html" target="_blank" style="color:var(--accent)">Sarang Paloh Heritage Stay</a></td><td>4★</td><td>8.3（306）</td><td>RM311</td><td>NT$1,234</td><td>超出原則；理由是住在舊街場裡，走到二奶巷、火車站都近；查詢時可免費取消</td></tr>
+  </tbody></table></div>
+  <h3 class="exp-sub">6/7–6/9 吉隆坡茨廠街一帶（2 晚）</h3>
+  <p style="font-size:.82rem;color:var(--sub)">晚上 9 點才到，選離 KL Sentral 近、樓下就有東西吃的茨廠街。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>住宿</th><th>星級</th><th>評分（則數）</th><th>總價</th><th>每人每晚</th><th>說明</th></tr></thead><tbody>
+    <tr><td><a href="https://www.booking.com/hotel/my/santa-grand-central-market.zh-tw.html" target="_blank" style="color:var(--accent)">Santa Grand Classic Chinatown</a></td><td>4★</td><td>8.1（2,507）</td><td>RM467</td><td>NT$927</td><td><strong>第一順位</strong>：預算內，中央市場旁；查詢時可免費取消</td></tr>
+    <tr><td><a href="https://www.booking.com/hotel/my/lyf-raja-chulan.zh-tw.html" target="_blank" style="color:var(--accent)">lyf Chinatown Kuala Lumpur</a></td><td>4★</td><td>8.3（2,758）</td><td>RM430</td><td>NT$854</td><td>預算內；離占美清真寺近；查詢時可免費取消</td></tr>
+    <tr><td><a href="https://www.booking.com/hotel/my/moxy-kuala-lumpur-chinatown.zh-tw.html" target="_blank" style="color:var(--accent)">Moxy Kuala Lumpur Chinatown</a></td><td>4★</td><td>9.0（1,014）</td><td>RM523</td><td>NT$1,039</td><td>只比原則多約 NT$40，評分高很多，願意加的話最推薦；查詢時可免費取消</td></tr>
+  </tbody></table></div>
+  <div class="info-block"><h4>住宿合計</h4><p>三地都選第一順位：RM1,265／2 人，約 NT$5,020／人，平均每人每晚約 NT$840，在預算內。</p></div>
+</section>
+
+<section class="appendix-section" id="tickets">
+  <h2>附錄｜票券與交通成本比較</h2>
+  <div class="compare-grid">
+    <div class="compare-card"><h4>城市間交通（每人）</h4><div class="row"><span class="lbl">吉隆坡→檳城 飛機</span><span class="val">~RM75 起（未含行李）⚠️</span></div><div class="row"><span class="lbl">檳城渡輪</span><span class="val">RM2</span></div><div class="row"><span class="lbl">Butterworth→Ipoh ETS</span><span class="val">RM33–42（舊票價）⚠️</span></div><div class="row"><span class="lbl">Ipoh→KL Sentral ETS</span><span class="val">RM52–59</span></div><div class="row"><span class="lbl">KLIA Ekspres</span><span class="val">RM65</span></div><div class="row" style="font-weight:600"><span class="lbl">小計</span><span class="val">~RM243（約 NT$1,930）</span></div></div>
+    <div class="compare-card"><h4>門票（每人）</h4><div class="row"><span class="lbl">升旗山纜車</span><span class="val">RM40</span></div><div class="row"><span class="lbl">The Habitat</span><span class="val">RM54–60 ⚠️</span></div><div class="row"><span class="lbl">極樂寺寶塔＋電梯</span><span class="val">RM4–8</span></div><div class="row"><span class="lbl">邱公司</span><span class="val">RM17</span></div><div class="row"><span class="lbl">僑生博物館</span><span class="val">RM25–30 ⚠️</span></div><div class="row"><span class="lbl">藍屋導覽</span><span class="val">RM25</span></div><div class="row"><span class="lbl">Gua Tempurung</span><span class="val">RM40</span></div><div class="row"><span class="lbl">伊斯蘭藝術博物館</span><span class="val">RM20</span></div><div class="row"><span class="lbl">KL Forest Eco Park</span><span class="val">RM40</span></div><div class="row" style="font-weight:600"><span class="lbl">小計</span><span class="val">~RM280（約 NT$2,220）</span></div></div>
+    <div class="compare-card"><h4>市區→機場（Day 7，2 人）</h4><div class="row"><span class="lbl">KLIA Ekspres</span><span class="val">RM130，28 分，不塞車</span></div><div class="row"><span class="lbl">機場巴士</span><span class="val">約 RM26–30（單一來源）⚠️</span></div><div class="row"><span class="lbl">Grab</span><span class="val">63 km，約 55 分起，車資沒查到 ⚠️</span></div></div>
+    <div class="compare-card"><h4>怡保洞廟移動（Day 5）</h4><div class="row"><span class="lbl">包車 8 小時</span><span class="val">US$76–105 起</span></div><div class="row"><span class="lbl">逐段 Grab</span><span class="val">市區洞廟可行；Gua Tempurung 回程難叫車</span></div></div>
+  </div>
+  <div class="info-block"><h4>結論</h4><p>吉隆坡到檳城用飛的，因為落地已經 13:25，先進市區再搭火車北上，光火車就要 4 小時以上；其他路段搭 ETS，便宜、準時、直接到市中心。回程機場選 KLIA Ekspres：比巴士貴約 RM100（2 人），但不受塞車影響，回程日值得。2027/1/1 起單程從 RM55 漲到 RM65（<a href="https://www.bernama.com/en/general/news.php?id=2613664" target="_blank" style="color:var(--accent)">Bernama</a>），只搭一趟，不用買來回票。</p><p>ETS 票價參考 2026/12 的報導（<a href="https://www.misslobang.my/article/ktm-ets-train-guide-fares-booking" target="_blank" style="color:var(--accent)">Miss Lobang</a>），採浮動票價，以購票當下為準；開車 72 小時前取消退 75%，2–72 小時退 50%。機票是 6 月來回均價約 US$36 的一半，只當參考。</p></div>
+</section>
+
+<section class="appendix-section" id="risks">
+  <h2>附錄｜風險清單</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>風險</th><th>機率</th><th>應對</th></tr></thead><tbody>
+    <tr><td>CI 721 延誤，趕不上分開買的國內線</td><td>低中</td><td>選 17:15 之後的班機；延誤超過 2 小時就改買 MH1162 18:55 或 AK6128 19:45（目前時刻）</td></tr>
+    <tr><td>6/6–6/7 連假火車票賣完</td><td>中高</td><td>開賣就買；買不到改搭其他班次（兩段每天都各有 6 班以上）或巴士</td></tr>
+    <tr><td>午後強陣雨</td><td>高</td><td>戶外都排早上；帶輕便雨衣，下午安排室內或休息</td></tr>
+    <tr><td>炎熱、中暑（白天約 32°C）</td><td>高</td><td>中午前後進室內；每天留 1–2 小時回住宿休息</td></tr>
+    <tr><td>閒真別墅預約不到</td><td>中</td><td>5/7 一開放就寫信；備案為何人可博物館＋舊街場</td></tr>
+    <tr><td>極樂洞或 Gua Tempurung 臨時關閉</td><td>低中</td><td>改去霹靂洞＋三寶洞＋南天洞，或凱利古堡</td></tr>
+    <tr><td>6/8 補假，火車改假日班次</td><td>中</td><td>前一週查 KTMB；當天直接搭 Grab 去黑風洞也可以</td></tr>
+    <tr><td>回曆新年日期前後差 1 天</td><td>低中</td><td>以官方公告為準，火車票已買就不受影響</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="appendix-section" id="booking">
+  <h2>附錄｜預約清單</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>項目</th><th>何時預約</th><th>備註</th></tr></thead><tbody>
+    <tr><td>6/3 吉隆坡→檳城國內線</td><td><strong>6 月班表公布後盡快</strong></td><td>選 17:15 之後起飛；加購託運行李</td></tr>
+    <tr><td>怡保住宿（6/6，1 晚）</td><td><strong>現在就可以訂</strong></td><td>連假，選可免費取消的</td></tr>
+    <tr><td>檳城住宿（6/3，3 晚）、吉隆坡住宿（6/7，2 晚）</td><td>1–3 月</td><td>學校假期到 6/6，好位置會先滿</td></tr>
+    <tr><td>ETS 火車兩段（6/6 13:00、6/7 18:26）</td><td><strong>開賣當天</strong></td><td>KTMB 官網 online.ktmb.com.my；開賣日沒查到 ⚠️，3 月起每週看一次</td></tr>
+    <tr><td>閒真別墅（6/6 15:30）</td><td><strong>5/7 起</strong></td><td>最早提前 30 天，免費</td></tr>
+    <tr><td>怡保包車（6/7 08:15–16:15）</td><td>4–5 月</td><td>確認假日加價、行李可放車上、含 Gua Tempurung</td></tr>
+    <tr><td>藍屋導覽（6/5 15:30）</td><td>5 月</td><td>每場 24 人，週六較滿</td></tr>
+    <tr><td>Gua Tempurung Tour 1（6/7 下午）</td><td>5 月</td><td>假日人多，線上先買</td></tr>
+    <tr><td>MDAC 數位入境卡</td><td>6/1–6/2</td><td>抵達前 3 天內，每人一份，免費</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="appendix-section" id="todo">
+  <h2>附錄｜出發前確認清單</h2>
+  <p style="font-size:.85rem;color:var(--sub);margin-bottom:16px">建議出發前 2–4 週逐項確認：</p>
+  <ol class="checklist">
+    <li>護照效期到 2027/12 以後</li>
+    <li>國內線最新時刻與航廈（AirAsia 在 T2、馬航在 T1）</li>
+    <li>KTMB 6 月時刻表：EP9127、EP9231 是否照開</li>
+    <li>回曆新年確切日期，6/8 是否補假</li>
+    <li>極樂洞、Gua Tempurung 6/7 是否開放</li>
+    <li>The Habitat、僑生博物館目前票價</li>
+    <li>閒真別墅的確認信有收到，印出來或存手機</li>
+    <li>換一些馬幣現金：小販、極樂寺電梯、KL Forest Eco Park 都收現金</li>
+    <li>準備一張可以感應刷卡的卡，檳城渡輪不收現金</li>
+    <li>行李：遮膝長褲或薄長裙、薄外套、頭巾、防滑鞋、雨具、防蚊液</li>
+    <li>手機裝 Grab，出發前綁好信用卡</li>
+  </ol>
+</section>
+</div>
+
+<div class="appendix">
+<section class="appendix-section" id="expenses">
+  <h2>附錄｜花費記帳</h2>
+  <p style="font-size:.82rem;color:var(--sub)">在這裡記帳會先存在這台裝置的瀏覽器（標「未同步」）。按「匯出」下載 JSON 後跟 Claude 說「整理花費」，就會合併進專案的 <code>expenses.json</code> 並推上 GitHub，大家都看得到。可選幣別，自動換算成馬幣與台幣；每筆會存下記帳當下的匯率。<br>匯率：<span id="exp-rate-src">載入中…</span></p>
+
+  <h3 class="exp-sub">✏️ 記一筆</h3>
+  <div class="info-block">
+    <form class="exp-form" id="exp-form">
+      <label>日期<select id="exp-date"></select></label>
+      <label>分類<select id="exp-cat"></select></label>
+      <label class="full">項目<input id="exp-item" required placeholder="例：升旗山纜車"></label>
+      <label>幣別<select id="exp-cur"></select></label>
+      <label><span id="exp-amount-lbl">金額</span><input id="exp-amount" type="number" inputmode="decimal" min="0" step="any" required placeholder="40"></label>
+      <div class="full exp-fx" id="exp-fx"></div>
+      <label>付款人<select id="exp-payer"></select></label>
+      <div class="full"><div style="font-size:.78rem;color:var(--mute);margin-bottom:4px">分攤成員</div><div class="exp-split" id="exp-split"></div></div>
+      <label class="full">備註<input id="exp-note" placeholder="選填"></label>
+      <div class="full exp-btns"><button class="btn" type="submit">新增</button></div>
+    </form>
+    <div class="exp-btns">
+      <button class="btn ghost" type="button" id="exp-export">匯出未同步（JSON）</button>
+      <button class="btn ghost" type="button" id="exp-members">編輯成員</button>
+      <button class="btn danger" type="button" id="exp-clear">清除已同步的本機紀錄</button>
+    </div>
+  </div>
+
+  <h3 class="exp-sub">📊 總覽</h3>
+  <div class="exp-stats">
+    <div class="exp-stat"><div class="k">總花費</div><div class="v" id="exp-total">RM0</div></div>
+    <div class="exp-stat"><div class="k">每人平均</div><div class="v" id="exp-avg">RM0</div></div>
+    <div class="exp-stat"><div class="k">筆數</div><div class="v" id="exp-count">0</div></div>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-card"><h4>依分類</h4><div id="exp-by-cat"></div></div>
+    <div class="compare-card"><h4>依日期</h4><div id="exp-by-day"></div></div>
+  </div>
+
+  <h3 class="exp-sub">🤝 分帳</h3>
+  <div class="tbl-wrap"><table class="exp-tbl"><thead><tr><th>成員</th><th>已付</th><th>應付</th><th>差額</th></tr></thead><tbody id="exp-balance"></tbody></table></div>
+  <div class="info-block"><h4>結算建議</h4><ul id="exp-settle"></ul></div>
+
+  <h3 class="exp-sub">👤 個人花費</h3>
+  <div class="info-block">
+    <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--sub)">我是
+      <select id="exp-me" style="font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 10px"></select>
+    </label>
+    <div class="exp-stats">
+      <div class="exp-stat"><div class="k">我的總花費</div><div class="v" id="me-total">RM0</div></div>
+      <div class="exp-stat"><div class="k">共同分攤</div><div class="v" id="me-shared">RM0</div></div>
+      <div class="exp-stat"><div class="k">自己的</div><div class="v" id="me-own">RM0</div></div>
+    </div>
+    <p style="font-size:.78rem;color:var(--mute)">我的總花費＝分攤到我身上的金額（不管當下是誰付的）。「自己的」是分攤成員只有我一人的花費。實際掏出的錢與要轉帳的金額看上面「分帳」。</p>
+    <div id="me-by-cat" style="margin-top:10px"></div>
+  </div>
+  <div class="tbl-wrap"><table class="exp-tbl"><thead><tr><th>日期</th><th>項目</th><th>付款人</th><th style="text-align:right">我分到</th></tr></thead><tbody id="me-list"></tbody></table></div>
+
+  <h3 class="exp-sub">🧾 明細</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>日期</th><th>項目</th><th>分類</th><th>付款人</th><th>分攤</th><th style="text-align:right">金額</th><th></th></tr></thead><tbody id="exp-list"></tbody></table></div>
+</section>
+</div>
+
+<div class="appendix">
+<section class="appendix-section" id="food">
+  <h2>附錄｜餐廳地圖（Google 評分）</h2>
+  <p style="font-size:.85rem;color:var(--sub);margin-bottom:12px">評分、營業時間取自 Google Maps（2026/12/30–31 查詢），米其林標記依 2027 年名單。你們沒有特別要排美食，所以只收順路、有代表性的店。價位是一人份的估計，來自食評與檳城小販價格整理，不是店家公告；查不到的標「—」，也不分價位帶。查得到價位的依類別分<span class="tier t0">低</span><span class="tier t1">中</span><span class="tier t2">高</span>。🏠 以住宿建議的第一順位為起點，步行時間是用直線距離推估的，訂好住宿後要重算。⚠️ 6/6、6/7 連假有些店會休息，去之前看一下 Google Maps。</p>
+  <nav class="chips chips-city"><a href="#food-penang">🏝️ 檳城</a><a href="#food-ipoh">⛰️ 怡保</a><a href="#food-kl">🏙️ 吉隆坡</a></nav>
+  <div class="info-block">
+    <h4>動線對照建議</h4>
+    <p>檳城（Day 1–4）：第一晚吃 Chulia 街小販，Day 3 下午把檳榔律叻沙和潮州煎蕊排在藍屋之後，兩攤隔一條巷子。怡保（Day 4–5）：晚餐芽菜雞、隔天早餐舊街場白咖啡。吉隆坡（Day 6–7）：老城的茶室與牛肉粉都在茨廠街步行範圍，想吃好一點的一餐可選 Bijan。</p>
+  </div>
+  <div id="food-root"></div>
+</section>
+</div>
+
+<footer class="foot">規劃基準日 2026/12/31｜⚠️ 標記處為推估或來源不一，出發前請逐項確認</footer>
+
+<script>
+const TILE='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+const ATTR='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>';
+
+function numIcon(n,color){
+  return L.divIcon({className:'',html:'<div class="numbered-marker" style="background:'+color+'">'+n+'</div>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-16]});
+}
+
+function stayIcon(){
+  return L.divIcon({className:'',html:'<div class="stay-marker">🏠</div>',iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-18]});
+}
+
+// Suggested stays (not booked yet): replace after booking
+const STAY_PENANG={lat:5.420719,lng:100.332916,name:'Swing & Pillows Grand Inn George Town',note:'建議住宿 6/3–6/6（未訂）'};
+const STAY_IPOH={lat:4.600457,lng:101.085689,name:"Miner's House Ipoh",note:'建議住宿 6/6–6/7（未訂）'};
+const STAY_KL={lat:3.145799,lng:101.695952,name:'Santa Grand Classic Kuala Lumpur Chinatown',note:'建議住宿 6/7–6/9（未訂）'};
+
+// Popup button: search the place on Google Maps (opens the app on phones)
+function gmapBtn(q){
+  return '<br><a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a>';
+}
+
+// On touch screens one-finger drag would trap page scrolling: unlock panning after the first tap
+function lockOnTouch(m){
+  if(!L.Browser.mobile) return;
+  const el=m.getContainer();
+  el.classList.add('map-locked');
+  m.once('click',function(){m.dragging.enable();el.classList.remove('map-locked');});
+}
+
+// "My location": one shared watchPosition for every map, started only when a locate button is tapped
+const LOC={pos:null,acc:0,watching:false,pending:null,maps:[],subs:[]};
+function startLoc(){
+  if(LOC.watching) return;
+  if(!navigator.geolocation){alert('這個瀏覽器不支援定位');return;}
+  LOC.watching=true;
+  navigator.geolocation.watchPosition(function(p){
+    LOC.pos=[p.coords.latitude,p.coords.longitude];LOC.acc=p.coords.accuracy;
+    showLoc();
+    if(LOC.pending){LOC.pending.setView(LOC.pos,Math.max(LOC.pending.getZoom(),15));LOC.pending=null;}
+    LOC.subs.forEach(function(f){f();});
+  },function(err){
+    LOC.watching=false;LOC.pending=null;
+    alert(err.code===1?'沒有定位權限：請在瀏覽器或手機設定允許這個網站使用位置':'暫時抓不到位置，請稍後再試');
+  },{enableHighAccuracy:true,maximumAge:10000});
+}
+function showLoc(){
+  LOC.maps.forEach(function(x){
+    x.dot.setLatLng(LOC.pos).addTo(x.m);
+    x.acc.setLatLng(LOC.pos).setRadius(LOC.acc).addTo(x.m);
+    x.btn.classList.add('on');
+  });
+}
+function addLocate(m,onTap){
+  const x={m:m,
+    dot:L.marker([0,0],{icon:L.divIcon({className:'',html:'<div class="loc-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false,zIndexOffset:1000}),
+    acc:L.circle([0,0],{radius:1,className:'loc-acc',interactive:false})};
+  const ctl=L.control({position:'topleft'});
+  ctl.onAdd=function(){
+    const box=L.DomUtil.create('div','leaflet-bar loc-btn');
+    x.btn=L.DomUtil.create('a','',box);
+    x.btn.textContent='◎';x.btn.title='顯示我的位置';x.btn.setAttribute('role','button');
+    L.DomEvent.on(x.btn,'click',function(e){
+      L.DomEvent.stop(e);
+      if(onTap) onTap();
+      if(LOC.pos){m.setView(LOC.pos,Math.max(m.getZoom(),15));return;}
+      LOC.pending=m;
+      startLoc();
+    });
+    return box;
+  };
+  ctl.addTo(m);
+  LOC.maps.push(x);
+  if(LOC.pos) showLoc();
+}
+
+function makeMap(id,spots,color,zoom,stays,noLine){
+  const touch=L.Browser.mobile;
+  const m=L.map(id,{scrollWheelZoom:false,dragging:!touch}).setView([spots[0].lat,spots[0].lng],zoom||10);
+  lockOnTouch(m);
+  addLocate(m);
+  L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
+  const bounds=[],markers=[];
+  spots.forEach(function(s,i){
+    const mk=L.marker([s.lat,s.lng],{icon:s.stay?stayIcon():numIcon(i+1,s.color||color)}).addTo(m);
+    mk.bindPopup('<strong>'+String.fromCharCode(0x2776+i)+' '+s.name+'</strong><br>'+s.note+gmapBtn(s.gq||s.name));
+    mk.bindTooltip(s.label||s.name,{permanent:true,direction:'right',offset:[14,0],className:'map-label'});
+    markers.push(mk);
+    if(!s.far) bounds.push([s.lat,s.lng]);   // far: drawn and linked, but not framed
+  });
+  if(spots.length>1&&!noLine){
+    // draw dashed line
+    L.polyline(spots.map(function(s){return [s.lat,s.lng]}),{color:color,weight:2,opacity:.5,dashArray:'6,8'}).addTo(m);
+  }
+  (stays||[]).forEach(function(s){
+    L.marker([s.lat,s.lng],{icon:stayIcon()}).addTo(m).bindPopup('<strong>🏠 '+s.name+'</strong><br>'+s.note+gmapBtn(s.name));
+    bounds.push([s.lat,s.lng]);
+  });
+  if(bounds.length>1) m.fitBounds(bounds,{padding:[32,32]});
+  placeLabels(markers);
+  m.on('zoomend',function(){placeLabels(markers);});
+}
+
+// Name labels: try right, left, top, bottom and keep the first side that overlaps no other label or marker
+const LABEL_SIDES=[['right',[14,0]],['left',[-14,0]],['top',[0,-14]],['bottom',[0,14]]];
+function placeLabels(markers){
+  function hit(a,b){return a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;}
+  const taken=markers.map(function(mk){return mk.getElement().getBoundingClientRect();});
+  markers.forEach(function(mk){
+    const text=mk.getTooltip().getContent();
+    let best=null;
+    LABEL_SIDES.some(function(side){
+      mk.unbindTooltip().bindTooltip(text,{permanent:true,direction:side[0],offset:side[1],className:'map-label'});
+      const r=mk.getTooltip().getElement().getBoundingClientRect();
+      const free=!taken.some(function(t){return hit(r,t);});
+      if(!best) best=side;
+      if(free){best=side;taken.push(r);return true;}
+      return false;
+    }) || (mk.unbindTooltip().bindTooltip(text,{permanent:true,direction:best[0],offset:best[1],className:'map-label'}),taken.push(mk.getTooltip().getElement().getBoundingClientRect()));
+  });
+}
+
+// Info tips: fixed-position so table overflow doesn't clip them
+document.querySelectorAll('.info-tip').forEach(function(t){
+  function place(){
+    const r=t.getBoundingClientRect(),tp=t.querySelector('.tip'),w=Math.min(300,innerWidth*.8);
+    tp.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+    tp.style.top=(r.bottom+6)+'px';
+  }
+  t.addEventListener('mouseenter',place);
+  t.addEventListener('click',function(e){
+    if(e.target.closest('.tip a')) return;
+    e.stopPropagation();
+    const open=!t.classList.contains('open');
+    document.querySelectorAll('.info-tip.open').forEach(function(x){x.classList.remove('open')});
+    if(open){t.classList.add('open');place();}
+  });
+});
+document.addEventListener('click',function(){
+  document.querySelectorAll('.info-tip.open').forEach(function(x){x.classList.remove('open')});
+});
+window.addEventListener('scroll',function(){
+  document.querySelectorAll('.info-tip.open').forEach(function(x){x.classList.remove('open')});
+},{passive:true});
+
+// Static tables become cards on phones: label each cell with its column header
+document.querySelectorAll('.tbl-wrap table').forEach(function(t){
+  if(t.closest('#expenses')||t.closest('#food')) return;
+  const heads=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent});
+  t.classList.add('cards');
+  t.querySelectorAll('tbody tr').forEach(function(tr){
+    [].forEach.call(tr.children,function(td,i){
+      if(i===0){td.classList.add('ct');return;}
+      td.setAttribute('data-label',heads[i]||'');
+      if(td.textContent.trim()==='—') td.classList.add('dash');
+      const box=document.createElement('div');   // keep text and links in one flow inside the flex cell
+      box.append(...td.childNodes);td.append(box);
+    });
+  });
+});
+
+// Colors (Leaflet needs resolved values for line strokes)
+const css=function(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()};
+const CP=css('--tag-penang'),CI=css('--tag-ipoh'),CL=css('--tag-kl'),CM=css('--mute');
+
+makeMap('map1',[
+  {lat:2.7556,lng:101.705,name:"吉隆坡機場 T1",note:"13:25 落地",gq:"KLIA Terminal 1"},
+  {lat:2.7431,lng:101.6865,name:"吉隆坡機場 T2",note:"17:15 國內線起飛",gq:"KLIA Terminal 2"},
+  {lat:5.2971,lng:100.2769,name:"檳城國際機場",note:"~18:20 抵達",gq:"Penang International Airport"},
+  {lat:5.420719,lng:100.332916,name:"喬治市住宿（建議）",note:"~19:45 Check-in",gq:"Swing & Pillows Grand Inn George Town Penang",stay:true},
+  {lat:5.41815,lng:100.33628,name:"Chulia Street 小販街",note:"~20:15 晚餐",gq:"Chulia Street Hawker Food Penang"}
+],CM);
+
+makeMap('map2',[
+  {lat:5.40821,lng:100.27713,name:"升旗山纜車下站",note:"08:00 搭纜車",gq:"Penang Hill Lower Station"},
+  {lat:5.42358,lng:100.26967,name:"升旗山",note:"08:30 山頂散步",gq:"Penang Hill"},
+  {lat:5.42556,lng:100.26844,name:"The Habitat",note:"09:15–11:45 雨林步道",gq:"The Habitat Penang Hill"},
+  {lat:5.39964,lng:100.27361,name:"極樂寺",note:"13:30–15:30",gq:"Kek Lok Si Temple"},
+  {lat:5.41119,lng:100.33055,name:"Presgrave 街小販中心",note:"18:00 晚餐",gq:"Presgrave Street Hawker Centre"}
+],CP,12,[STAY_PENANG]);
+
+makeMap('map3',[
+  {lat:5.41843,lng:100.33873,name:"觀音亭",note:"09:15",gq:"Kuan Yin Teng Temple Penang"},
+  {lat:5.41718,lng:100.33834,name:"馬里安曼印度廟",note:"09:45（早上只到 12:00）",gq:"Sri Mahamariamman Temple Penang"},
+  {lat:5.41696,lng:100.33712,name:"甲必丹吉寧清真寺",note:"10:10",gq:"Kapitan Keling Mosque"},
+  {lat:5.41457,lng:100.33719,name:"邱公司",note:"10:45–11:45",gq:"Khoo Kongsi"},
+  {lat:5.41519,lng:100.33831,name:"亞美尼亞街",note:"11:50 壁畫、老店",gq:"Armenian Street George Town"},
+  {lat:5.41783,lng:100.3412,name:"僑生博物館",note:"13:50–15:05",gq:"Pinang Peranakan Mansion"},
+  {lat:5.42145,lng:100.33489,name:"藍屋 張弼士故居",note:"15:30 導覽",gq:"Cheong Fatt Tze The Blue Mansion"},
+  {lat:5.41272,lng:100.33977,name:"姓氏橋（周姓橋）",note:"18:30 傍晚散步",gq:"Chew Jetty"}
+],CP,15,[STAY_PENANG]);
+
+makeMap('map4',[
+  {lat:5.4136,lng:100.3434,name:"喬治市渡輪碼頭",note:"~11:30 搭渡輪",gq:"Penang Ferry Terminal George Town",far:true},
+  {lat:5.3934,lng:100.3666,name:"Butterworth 車站",note:"13:00 EP9127",gq:"Butterworth Railway Station",far:true},
+  {lat:4.597,lng:101.0735,name:"怡保火車站",note:"14:41 抵達",gq:"Ipoh Railway Station"},
+  {lat:4.5963,lng:101.07905,name:"閒真別墅",note:"15:30 導覽",gq:"Han Chin Pet Soo Ipoh"},
+  {lat:4.59613,lng:101.07864,name:"二奶巷",note:"16:45 舊街場",gq:"Concubine Lane Ipoh"}
+],CI,14,[STAY_IPOH]);
+
+makeMap('map5',[
+  {lat:4.64424,lng:101.09937,name:"霹靂洞",note:"08:30–09:45",gq:"Perak Cave Temple"},
+  {lat:4.55881,lng:101.12933,name:"極樂洞",note:"10:10–11:00",gq:"Kek Look Tong"},
+  {lat:4.56369,lng:101.11532,name:"三寶洞",note:"11:15–12:15（14:00 關）",gq:"Sam Poh Tong Temple"},
+  {lat:4.41601,lng:101.18769,name:"Gua Tempurung",note:"13:40–15:10 鐘乳石洞",gq:"Gua Tempurung"},
+  {lat:4.597,lng:101.0735,name:"怡保火車站",note:"18:26 EP9231",gq:"Ipoh Railway Station"},
+  {lat:3.1343,lng:101.6864,name:"KL Sentral",note:"20:50 抵達",gq:"KL Sentral",far:true}
+],CI,11,[STAY_IPOH]);
+
+makeMap('map6',[
+  {lat:3.1343,lng:101.6864,name:"KL Sentral",note:"08:15 KTM Komuter",gq:"KL Sentral"},
+  {lat:3.23788,lng:101.68404,name:"黑風洞",note:"08:44–10:30",gq:"Batu Caves",far:true},
+  {lat:3.14892,lng:101.69563,name:"占美清真寺",note:"11:30–12:10",gq:"Masjid Jamek Kuala Lumpur"},
+  {lat:3.14906,lng:101.69366,name:"獨立廣場",note:"12:15",gq:"Merdeka Square Kuala Lumpur"},
+  {lat:3.14185,lng:101.69,name:"伊斯蘭博物館",note:"14:15–15:45",gq:"Islamic Arts Museum Malaysia"},
+  {lat:3.14198,lng:101.69176,name:"國家清真寺",note:"15:50（15:00–18:00）",gq:"Masjid Negara"},
+  {lat:3.12195,lng:101.68767,name:"天后宮",note:"18:00 傍晚市景",gq:"Thean Hou Temple"},
+  {lat:3.14147,lng:101.69761,name:"茨廠街",note:"19:45 晚餐、夜市（鬼仔巷旁）",gq:"Kwai Chai Hong"}
+],CL,12,[STAY_KL]);
+
+makeMap('map7',[
+  {lat:3.14131,lng:101.69772,name:"何九海南茶店",note:"07:30 早餐",gq:"Ho Kow Hainam Kopitiam"},
+  {lat:3.15061,lng:101.70226,name:"KL Forest Eco Park",note:"08:40–09:40",gq:"KL Forest Eco Park"},
+  {lat:3.1343,lng:101.6864,name:"KL Sentral",note:"11:00 KLIA Ekspres",gq:"KL Sentral"},
+  {lat:2.7556,lng:101.705,name:"吉隆坡機場 T1",note:"~11:30 抵達・14:45 起飛",gq:"KLIA Terminal 1",far:true}
+],CL,10,[STAY_KL]);
+
+// RESTAURANT MAPS
+// FOOD: restaurants by city × category; tiers come from each category's own price thresholds
+const FOOD=[
+  {"c":"penang","k":"hawker","n":"Penang Road Famous Laksa","s":"檳榔律叻沙","u":"https://www.google.com/maps/search/?api=1&query=Penang%20Road%20Famous%20Laksa%20Penang","r":"4.3","a":"檳榔律","t":"步行 ~8 分","p":"RM6–8","m":"必比登；亞參叻沙；9:00–17:30，週三休","lat":5.41666,"lng":100.33116},
+  {"c":"penang","k":"hawker","n":"Siam Road Charcoal Char Kuey Teow","s":"暹羅路炒粿條","u":"https://www.google.com/maps/search/?api=1&query=Siam%20Road%20Charcoal%20Char%20Kuey%20Teow%20Penang","r":"4.1","a":"暹羅路","t":"Grab ~1.9 km","p":"RM7–10","m":"必比登；炭火炒粿條；12:00–18:00，日一休，要排隊","lat":5.41483,"lng":100.32096},
+  {"c":"penang","k":"hawker","n":"Chulia Street Hawker Food","s":"Chulia 街小販","u":"https://www.google.com/maps/search/?api=1&query=Chulia%20Street%20Hawker%20Food%20Penang","r":"4.1","a":"Chulia 街","t":"步行 ~8 分","p":"RM6–10","m":"Day 1 晚餐；16:00–24:00，週一休","lat":5.41815,"lng":100.33628},
+  {"c":"penang","k":"hawker","n":"Presgrave Street Hawker Centre","s":"Presgrave 街","u":"https://www.google.com/maps/search/?api=1&query=Presgrave%20Street%20Hawker%20Centre%20Penang","r":"4.2","a":"Presgrave 街","t":"步行 ~18 分","p":"RM7–10","m":"Day 2 晚餐；福建蝦麵有名；16:00–22:00，週一休","lat":5.41119,"lng":100.33055},
+  {"c":"penang","k":"hawker","n":"Ah Boy Koay Teow Th'ng","s":"Ah Boy 粿條湯","u":"https://www.google.com/maps/search/?api=1&query=Ah%20Boy%20Koay%20Teow%20Th%27ng%20Penang","r":"4.2","a":"Clarke 街","t":"步行 ~3 分","p":"—","m":"Day 3 早餐；7:00–14:00，週二休","lat":5.4207,"lng":100.33135},
+  {"c":"penang","k":"hawker","n":"Penang Road Famous Teochew Chendul","s":"潮州煎蕊","u":"https://www.google.com/maps/search/?api=1&query=Penang%20Road%20Famous%20Teochew%20Chendul%20Penang","r":"4.0","a":"檳榔律","t":"步行 ~8 分","p":"RM4–5","m":"煎蕊（cendol）；10:00–18:30；叻沙隔壁巷","lat":5.41695,"lng":100.3309},
+  {"c":"penang","k":"nyonya","n":"Ivy's Nyonya Cuisine","s":"Ivy's","u":"https://www.google.com/maps/search/?api=1&query=Ivy%27s%20Nyonya%20Cuisine%20Penang","r":"4.8","a":"Kedah 街","t":"步行 ~10 分","p":"RM45 起（2 人套餐 RM90）","m":"必比登；11:30–14:30、17:30–21:30，週一休","lat":5.41965,"lng":100.32761},
+  {"c":"penang","k":"nyonya","n":"Jason Nyonya House","s":"Jason 娘惹","u":"https://www.google.com/maps/search/?api=1&query=Jason%20Nyonya%20House%20Penang","r":"4.6","a":"Bishop 街","t":"步行 ~17 分","p":"—","m":"Day 3 午餐；11:00–14:30、18:00–21:00","lat":5.41831,"lng":100.34198},
+  {"c":"penang","k":"nyonya","n":"Bibik's Kitchen Nyonya Cuisine","s":"Bibik's","u":"https://www.google.com/maps/search/?api=1&query=Bibik%27s%20Kitchen%20Nyonya%20Cuisine%20Penang","r":"4.3","a":"Sri Bahari 路","t":"步行 ~3 分","p":"—","m":"必比登，米其林標示 $$；11:30–15:00、18:00–21:00，週一休","lat":5.42147,"lng":100.33161},
+  {"c":"penang","k":"nyonya","n":"Auntie Gaik Lean's Old School Eatery","s":"Gaik Lean","u":"https://www.google.com/maps/search/?api=1&query=Auntie%20Gaik%20Lean%27s%20Old%20School%20Eatery%20Penang","r":"4.2","a":"Bishop 街","t":"步行 ~18 分","p":"—","m":"米其林一星；12:00–14:30、18:00–21:30，週一二休；有評論說 4 人以上才收訂位","lat":5.41802,"lng":100.34241},
+  {"c":"penang","k":"nyonya","n":"Moh Teng Pheow Nyonya Koay","s":"娘惹糕點","u":"https://www.google.com/maps/search/?api=1&query=Moh%20Teng%20Pheow%20Nyonya%20Koay%20Penang","r":"4.0","a":"Masjid 路","t":"步行 ~5 分","p":"—","m":"娘惹糕點老舖；10:00–17:00","lat":5.41945,"lng":100.33557},
+  {"c":"penang","k":"indian","n":"Nasi Kandar Deen Mutiara","s":"Deen Mutiara","u":"https://www.google.com/maps/search/?api=1&query=Nasi%20Kandar%20Deen%20Mutiara%20Penang","r":"4.9","a":"Hutton 路","t":"步行 ~5 分","p":"—","m":"扁擔飯；11:00–23:00（週五 13:00–14:00 休息）","lat":5.42004,"lng":100.33041},
+  {"c":"penang","k":"indian","n":"Hameediyah Restaurant","s":"Hameediyah","u":"https://www.google.com/maps/search/?api=1&query=Hameediyah%20Restaurant%20Penang","r":"4.1","a":"Campbell 街","t":"步行 ~4 分","p":"RM8–15","m":"米其林推薦；1907 年創業的扁擔飯；10:00–23:00；海鮮秤重計價，先問價","lat":5.41864,"lng":100.33251},
+  {"c":"penang","k":"indian","n":"Restoran Nasi Kandar Line Clear","s":"Line Clear","u":"https://www.google.com/maps/search/?api=1&query=Restoran%20Nasi%20Kandar%20Line%20Clear%20Penang","r":"4.0","a":"檳榔律","t":"步行 ~2 分","p":"RM8–15","m":"扁擔飯；8:30–24:00","lat":5.41975,"lng":100.33247},
+  {"c":"penang","k":"kopitiam","n":"Kek Seng 格成","s":"格成","u":"https://www.google.com/maps/search/?api=1&query=Kek%20Seng%20%E6%A0%BC%E6%88%90%20Penang","r":"4.0","a":"檳榔律","t":"步行 ~10 分","p":"RM4–7","m":"老茶室紅豆霜；9:00–16:30","lat":5.41622,"lng":100.32937},
+  {"c":"penang","k":"kopitiam","n":"Toh Soon Cafe 多春茶座","s":"多春茶座","u":"https://www.google.com/maps/search/?api=1&query=Toh%20Soon%20Cafe%20%E5%A4%9A%E6%98%A5%E8%8C%B6%E5%BA%A7%20Penang","r":"3.8","a":"Campbell 街","t":"步行 ~4 分","p":"—","m":"Day 4 早餐；炭烤麵包；8:00–15:00","lat":5.41885,"lng":100.33214},
+  {"c":"ipoh","k":"chicken","n":"Cowan Street Chicken by Ann Xin 安心芽菜雞","s":"Ann Xin","u":"https://www.google.com/maps/search/?api=1&query=Cowan%20Street%20Chicken%20by%20Ann%20Xin%20%E5%AE%89%E5%BF%83%E8%8A%BD%E8%8F%9C%E9%9B%9E%20Ipoh","r":"4.5","a":"Raja Ekram 路","t":"步行 ~5 分","p":"—","m":"Day 4 晚餐；11:30–21:00，週四休","lat":4.59745,"lng":101.08573},
+  {"c":"ipoh","k":"chicken","n":"Cowan Street Ayam Tauge & Koitiau","s":"高溫街芽菜雞","u":"https://www.google.com/maps/search/?api=1&query=Cowan%20Street%20Ayam%20Tauge%20%26%20Koitiau%20Ipoh","r":"4.0","a":"Raja Ekram 路","t":"步行 ~5 分","p":"RM25–35（半雞 RM37、豆芽 RM14，2023）","m":"只做晚餐 18:00–21:00（週四到日到 22:00）","lat":4.59763,"lng":101.08586},
+  {"c":"ipoh","k":"chicken","n":"Restoran Tauge Ayam Lou Wong 老黃","s":"老黃芽菜雞","u":"https://www.google.com/maps/search/?api=1&query=Restoran%20Tauge%20Ayam%20Lou%20Wong%20%E8%80%81%E9%BB%83%20Ipoh","r":"3.6","a":"Yau Tet Shin 路","t":"步行 ~12 分","p":"RM15–25","m":"最有名、觀光客多；10:00–22:00","lat":4.59419,"lng":101.08354},
+  {"c":"ipoh","k":"kopitiam","n":"Yum Cha House Dim Sum","s":"Yum Cha House","u":"https://www.google.com/maps/search/?api=1&query=Yum%20Cha%20House%20Dim%20Sum%20Ipoh","r":"4.8","a":"C.M. Yusuff 路","t":"步行 ~21 分","p":"RM20–40","m":"點心；6:30–14:30，週二休；Day 5 早餐備選","lat":4.58935,"lng":101.08287},
+  {"c":"ipoh","k":"kopitiam","n":"Hibiscus Cuisine • Ipoh Dim Sum","s":"Hibiscus","u":"https://www.google.com/maps/search/?api=1&query=Hibiscus%20Cuisine%20%E2%80%A2%20Ipoh%20Dim%20Sum%20Ipoh","r":"4.8","a":"Sultan Idris Shah 路","t":"步行 ~7 分","p":"—","m":"點心；10:00–22:00，週一休","lat":4.59645,"lng":101.08495},
+  {"c":"ipoh","k":"kopitiam","n":"Kedai Makanan Nam Heong 南香","s":"南香","u":"https://www.google.com/maps/search/?api=1&query=Kedai%20Makanan%20Nam%20Heong%20%E5%8D%97%E9%A6%99%20Ipoh","r":"4.0","a":"舊街場","t":"步行 ~20 分","p":"RM6 起（白咖啡）","m":"Day 5 早餐；白咖啡；6:30–16:30","lat":4.59315,"lng":101.07717},
+  {"c":"ipoh","k":"kopitiam","n":"Kong Heng 光興茶室","s":"光興茶室","u":"https://www.google.com/maps/search/?api=1&query=Kong%20Heng%20%E5%85%89%E8%88%88%E8%8C%B6%E5%AE%A4%20Ipoh","r":"3.8","a":"舊街場","t":"步行 ~16 分","p":"—","m":"二奶巷旁老茶室；7:00–17:00，週四休","lat":4.59644,"lng":101.07788},
+  {"c":"ipoh","k":"indian","n":"Nasi Ganja Ipoh","s":"Nasi Ganja","u":"https://www.google.com/maps/search/?api=1&query=Nasi%20Ganja%20Ipoh%20Ipoh","r":"4.0","a":"Yang Kalsom 路","t":"步行 ~14 分","p":"—","m":"紅雞扁擔飯；9:00–17:00，週日休；Day 5 可外帶當午餐","lat":4.59263,"lng":101.08466},
+  {"c":"kl","k":"hawker","n":"Soong Kee Beef Noodle 頌記","s":"頌記牛肉丸粉","u":"https://www.google.com/maps/search/?api=1&query=Soong%20Kee%20Beef%20Noodle%20%E9%A0%8C%E8%A8%98%20Kuala%20Lumpur","r":"4.3","a":"Tun H S Lee 路","t":"步行 ~3 分","p":"RM13–15","m":"Day 6 午餐；牛肉丸粉；10:00–21:30","lat":3.14728,"lng":101.6968},
+  {"c":"kl","k":"hawker","n":"Lai Foong Lala Noodles","s":"麗豐啦啦米粉","u":"https://www.google.com/maps/search/?api=1&query=Lai%20Foong%20Lala%20Noodles%20Kuala%20Lumpur","r":"3.9","a":"Sultan 路","t":"步行 ~5 分","p":"—","m":"必比登；蛤蜊米粉；9:00–22:00（週一 10:00 起）","lat":3.14461,"lng":101.69874},
+  {"c":"kl","k":"kopitiam","n":"Ho Kow Hainam Kopitiam 何九","s":"何九茶店","u":"https://www.google.com/maps/search/?api=1&query=Ho%20Kow%20Hainam%20Kopitiam%20%E4%BD%95%E4%B9%9D%20Kuala%20Lumpur","r":"4.2","a":"Balai Polis 路","t":"步行 ~9 分","p":"RM15","m":"Day 7 早餐；咖椰吐司、椰漿飯；平日 7:30–14:30，週一休，假日常排隊","lat":3.14131,"lng":101.69772},
+  {"c":"kl","k":"kopitiam","n":"Kedai Kopi Lai Foong 麗豐茶冰室","s":"麗豐茶冰室","u":"https://www.google.com/maps/search/?api=1&query=Kedai%20Kopi%20Lai%20Foong%20%E9%BA%97%E8%B1%90%E8%8C%B6%E5%86%B0%E5%AE%A4%20Kuala%20Lumpur","r":"4.0","a":"Tun H S Lee 路","t":"步行 ~2 分","p":"RM10 起","m":"Day 6 早餐；老茶室；6:30–19:30","lat":3.1453,"lng":101.69677},
+  {"c":"kl","k":"kopitiam","n":"Tamu Kopitiam","s":"Tamu","u":"https://www.google.com/maps/search/?api=1&query=Tamu%20Kopitiam%20Kuala%20Lumpur","r":"4.5","a":"Petaling 巷","t":"步行 ~6 分","p":"—","m":"8:00–15:30（五、六到 16:30）","lat":3.14318,"lng":101.69786},
+  {"c":"kl","k":"nyonya","n":"Precious Old China","s":"Precious","u":"https://www.google.com/maps/search/?api=1&query=Precious%20Old%20China%20Kuala%20Lumpur","r":"4.1","a":"中央市場","t":"步行 ~2 分","p":"RM15 起（單點娘惹叻沙 RM14.9）","m":"中央市場樓上、滿屋古董；11:00–22:00；有來源寫週一二休，去前確認","lat":3.14528,"lng":101.69529},
+  {"c":"kl","k":"nyonya","n":"Limapulo","s":"Limapulo","u":"https://www.google.com/maps/search/?api=1&query=Limapulo%20Kuala%20Lumpur","r":"4.3","a":"Chow Kit","t":"Grab ~1.9 km","p":"RM70–88（2 人套餐 RM140–175）","m":"米其林推薦；週日休；米其林寫晚餐只有週四到六","lat":3.15828,"lng":101.69953},
+  {"c":"kl","k":"malay","n":"White & Black Kampong","s":"White & Black","u":"https://www.google.com/maps/search/?api=1&query=White%20%26%20Black%20Kampong%20Kuala%20Lumpur","r":"4.8","a":"Chow Kit","t":"Grab ~1.7 km","p":"—","m":"米其林推薦；馬來菜；11:00–22:30，週一休","lat":3.15679,"lng":101.70042},
+  {"c":"kl","k":"malay","n":"Nasi Lemak Wanjo Kg Baru","s":"Wanjo 椰漿飯","u":"https://www.google.com/maps/search/?api=1&query=Nasi%20Lemak%20Wanjo%20Kg%20Baru%20Kuala%20Lumpur","r":"4.2","a":"甘榜峇魯","t":"Grab ~2.7 km","p":"—","m":"椰漿飯老店；6:00–24:00","lat":3.16237,"lng":101.70443},
+  {"c":"kl","k":"malay","n":"Bijan Bar & Restaurant","s":"Bijan","u":"https://www.google.com/maps/search/?api=1&query=Bijan%20Bar%20%26%20Restaurant%20Kuala%20Lumpur","r":"4.5","a":"Ceylon 路","t":"步行 ~19 分","p":"RM50–200（2020 年資料）","m":"精緻馬來菜；16:30–23:00；想吃好一點的一餐","lat":3.14849,"lng":101.70592},
+  {"c":"kl","k":"indian","n":"Oh Yeah Banana Leaf Brickfields","s":"Oh Yeah","u":"https://www.google.com/maps/search/?api=1&query=Oh%20Yeah%20Banana%20Leaf%20Brickfields%20Kuala%20Lumpur","r":"4.6","a":"Brickfields","t":"Grab ~2.5 km","p":"—","m":"香蕉葉飯；7:00–23:00；KL Sentral 旁小印度","lat":3.13122,"lng":101.68603},
+  {"c":"kl","k":"indian","n":"MTR 1924","s":"MTR","u":"https://www.google.com/maps/search/?api=1&query=MTR%201924%20Kuala%20Lumpur","r":"4.3","a":"Brickfields","t":"Grab ~2.4 km","p":"—","m":"南印度素食；8:00–22:30","lat":3.13167,"lng":101.68722}
+];
+// [key, heading dot, label, tier thresholds (per person), overview-map symbol, overview-map color]
+const FOOD_CATS=[
+  ['hawker','🟠','小販・麵食・甜點',[15,30],'🍜','var(--cat-hawker)'],
+  ['nyonya','🟣','娘惹菜（Peranakan）',[40,80],'🌺','var(--cat-nyonya)'],
+  ['indian','🟤','扁擔飯・印度菜（Nasi Kandar）',[20,40],'🍛','var(--cat-indian)'],
+  ['chicken','🟡','芽菜雞',[20,40],'🍗','var(--cat-chicken)'],
+  ['kopitiam','🔵','茶室・點心（Kopitiam）',[15,30],'☕','var(--cat-kopitiam)'],
+  ['malay','🟢','馬來菜',[20,50],'🍚','var(--cat-malay)']
+];
+const FOOD_CITIES=[
+  ['penang','🏝️ 檳城','6/3–6/6 以 Swing & Pillows Grand Inn 為起點',STAY_PENANG],
+  ['ipoh','⛰️ 怡保',"6/6–6/7 以 Miner's House Ipoh 為起點",STAY_IPOH],
+  ['kl','🏙️ 吉隆坡','6/7–6/9 以 Santa Grand Classic Chinatown 為起點',STAY_KL]
+];
+const TIER_COLORS=['var(--tier-low)','var(--tier-mid)','var(--tier-high)'];
+(function(){
+  function rm(n){return 'RM'+n.toLocaleString()}
+  function tierOf(r,lim){
+    const x=r.p.match(/RM(\d+)/);
+    if(!x) return -1;   // price not found
+    const v=+x[1];
+    return v<lim[0]?0:v<lim[1]?1:2;
+  }
+  function score(r){return parseFloat(r.r)||0}
+  function cityName(c){return FOOD_CITIES.find(function(x){return x[0]===c})[1].split(' ')[1]}
+  const root=document.getElementById('food-root');
+  const maps=[];
+  FOOD_CITIES.forEach(function(city){
+    const [cid,cname,csub,stay]=city;
+    const cats=FOOD_CATS.filter(function(c){return FOOD.some(function(r){return r.c===cid&&r.k===c[0]})});
+    let html='<h3 class="food-city" id="food-'+cid+'">'+cname+'<small>'+csub+'</small></h3>'
+      +'<div id="map-food-'+cid+'-all" class="day-map food-all"></div>'
+      +'<div class="food-legend" id="legend-'+cid+'">'+cats.map(function(c){
+        const n=FOOD.filter(function(r){return r.c===cid&&r.k===c[0]}).length;
+        return '<button type="button" aria-pressed="true" data-cat="'+c[0]+'" style="--c:'+c[5]+'">'+c[4]+' '+c[2].replace(/（.*/,'')+' <small>'+n+'</small></button>';
+      }).join('')+'</div>'
+      +'<p class="map-hint">點標記看店名與價位，放大地圖會顯示店名，點下方按鈕可隱藏或顯示該類料理。較遠的店縮小地圖就看得到。</p>'
+      +'<nav class="chips">'
+      +cats.map(function(c){return '<a href="#food-'+cid+'-'+c[0]+'">'+c[1]+' '+c[2].replace(/（.*/,'')+'</a>'}).join('')+'</nav>';
+    cats.forEach(function(c){
+      const [key,icon,label,lim]=c;
+      const list=FOOD.filter(function(r){return r.c===cid&&r.k===key}).map(function(r){return Object.assign({tier:tierOf(r,lim)},r)});
+      list.sort(function(x,y){return (x.tier<0?9:x.tier)-(y.tier<0?9:y.tier)||score(y)-score(x)});
+      const id='food-'+cid+'-'+key;
+      html+='<div class="food-cat" id="'+id+'"><h4>'+icon+' '+label+' <span class="cnt">'+list.length+' 間</span></h4>';
+      const ranges=['&lt; '+rm(lim[0]),rm(lim[0])+'–'+rm(lim[1]-1),'≥ '+rm(lim[1])];
+      html+='<p class="tier-legend">'+ranges.map(function(t,i){
+        const n=list.filter(function(r){return r.tier===i}).length;
+        return '<span><span class="tier t'+i+'">'+['低','中','高'][i]+'</span>'+t+(n?'':'<em>（清單沒有）</em>')+'</span>';
+      }).join('')+'</p>';
+      html+='<div id="map-'+id+'" class="day-map" style="height:320px"></div>';
+      html+='<div class="tbl-wrap"><table class="cards"><thead><tr><th>店名</th><th>Google</th><th>區域</th><th>從住宿（推估）</th><th>價位</th><th>備註</th></tr></thead><tbody>'
+        +list.map(function(r,i){
+          const col=r.tier<0?'var(--stay-food)':TIER_COLORS[r.tier];
+          const badge=r.tier<0?'':'<span class="tier t'+r.tier+'">'+['低','中','高'][r.tier]+'</span>';
+          return '<tr><td class="ct"><span class="row-num" style="background:'+col+'">'+(i+1)+'</span><a href="'+r.u+'" target="_blank">'+r.n+'</a></td>'
+            +'<td data-label="Google">'+r.r+'</td><td data-label="區域">'+r.a+'</td><td data-label="從住宿">'+r.t+'</td>'
+            +'<td data-label="價位">'+badge+r.p+'</td><td data-label="備註">'+r.m+'</td></tr>';
+        }).join('')+'</tbody></table></div></div>';
+      maps.push([id,list,stay,lim]);
+    });
+    root.insertAdjacentHTML('beforeend',html);
+  });
+  maps.forEach(function(x){
+    const [id,list,stay,lim]=x;
+    makeMap('map-'+id,list.map(function(r){
+      return {lat:r.lat,lng:r.lng,name:r.n,label:r.s||r.n,color:r.tier<0?'var(--stay-food)':TIER_COLORS[r.tier],
+        gq:r.n+' '+cityName(r.c),note:'Google '+r.r+'｜'+r.a+'｜'+r.p+'｜🏠 '+r.t};
+    }),'',13,[stay],true);
+  });
+  // Overview map per city: every restaurant, symbol + colour by category, toggled from the legend
+  FOOD_CITIES.forEach(function(city){
+    const cid=city[0],stay=city[3];
+    const m=L.map('map-food-'+cid+'-all',{scrollWheelZoom:false,dragging:!L.Browser.mobile});
+    lockOnTouch(m);
+    addLocate(m);
+    L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
+    const groups={},bounds=[[stay.lat,stay.lng]];
+    FOOD_CATS.forEach(function(c){
+      const [key,,label,lim,sym,col]=c;
+      groups[key]=L.layerGroup().addTo(m);
+      FOOD.filter(function(r){return r.c===cid&&r.k===key}).forEach(function(r){
+        const tier=tierOf(r,lim);
+        const icon=L.divIcon({className:'',html:'<div class="cat-marker" style="border-color:'+col+'">'+sym+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
+        L.marker([r.lat,r.lng],{icon:icon}).addTo(groups[key])
+          .bindTooltip(r.s||r.n,{permanent:true,direction:'right',offset:[15,0],className:'map-label'})
+          .bindPopup('<strong>'+sym+' <a href="'+r.u+'" target="_blank">'+r.n+'</a></strong><br>'
+            +label+(tier<0?'':'｜<span class="tier t'+tier+'">'+['低','中','高'][tier]+'</span>')+r.p
+            +'<br>Google '+r.r+'｜'+r.a+'｜🏠 '+r.t+gmapBtn(r.n+' '+cityName(r.c)));
+        bounds.push([r.lat,r.lng]);
+      });
+    });
+    L.marker([stay.lat,stay.lng],{icon:stayIcon()}).addTo(m).bindPopup('<strong>🏠 '+stay.name+'</strong><br>'+stay.note+gmapBtn(stay.name));
+    // Frame the dense core (closest 85% to the median point); far-off spots stay reachable by zooming out
+    const mid=[bounds.map(function(b){return b[0]}).sort()[bounds.length>>1],bounds.map(function(b){return b[1]}).sort()[bounds.length>>1]];
+    const near=bounds.slice().sort(function(x,y){
+      return Math.hypot(x[0]-mid[0],x[1]-mid[1])-Math.hypot(y[0]-mid[0],y[1]-mid[1]);
+    }).slice(0,Math.ceil(bounds.length*.85));
+    m.fitBounds(near,{padding:[24,24]});
+    function toggleLabels(){m.getContainer().classList.toggle('labels-off',m.getZoom()<15);}
+    toggleLabels();
+    m.on('zoomend',toggleLabels);
+    document.querySelectorAll('#legend-'+cid+' button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        const on=btn.getAttribute('aria-pressed')!=='true';
+        btn.setAttribute('aria-pressed',on);
+        if(on) groups[btn.dataset.cat].addTo(m); else m.removeLayer(groups[btn.dataset.cat]);
+      });
+    });
+  });
+})();
+
+
+// EXPENSES: repo data (expenses.json) + unsynced entries in this browser's localStorage
+(function(){
+  const KEY='trip-expenses:馬來西亞';
+  const DAYS=[['2027-06-03','D1 6/3'],['2027-06-04','D2 6/4'],['2027-06-05','D3 6/5'],['2027-06-06','D4 6/6'],['2027-06-07','D5 6/7'],['2027-06-08','D6 6/8'],['2027-06-09','D7 6/9'],['pre','出發前']];
+  const CATS=['交通','住宿','餐飲','門票','購物','其他'];
+  // [code, name, symbol, decimals]
+  const CURS=[['MYR','馬幣','RM',2],['JPY','日圓','¥',0],['TWD','台幣','NT$',0],['USD','美元','US$',2],['EUR','歐元','€',2],['KRW','韓圓','₩',0],['HKD','港幣','HK$',2],['CNY','人民幣','CN¥',2]];
+  const $=id=>document.getElementById(id);
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let repo={members:[],expenses:[],me:null,currency:'MYR'};
+  let rates={TWD:1},rateNote='';   // TWD per 1 unit
+  const BASE=()=>repo.currency||'MYR';
+  function money(n,cur){
+    const c=CURS.find(x=>x[0]===cur)||[cur,cur,cur+' ',2];
+    const v=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:c[3],maximumFractionDigits:c[3]});
+    return (n<0&&Math.abs(n)>=0.5?'−':'')+c[2]+v;
+  }
+  // value of an entry in TWD (rate fixed at entry time) and in the trip's base currency
+  const curOf=e=>e.currency||BASE();
+  const twdOf=e=>e.amount*(curOf(e)==='TWD'?1:(e.rate||rates[curOf(e)]||0));
+  const baseOf=e=>curOf(e)===BASE()?e.amount:twdOf(e)/(rates[BASE()]||1);
+  const dual=(b,t)=>BASE()==='TWD'?money(t,'TWD'):`${money(b,BASE())}<small>≈ ${money(t,'TWD')}</small>`;
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[]}}catch(e){return {entries:[]}}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){alert('瀏覽器無法儲存，請改用一般模式')}}
+  let local=load();
+  const members=()=>(local.members&&local.members.length?local.members:repo.members);
+  function all(){
+    const ids=new Set(repo.expenses.map(e=>e.id));
+    return repo.expenses.map(e=>({...e,synced:true})).concat(local.entries.filter(e=>!ids.has(e.id)).map(e=>({...e,synced:false})));
+  }
+  function fillForm(){
+    const today=new Date().toISOString().slice(0,10);
+    const def=DAYS.some(d=>d[0]===today)?today:'pre';
+    $('exp-date').innerHTML=DAYS.map(d=>`<option value="${d[0]}"${d[0]===def?' selected':''}>${d[1]}</option>`).join('');
+    $('exp-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+    let lastCur=null;try{lastCur=localStorage.getItem(KEY+':cur')}catch(e){}
+    const dc=lastCur||BASE();
+    $('exp-cur').innerHTML=CURS.map(c=>`<option value="${c[0]}"${c[0]===dc?' selected':''}>${c[1]}（${c[0]}）</option>`).join('');
+    const m=members();
+    $('exp-payer').innerHTML=m.map(n=>`<option>${esc(n)}</option>`).join('');
+    $('exp-split').innerHTML=`<button type="button" class="btn ghost sm" id="exp-all">全選</button>`+m.map(n=>`<label><input type="checkbox" value="${esc(n)}">${esc(n)}</label>`).join('');
+    syncAll();fx();
+  }
+  function syncAll(){
+    const cs=[...$('exp-split').querySelectorAll('input')];
+    $('exp-all').textContent=cs.length&&cs.every(c=>c.checked)?'取消全選':'全選';
+  }
+  // live conversion preview under the amount field
+  function fx(){
+    const cur=$('exp-cur').value,a=parseFloat($('exp-amount').value),r=rates[cur];
+    const c=CURS.find(x=>x[0]===cur);
+    $('exp-amount-lbl').textContent='金額（'+c[2]+'）';
+    if(!r){$('exp-fx').textContent='匯率載入中…';return;}
+    const rateTxt=cur==='TWD'?(BASE()==='TWD'?'':`1 ${BASE()} = ${rates[BASE()].toFixed(4)} TWD`):`1 ${cur} = ${r.toFixed(4)} TWD`;
+    if(!(a>0)){$('exp-fx').textContent=rateTxt+(rateNote?`（${rateNote}）`:'');return;}
+    const t=a*r,b=cur===BASE()?a:t/rates[BASE()];
+    $('exp-fx').textContent=`≈ ${cur!==BASE()?money(b,BASE())+'・':''}${money(t,'TWD')}　${rateTxt}`;
+  }
+  function bars(el,map,order){
+    const max=Math.max(1,...Object.values(map).map(v=>v[0]));
+    const keys=order.filter(k=>map[k]&&map[k][0]);
+    el.innerHTML=keys.length?keys.map(k=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar"><span style="width:${map[k][0]/max*100}%"></span></div><span class="amt">${dual(map[k][0],map[k][1])}</span></div>`).join(''):'<div class="exp-empty">尚無資料</div>';
+  }
+  const add=(map,k,b,t)=>{map[k]=map[k]||[0,0];map[k][0]+=b;map[k][1]+=t;};
+  function render(){
+    const key=e=>e.date==='pre'?'0':String(e.date);
+    const list=all().sort((a,b)=>key(a).localeCompare(key(b)));
+    const m=members(),bt=rates[BASE()]||0;
+    let tb=0,tt=0;list.forEach(e=>{tb+=baseOf(e);tt+=twdOf(e)});
+    $('exp-total').innerHTML=dual(tb,tt);
+    $('exp-avg').innerHTML=dual(m.length?tb/m.length:0,m.length?tt/m.length:0);
+    $('exp-count').textContent=list.length;
+    const byCat={},byDay={},paid={},owe={};
+    m.forEach(n=>{paid[n]=0;owe[n]=0});
+    list.forEach(e=>{
+      const b=baseOf(e),t=twdOf(e);
+      add(byCat,e.category,b,t);
+      add(byDay,(DAYS.find(d=>d[0]===e.date)||[0,e.date])[1],b,t);
+      paid[e.payer]=(paid[e.payer]||0)+b;
+      const sp=e.split&&e.split.length?e.split:m;
+      sp.forEach(n=>{owe[n]=(owe[n]||0)+b/sp.length});
+    });
+    bars($('exp-by-cat'),byCat,Array.from(new Set(CATS.concat(Object.keys(byCat)))));
+    bars($('exp-by-day'),byDay,Array.from(new Set(['出發前'].concat(DAYS.map(d=>d[1]),Object.keys(byDay)))));
+    // balances are settled in the base currency; TWD shown at today's rate
+    const people=Array.from(new Set(m.concat(Object.keys(paid),Object.keys(owe))));
+    const bal={};people.forEach(n=>bal[n]=(paid[n]||0)-(owe[n]||0));
+    const d2=b=>dual(b,b*bt);
+    $('exp-balance').innerHTML=people.map(n=>`<tr><td>${esc(n)}</td><td>${d2(paid[n]||0)}</td><td>${d2(owe[n]||0)}</td><td class="${bal[n]>=0.5?'pos':bal[n]<=-0.5?'neg':''}">${bal[n]>=0.5?'+':''}${d2(bal[n])}</td></tr>`).join('');
+    const cr=people.filter(n=>bal[n]>0.5).map(n=>[n,bal[n]]).sort((a,b)=>b[1]-a[1]);
+    const db=people.filter(n=>bal[n]<-0.5).map(n=>[n,-bal[n]]).sort((a,b)=>b[1]-a[1]);
+    const tx=[];let i=0,j=0;
+    while(i<db.length&&j<cr.length){const x=Math.min(db[i][1],cr[j][1]);if(x>=1)tx.push(`${esc(db[i][0])} → ${esc(cr[j][0])}：<strong>${money(x,BASE())}</strong>${BASE()!=='TWD'?`（≈ ${money(x*bt,'TWD')}）`:''}`);db[i][1]-=x;cr[j][1]-=x;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++;}
+    $('exp-settle').innerHTML=tx.length?tx.map(t=>`<li>${t}</li>`).join(''):'<li>目前不需要轉帳</li>';
+    // personal view
+    const meSel=$('exp-me'),prev=meSel.value||(()=>{try{return localStorage.getItem(KEY+':me')}catch(e){return null}})()||repo.me;
+    meSel.innerHTML=people.map(n=>`<option${n===prev?' selected':''}>${esc(n)}</option>`).join('');
+    const me=meSel.value;
+    const sh=[0,0],ow=[0,0],meCat={},mine=[];
+    list.forEach(e=>{
+      const sp=e.split&&e.split.length?e.split:m;
+      if(!sp.includes(me))return;
+      const b=baseOf(e)/sp.length,t=twdOf(e)/sp.length,acc=sp.length===1?ow:sh;
+      acc[0]+=b;acc[1]+=t;
+      add(meCat,e.category,b,t);
+      mine.push([e,b,t]);
+    });
+    $('me-total').innerHTML=dual(sh[0]+ow[0],sh[1]+ow[1]);$('me-shared').innerHTML=dual(sh[0],sh[1]);$('me-own').innerHTML=dual(ow[0],ow[1]);
+    bars($('me-by-cat'),meCat,Array.from(new Set(CATS.concat(Object.keys(meCat)))));
+    $('me-list').innerHTML=mine.length?mine.map(([e,b,t])=>{
+      const dl=(DAYS.find(d=>d[0]===e.date)||[0,e.date])[1];
+      return `<tr><td style="white-space:nowrap">${esc(dl)}</td><td>${esc(e.item)}</td><td>${esc(e.payer)}</td><td style="text-align:right;white-space:nowrap">${dual(b,t)}</td></tr>`;
+    }).join(''):'<tr><td colspan="4" class="exp-empty">沒有和我有關的花費</td></tr>';
+    $('exp-list').innerHTML=list.length?list.map(e=>{
+      const dl=(DAYS.find(d=>d[0]===e.date)||[0,e.date])[1];
+      const sp=e.split&&e.split.length&&e.split.length<m.length?e.split.map(esc).join('、'):'全員';
+      const amt=money(e.amount,curOf(e))+(curOf(e)!=='TWD'?`<small>≈ ${money(twdOf(e),'TWD')}</small>`:'');
+      return `<tr><td style="white-space:nowrap">${esc(dl)}</td><td>${esc(e.item)}${e.note?`<div style="font-size:.72rem;color:var(--mute)">${esc(e.note)}</div>`:''}</td><td>${esc(e.category)}</td><td>${esc(e.payer)}</td><td>${sp}</td><td class="exp-amt" style="text-align:right;white-space:nowrap">${amt}</td><td style="white-space:nowrap">${e.synced?'':`<span class="badge-local">未同步</span> <button class="btn danger sm" data-del="${esc(e.id)}">刪除</button>`}</td></tr>`;
+    }).join(''):'<tr><td colspan="7" class="exp-empty">還沒有花費紀錄</td></tr>';
+  }
+  $('exp-form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    const cur=$('exp-cur').value;
+    const c=CURS.find(x=>x[0]===cur);
+    const amount=Math.round(parseFloat($('exp-amount').value)*10**c[3])/10**c[3];
+    const item=$('exp-item').value.trim();
+    if(!item||!(amount>0))return;
+    if(!rates[cur]){alert('匯率還沒載入，請稍候再試');return;}
+    const split=[...$('exp-split').querySelectorAll('input:checked')].map(x=>x.value);
+    if(!split.length){alert('至少選一位分攤成員');return;}
+    local.entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('exp-date').value,item,category:$('exp-cat').value,amount,currency:cur,rate:rates[cur],payer:$('exp-payer').value,split:split.length===members().length?[]:split,note:$('exp-note').value.trim()});
+    save(local);
+    $('exp-item').value='';$('exp-amount').value='';$('exp-note').value='';
+    $('exp-split').querySelectorAll('input').forEach(c=>c.checked=false);syncAll();fx();
+    render();
+  });
+  $('exp-cur').addEventListener('change',function(){try{localStorage.setItem(KEY+':cur',this.value)}catch(e){}fx();});
+  $('exp-amount').addEventListener('input',fx);
+  $('exp-split').addEventListener('click',function(ev){
+    if(ev.target.id==='exp-all'){
+      const cs=[...this.querySelectorAll('input')],all=cs.every(c=>c.checked);
+      cs.forEach(c=>c.checked=!all);
+    }
+    syncAll();
+  });
+  $('exp-me').addEventListener('change',function(){try{localStorage.setItem(KEY+':me',this.value)}catch(e){}render();});
+  $('exp-list').addEventListener('click',function(ev){
+    const id=ev.target.dataset&&ev.target.dataset.del;
+    if(!id||!confirm('刪除這筆未同步的紀錄？'))return;
+    local.entries=local.entries.filter(e=>e.id!==id);save(local);render();
+  });
+  $('exp-export').addEventListener('click',function(){
+    const ids=new Set(repo.expenses.map(e=>e.id));
+    const out={trip:'馬來西亞',exportedAt:new Date().toISOString(),members:local.members||null,expenses:local.entries.filter(e=>!ids.has(e.id))};
+    if(!out.expenses.length&&!out.members){alert('沒有未同步的紀錄');return;}
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+    a.download='expenses-馬來西亞-'+new Date().toISOString().slice(0,10)+'.json';
+    a.click();
+  });
+  $('exp-members').addEventListener('click',function(){
+    const v=prompt('成員名稱（用逗號分隔）',members().join(','));
+    if(v===null)return;
+    const list=v.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+    if(!list.length)return;
+    local.members=list;save(local);fillForm();render();
+  });
+  $('exp-clear').addEventListener('click',function(){
+    const ids=new Set(repo.expenses.map(e=>e.id));
+    const n=local.entries.filter(e=>ids.has(e.id)).length;
+    if(!n){alert('沒有已同步的本機紀錄需要清除');return;}
+    if(!confirm('清除 '+n+' 筆已同步到專案的本機紀錄？未同步的會保留。'))return;
+    local.entries=local.entries.filter(e=>!ids.has(e.id));save(local);render();
+  });
+  // live rates (TWD per unit); fall back to expenses.json's fallbackRates
+  const live=fetch('https://open.er-api.com/v6/latest/TWD').then(r=>r.ok?r.json():null).catch(()=>null);
+  fetch('expenses.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    if(d){repo.members=d.members||[];repo.expenses=d.expenses||[];repo.me=d.me||null;repo.currency=d.currency||'MYR';
+      const f=d.fallbackRates||{};CURS.forEach(c=>{if(typeof f[c[0]]==='number')rates[c[0]]=f[c[0]]});
+      if(f.date)rateNote=`備用匯率 ${f.date}`;}
+    if(local.members&&JSON.stringify(local.members)===JSON.stringify(repo.members)){delete local.members;save(local);}
+    fillForm();render();
+    return live;
+  }).then(x=>{
+    if(x&&x.result==='success'){
+      CURS.forEach(c=>{if(x.rates[c[0]])rates[c[0]]=1/x.rates[c[0]]});
+      rateNote='即時匯率 '+new Date(x.time_last_update_unix*1000).toISOString().slice(0,10);
+      $('exp-rate-src').textContent=rateNote+'（open.er-api.com）';
+    }else{$('exp-rate-src').textContent=(rateNote||'無匯率')+'（線上匯率抓不到）';}
+    fx();render();
+  });
+})();
+</script>
+<script>
+// Scroll spy: highlight the topbar link of the section currently in view
+(function(){
+  const links=[].slice.call(document.querySelectorAll('.topbar-inner a')).map(function(a){
+    return [a,document.getElementById(a.getAttribute('onclick').match(/'([^']+)'/)[1])];
+  });
+  let cur=null;
+  function update(){
+    const y=document.querySelector('.topbar').offsetHeight+20;
+    let hit=null;
+    links.forEach(function(x){if(x[1].getBoundingClientRect().top<=y) hit=x[0];});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) hit=links[links.length-1][0];
+    if(hit===cur) return;
+    if(cur) cur.classList.remove('active');
+    cur=hit;
+    if(cur){
+      cur.classList.add('active');
+      const bar=cur.parentNode;
+      bar.scrollTo({left:cur.offsetLeft-bar.offsetLeft-(bar.clientWidth-cur.offsetWidth)/2,behavior:'smooth'});
+    }
+  }
+  addEventListener('scroll',update,{passive:true});
+  update();
+})();
+</script>
+<button type="button" class="near-fab" id="near-fab">🍴 附近餐廳</button>
+<div class="near-panel" id="near-panel" hidden>
+  <div class="near-head"><h3>🍴 附近的口袋名單</h3><button type="button" id="near-close" aria-label="關閉">✕</button></div>
+  <p class="near-status" id="near-status">定位中…</p>
+  <div id="near-map"></div>
+  <a class="gmap-btn near-search" id="near-search" target="_blank" rel="noopener">🔍 在這一帶用 Google Maps 搜尋餐廳</a>
+  <ul class="near-list" id="near-list"></ul>
+</div>
+<script>
+// Nearby: query FOOD around the map centre; the map follows the user until they drag it
+(function(){
+  const MAX=15,MIN=5;
+  const panel=document.getElementById('near-panel'),list=document.getElementById('near-list'),status=document.getElementById('near-status');
+  const cat={};FOOD_CATS.forEach(function(c){cat[c[0]]=c;});
+  let m=null,layer=null,follow=true;
+  function tier(r){
+    const lim=cat[r.k][3],x=r.p.match(/RM(\d+)/);
+    if(!x) return -1;   // price not found
+    const v=+x[1];
+    return v<lim[0]?0:v<lim[1]?1:2;
+  }
+  function dist(d){return d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'}
+  function icon(r){
+    const c=cat[r.k];
+    return L.divIcon({className:'',html:'<div class="cat-marker" style="border-color:'+c[5]+'">'+c[4]+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
+  }
+  function query(){
+    const here=m.getCenter(),view=m.getBounds();
+    document.getElementById('near-search').href='https://www.google.com/maps/search/restaurants/@'+here.lat.toFixed(5)+','+here.lng.toFixed(5)+','+Math.min(m.getZoom(),17)+'z';
+    const all=FOOD.map(function(r){return {r:r,d:here.distanceTo([r.lat,r.lng])};}).sort(function(a,b){return a.d-b.d;});
+    const inView=all.filter(function(x){return view.contains([x.r.lat,x.r.lng]);});
+    const pick=(inView.length?inView:all.slice(0,MIN)).slice(0,MAX);
+    const from=follow&&LOC.pos?'你':'準星';
+    status.textContent=(follow&&LOC.pos?'以你的位置查詢':'以地圖中心（＋）查詢')+'｜'
+      +(inView.length?'畫面內 '+inView.length+' 間'+(inView.length>MAX?'，列最近 '+MAX+' 間':''):'畫面內沒有清單裡的店，列最近 '+MIN+' 間')
+      +'｜拖動地圖即可查其他地方';
+    if(layer) m.removeLayer(layer);
+    layer=L.layerGroup(inView.concat(inView.length?[]:pick).map(function(x){
+      const r=x.r;
+      return L.marker([r.lat,r.lng],{icon:icon(r)}).bindPopup('<strong><a href="'+r.u+'" target="_blank">'+r.n+'</a></strong><br>'+r.p+'｜Google '+r.r+gmapBtn(r.n));
+    })).addTo(m);
+    list.innerHTML=pick.map(function(x){
+      const r=x.r,c=cat[r.k],t=tier(r);
+      return '<li><div class="cat-marker" style="border-color:'+c[5]+'">'+c[4]+'</div><div>'
+        +'<div class="nm"><a href="'+r.u+'" target="_blank">'+r.n+'</a></div>'
+        +'<div class="meta">'+c[2].replace(/（.*/,'')+(t<0?'':'｜<span class="tier t'+t+'">'+['低','中','高'][t]+'</span>')+r.p+'｜Google '+r.r+'</div>'
+        +'<div class="meta">📍 距'+from+' '+dist(x.d)+(x.d<3000?'・步行約 '+Math.max(1,Math.round(x.d/80))+' 分':'')+'｜'+r.m+'</div>'
+        +gmapBtn(r.n)+'</div></li>';
+    }).join('');
+  }
+  function open(){
+    panel.hidden=false;
+    if(!m){
+      m=L.map('near-map',{scrollWheelZoom:false}).setView(LOC.pos||[STAY_PENANG.lat,STAY_PENANG.lng],15);
+      L.tileLayer(TILE,{attribution:ATTR,maxZoom:18}).addTo(m);
+      addLocate(m,function(){follow=true;});
+      m.on('dragstart',function(){follow=false;});
+      m.on('moveend',query);
+    }
+    m.invalidateSize();
+    follow=true;
+    query();
+    if(LOC.pos) m.setView(LOC.pos,m.getZoom());
+    else {status.textContent='定位中…（第一次會詢問位置權限）｜也可以直接拖動地圖查詢';startLoc();}
+  }
+  LOC.subs.push(function(){
+    if(m&&!panel.hidden&&follow) m.setView(LOC.pos,m.getZoom());
+  });
+  document.getElementById('near-fab').addEventListener('click',open);
+  document.getElementById('near-close').addEventListener('click',function(){panel.hidden=true;});
+})();
+</script>
+</body>
+</html>
